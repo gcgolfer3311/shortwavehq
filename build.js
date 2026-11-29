@@ -21,7 +21,7 @@ var GEAR_PICKS = [
 
 // Amazon.co.jp Associates tracking ID (ends in -22). Empty = plain
 // amazon.co.jp search links with no tag and no JP disclosure line.
-var JP_TAG = "";
+var JP_TAG = "shortwave1877-22";
 
 // Black Friday / Cyber Monday banner. Shown only on builds inside the
 // window (the nightly rebuild removes it automatically afterwards).
