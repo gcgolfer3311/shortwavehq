@@ -807,6 +807,19 @@ for (var sn = 0; sn < stationNames.length; sn++) {
   var stDate = BUILD_NOW.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   var statusFaq = ["Is " + name + " still on shortwave?", "Yes. As of " + stDate + ", " + name + " is in the " + SEASON.label + " shortwave schedule with " + rows.length + " scheduled broadcast" + (rows.length === 1 ? "" : "s") + " on " + stFq.length + " frequenc" + (stFq.length === 1 ? "y" : "ies") + " (" + stFq.slice(0, 6).join(", ") + (stFq.length > 6 ? " kHz and more" : " kHz") + "). The schedule comes from EIBI and is rebuilt daily; stations can change frequencies at short notice."];
   var statusLine = "<p style=\"font-size:.88rem;border-left:4px solid #2ecc71;padding:.4rem .8rem;margin:.6rem 0\"><strong>\u2705 Still on shortwave</strong> as of " + esc(stDate) + ": " + rows.length + " scheduled broadcast" + (rows.length === 1 ? "" : "s") + " on " + stFq.length + " frequenc" + (stFq.length === 1 ? "y" : "ies") + " (" + SEASON.label + " season).</p>";
+  // Quick answer box: a 1-2 sentence direct answer near the top (AI answer engines lift this)
+  var quickHtml = "";
+  (function () {
+    if (thinStation) return;
+    var en = rows.filter(function (r) { return r.lang === "English"; });
+    var ef = uniq(en.map(function (r) { return kHz(r.freq); })).sort(function (a, b) { return a - b; });
+    var et = uniq(en.map(function (r) { return r.tgt; }).filter(Boolean));
+    var txt = "<strong>Quick answer:</strong> " + esc(name) + " has " + rows.length + " shortwave broadcast" + (rows.length === 1 ? "" : "s") + " on " + stFq.length + " frequenc" + (stFq.length === 1 ? "y" : "ies") + " this season (" + esc(SEASON.label) + ").";
+    if (ef.length) txt += " In English: " + ef.slice(0, 8).join(", ") + (ef.length > 8 ? " and more" : "") + " kHz" + (et.length ? ", beamed to " + esc(et.slice(0, 4).map(function (t) { return ({ CAf: "Central Africa", NAm: "North America", Eu: "Europe", As: "Asia", Af: "Africa", Oc: "Oceania", SAm: "South America", ME: "Middle East" })[t] || t; }).join(", ")) : "") + ".";
+    if (name === "BBC" && ef.length && !et.some(function (t) { return /Europe|America|UK|USA|CAN|NAm|ENA|WNA/i.test(t); })) txt += " None of BBC's English shortwave is beamed to Europe, the UK or North America; listeners there use BBC Sounds or the online stream.";
+    txt += " Times are in UTC in the table below.";
+    quickHtml = "<p style=\"font-size:.92rem;background:#181c22;border:1px solid #3a4252;border-radius:6px;padding:.7rem .9rem;margin:.6rem 0\">" + txt + "</p>";
+  })();
   var glanceHtml = "", glanceFaq = null;
   (function () {
     if (thinStation) return;
@@ -928,7 +941,7 @@ for (var sn = 0; sn < stationNames.length; sn++) {
   }
   var body = hubIntro + "<p class=\"lede\">All active shortwave transmissions for <strong>" + esc(name) + "</strong> in the 2026 EIBI " + SEASON.label + " schedule season" + (sites ? ", transmitting from " + esc(sites) : "") + ". Times are UTC. Frequencies link to full frequency pages showing everything else on that channel.</p>"
     + "<p class=\"lede\">" + liveStatus + " <a href=\"/?q=" + encodeURIComponent(name) + "\">Check live status \u2192</a></p>"
-    + statusLine
+    + quickHtml + statusLine
     + FXS.toolbar
     + (OVR_NOTES[name] || "")
     + "<p><a class=\"cta o\" href=\"http://websdr.ewi.utwente.nl:8901/?tune=" + kHz(rows[0].freq) + "am\" target=\"_blank\" rel=\"nofollow noopener\">Listen via Twente WebSDR</a><a class=\"cta o\" href=\"https://kiwisdr.com/public/?f=" + (kHz(rows[0].freq)/1000).toFixed(3) + "AM\" target=\"_blank\" rel=\"nofollow noopener\">or KiwiSDR</a></p>"
@@ -1973,13 +1986,14 @@ urls.push("/handheld-radios-with-shortwave/");
 // ── Numbers Stations Explained ───────────────────────────────────
 // The "on the schedule now" list is generated from the live data, so it
 // never links to a station page that doesn't exist this season.
-var nsLiveHtml = "";
+var nsLiveHtml = "", nsLiveCount = 0;
 (function () {
   var names = stationNames.filter(function (n) {
     if (isPlaceholder(n) || !stationSlug[n]) return false;
     return byStation[n].some(function (r) { return r.type === "Numbers"; }) || /Buzzer|UVB-76|Squeaky Wheel|Pip\b/i.test(n);
   });
   if (!names.length) { nsLiveHtml = "<p>No numbers stations are listed in the current " + SEASON.label + " schedule. Numbers stations don't publish schedules, so the hobby tracks them through listener logs.</p>"; return; }
+  nsLiveCount = names.length;
   nsLiveHtml = "<h2>Numbers and mystery stations on the schedule now</h2><p>Listed in the current EIBI " + SEASON.label + " schedule, compiled from hobbyist logs. Times are UTC and these stations can change without notice.</p><table><thead><tr><th>Station</th><th>Frequencies (kHz)</th><th>Language</th></tr></thead><tbody>";
   names.forEach(function (n) {
     var rs = byStation[n];
@@ -1987,7 +2001,8 @@ var nsLiveHtml = "";
   });
   nsLiveHtml += "</tbody></table>";
 })();
-var nsBody = "<p class=\"lede\">Tune across the shortwave bands at the right hour and you may stumble onto something genuinely eerie: a flat, robotic voice reading strings of numbers or letters, over and over, for no apparent audience. These are numbers stations \u2014 and despite decades of speculation, they're one of the few genuinely unresolved mysteries still broadcasting in the open, right now, on frequencies anyone can tune.</p>"
+var nsBody = "<p style=\"font-size:.92rem;background:#181c22;border:1px solid #3a4252;border-radius:6px;padding:.7rem .9rem;margin:.6rem 0\"><strong>Quick answer:</strong> A numbers station is a shortwave broadcast that reads out strings of numbers or letters, widely believed to be one-time-pad coded messages for intelligence agents. They are still on the air" + (nsLiveCount ? ", and several are in this season's schedule" : "") + ". The most famous, <a href=\"/stations/uvb-76/\">UVB-76 \u201cThe Buzzer\u201d</a>, is a Russian military marker on 4625 kHz. See the <a href=\"/numbers-stations-list/\">full frequency list</a>.</p>"
+  + "<p class=\"lede\">Tune across the shortwave bands at the right hour and you may stumble onto something genuinely eerie: a flat, robotic voice reading strings of numbers or letters, over and over, for no apparent audience. These are numbers stations \u2014 and despite decades of speculation, they're one of the few genuinely unresolved mysteries still broadcasting in the open, right now, on frequencies anyone can tune.</p>"
   + "<h2>What Are Numbers Stations?</h2><p>A numbers station is a shortwave broadcast, usually voice (sometimes Morse code or digital tones), that reads sequences of numbers, letters, or words in a fixed, repetitive format \u2014 often introduced by a distinctive tune or tone sequence, then groups of five digits read aloud, then silence until the next scheduled transmission.</p>"
   + "<h2>Who's Actually Behind Them?</h2><p>Intelligence agencies are the widely accepted explanation, and it's one of the rare conspiracy-adjacent theories with real, documented backing. Numbers stations are believed to transmit one-time-pad encoded messages to field agents \u2014 a system that's actually unbreakable if used correctly, because the encryption key is used only once and never reused. Several governments, including the US, UK, Cuba, and Russia, have been linked to specific stations over the decades, though none officially confirm it.</p>"
   + "<h2>Famous Numbers Stations</h2><p>Hobbyists identify numbers stations with the ENIGMA 2000 system: <strong>E</strong> for English voice, <strong>S</strong> for Slavic languages, <strong>V</strong> for other languages and <strong>M</strong> for Morse. A few are legendary. The <strong>Lincolnshire Poacher</strong> (E03), a British station named after the folk tune it played between messages, went silent in 2008. <strong>UVB-76 \u201cThe Buzzer\u201d</strong> on 4625 kHz, a Russian military channel, has sent a near-continuous buzzing tone since the Cold War, occasionally interrupted by cryptic voice messages.</p>"
@@ -1996,7 +2011,7 @@ var nsBody = "<p class=\"lede\">Tune across the shortwave bands at the right hou
   + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/numbers-stations-list/\">Numbers Station Frequency List</a><a href=\"/stations/\">All Stations</a><a href=\"/listen-online/\">Listen Online Now</a><a href=\"/best-shortwave-radios-for-beginners/\">Best Beginner Radios</a></div>";
 write("numbers-stations-explained/index.html", shell({
   title: "Numbers Stations Explained \u2014 What They Are & How to Find Them | ShortwaveHQ",
-  desc: "What are numbers stations, who really broadcasts them, and how to find them: the Lincolnshire Poacher, UVB-76 \u201cThe Buzzer\u201d, and the numbers stations on the shortwave schedule right now.",
+  desc: "What numbers stations are, who broadcasts them and how to find them: the Lincolnshire Poacher, UVB-76 \u201cThe Buzzer\u201d and the ones on the schedule now.",
   canonical: "/numbers-stations-explained/", kicker: "Explainer \u00b7 Shortwave Mysteries",
   h1: "Numbers Stations, <span style=\"color:#c0392b\">Explained</span>", bodyHtml: nsBody,
   breadcrumbs: [["Home", "/"], ["Numbers Stations Explained", "/numbers-stations-explained/"]]
@@ -2408,7 +2423,7 @@ var JA_BUILT = false;
   });
   console.log("Japanese station pages: " + jaStNames.length);
 
-  body += "<h2>\u6642\u9593\u5272\u30fb\u30ec\u30d3\u30e5\u30fc</h2><div class='tags'><a href='/ja/timetable/'>\u65e5\u672c\u8a9e\u77ed\u6ce2\u653e\u9001 \u6642\u9593\u5272\uff08\u65e5\u672c\u6642\u9593\uff09</a><a href='/ja/reviews/'>\u77ed\u6ce2\u30e9\u30b8\u30aa \u30ec\u30d3\u30e5\u30fc</a><a href='/ja/radios/'>短波ラジオ スペック比較</a><a href='/ja/verification-cards/'>受信報告書の書き方・ベリカード</a><a href='/ja/bcl/'>BCL入門</a><a href='/ja/best-radios/'>短波ラジオ おすすめ</a><a href='/ja/numbers-stations/'>乱数放送</a><a href='/ja/#kaigai'>海外からの日本語放送 一覧</a></div>";
+  body += "<h2>\u6642\u9593\u5272\u30fb\u30ec\u30d3\u30e5\u30fc</h2><div class='tags'><a href='/ja/timetable/'>\u65e5\u672c\u8a9e\u77ed\u6ce2\u653e\u9001 \u6642\u9593\u5272\uff08\u65e5\u672c\u6642\u9593\uff09</a><a href='/ja/reviews/'>\u77ed\u6ce2\u30e9\u30b8\u30aa \u30ec\u30d3\u30e5\u30fc</a><a href='/ja/radios/'>短波ラジオ スペック比較</a><a href='/ja/verification-cards/'>受信報告書の書き方・ベリカード</a><a href='/ja/bcl/'>BCL入門</a><a href='/ja/best-radios/'>短波ラジオ おすすめ</a><a href='/ja/numbers-stations/'>乱数放送</a><a href='/ja/nhk/'>NHKラジオ 周波数</a><a href='/ja/#kaigai'>海外からの日本語放送 一覧</a></div>";
   // ── /ja/verification-cards/ 受信報告書とベリカード ──
   (function () {
     var sinpo = [["S", "信号の強さ（Signal）", "5＝非常に強い ／ 1＝ほとんど聞き取れない"], ["I", "混信（Interference）", "5＝混信なし ／ 1＝非常に強い混信"], ["N", "雑音（Noise）", "5＝雑音なし ／ 1＝非常に強い雑音"], ["P", "フェージング（Propagation）", "5＝フェージングなし ／ 1＝非常に激しい"], ["O", "総合評価（Overall）", "5＝非常に良い ／ 1＝聞き取れない"]];
@@ -2493,7 +2508,7 @@ var JA_BUILT = false;
   function jpAmz(name) { return "https://www.amazon.co.jp/s?k=" + encodeURIComponent(name) + (JP_TAG ? "&tag=" + encodeURIComponent(JP_TAG) : ""); }
   var JP_DISC = JP_TAG ? "<p style='font-size:.78rem;color:#6b5f52'>Amazonのアソシエイトとして、ShortwaveHQは適格販売により収入を得ています。</p>" : "";
   function jaFmOk(r) { var t = String(r.fm || ""); if (/(^|[^\d.])76\s*[–-]/.test(t)) return true; var m = t.match(/(\d+(?:\.\d+)?)\s*[–-]/); return m ? parseFloat(m[1]) <= 76 : null; }
-  var JA_MORE = "<h2>日本語ガイド</h2><div class='tags'><a href='/ja/bcl/'>BCL入門</a><a href='/ja/best-radios/'>短波ラジオ おすすめ</a><a href='/ja/numbers-stations/'>乱数放送</a><a href='/ja/'>日本語短波放送 周波数一覧</a><a href='/ja/timetable/'>時間割（日本時間）</a><a href='/ja/radios/'>スペック比較</a><a href='/ja/verification-cards/'>受信報告書・ベリカード</a></div>";
+  var JA_MORE = "<h2>日本語ガイド</h2><div class='tags'><a href='/ja/bcl/'>BCL入門</a><a href='/ja/best-radios/'>短波ラジオ おすすめ</a><a href='/ja/numbers-stations/'>乱数放送</a><a href='/ja/nhk/'>NHKラジオ 周波数</a><a href='/ja/'>日本語短波放送 周波数一覧</a><a href='/ja/timetable/'>時間割（日本時間）</a><a href='/ja/radios/'>スペック比較</a><a href='/ja/verification-cards/'>受信報告書・ベリカード</a></div>";
 
   // ── /ja/bcl/ BCL入門 ──
   (function () {
@@ -2637,6 +2652,55 @@ var JA_BUILT = false;
       breadcrumbs: [["ホーム", "/"], ["短波放送 周波数一覧", "/ja/"], ["乱数放送", "/ja/numbers-stations/"]]
     }));
     urls.push("/ja/numbers-stations/");
+  })();
+  // ── /ja/nhk/ NHKラジオ 周波数一覧 ──
+  // Domestic AM frequencies: Wikipedia "NHK AM" station table; Tokyo also MIC Kanto
+  // list. FM only where verified (Tokyo 82.5 MIC Kanto, Osaka 88.1). NHK AM =
+  // former Radio 1 frequencies from 2026-03-30 (AV Watch, NHK announcement 2026-02-12).
+  (function () {
+    var nr = SCH.filter(function (r) { return r && r.stn === "NHK Radio Japan" && r.lang === "Japanese"; })
+      .sort(function (a, b) { return a.s - b.s || kHz(a.freq) - kHz(b.freq); });
+    if (nr.length < 2) return;
+    var AMC = [["東京", "JOAK", 594, "82.5"], ["大阪", "JOBK", 666, "88.1"], ["名古屋", "JOCK", 729, ""], ["札幌", "JOIK", 567, ""], ["仙台", "JOHK", 891, ""], ["広島", "JOFK", 1071, ""], ["松山", "JOZK", 963, ""], ["福岡", "JOLK", 612, ""]];
+    var swF = uniq(nr.map(function (r) { return String(kHz(r.freq)); })).sort(function (a, b) { return a - b; });
+    var swC = {}; nr.forEach(function (r) { var k = String(kHz(r.freq)); swC[k] = (swC[k] || 0) + (r.e - r.s + 1440) % 1440; });
+    var swTop = Object.keys(swC).sort(function (a, b) { return swC[b] - swC[a] || a - b; }).slice(0, 4).sort(function (a, b) { return a - b; });
+    var b = "<p class='lede'>NHK のラジオには、国内向けの <strong>NHK AM</strong>（中波）と <strong>NHK FM</strong>、そして海外向けの短波放送 <strong>NHKワールド・ラジオ日本</strong>があります。国内の AM・FM の周波数は地域ごとに違います。このページでは主な地域の周波数と、ラジオ日本の日本語短波の周波数・時間をまとめています。</p>"
+      + "<p style='font-size:.92rem;background:#181c22;border:1px solid #3a4252;border-radius:6px;padding:.7rem .9rem;margin:.6rem 0'><strong>結論：</strong>東京の NHK AM は <strong>594 kHz</strong>、NHK FM は <strong>82.5 MHz</strong>、大阪は AM <strong>666 kHz</strong>・FM <strong>88.1 MHz</strong> です。海外向けのラジオ日本（日本語）は短波 " + swTop.join("・") + " kHz など " + swF.length + " の周波数で放送しています。</p>"
+      + "<h2>NHK AM・NHK FM の周波数（主な地域）</h2>"
+      + "<p>2026年3月30日から、NHK ラジオ第1 は <strong>NHK AM</strong> になりました。周波数はラジオ第1 と同じです。ラジオ第2 は 2026年3月29日で放送を終了しました。</p>"
+      + "<div style='overflow-x:auto'><table><tr><th>地域</th><th>コールサイン</th><th>NHK AM</th><th>NHK FM</th></tr>"
+      + AMC.map(function (c) { return "<tr><td>" + c[0] + "</td><td>" + c[1] + "</td><td>" + c[2] + " kHz</td><td>" + (c[3] ? c[3] + " MHz" : "公式サイトで確認") + "</td></tr>"; }).join("")
+      + "</table></div>"
+      + "<p style='font-size:.85rem'>上の表は各地域の親局の周波数です。同じ県内でも中継局によって周波数が違うことがあります。お住まいの地域の正確な周波数は、NHK の公式サイトで確認してください。→ <a href='https://www.nhk.or.jp/radio/saihen/' target='_blank' rel='noopener'>NHK 音声波再編のお知らせ（公式）</a></p>"
+      + "<h2>NHKワールド・ラジオ日本（短波・日本語）</h2>"
+      + "<p>ラジオ日本は、海外にいる日本人や日本に関心のある人に向けた短波放送です。日本国内向けではないため、日本では受信しにくいことがありますが、時間帯によっては国内でも聞こえます。" + esc(SEASON.label) + " の放送予定表にある日本語放送は次のとおりです。</p>"
+      + "<div style='overflow-x:auto'><table><tr><th>周波数</th><th>UTC</th><th>日本時間</th><th>対象地域</th></tr>"
+      + nr.map(function (r) { return "<tr><td>" + kHz(r.freq) + " kHz</td><td>" + utcWin(r) + "</td><td>" + jstWin(r) + "</td><td>" + esc(JA_TGT[r.tgt] || r.tgt || "—") + "</td></tr>"; }).join("")
+      + "</table></div>"
+      + "<p>英語・中国語・韓国語などを含む全言語の時間表は <a href='/ja/stations/nhk-radio-japan/'>NHKワールド・ラジオ日本の周波数・時間表</a>にあります。</p>"
+      + "<h2>あわせて読みたい</h2><ul style='margin:0 0 1rem 1.2rem'>"
+      + "<li><a href='/ja/stations/radio-nikkei-1/'>ラジオNIKKEI 第1</a>・<a href='/ja/stations/radio-nikkei-2/'>第2</a>：国内向けの短波放送</li>"
+      + "<li><a href='/ja/'>日本で聞ける短波放送 周波数一覧</a></li>"
+      + "<li><a href='/ja/bcl/'>BCL入門：短波放送の聞き方</a></li></ul>"
+      + "<p style='font-size:.78rem;color:#6b5f52'>出典：NHK（2026年2月12日発表）、<a href='https://av.watch.impress.co.jp/docs/news/2085462.html' target='_blank' rel='noopener'>AV Watch</a>、<a href='https://www.soumu.go.jp/soutsu/kanto/bc/radio/list/index.html' target='_blank' rel='noopener'>総務省 関東総合通信局</a>、EIBI 放送予定表。</p>";
+    var f = [
+      ["NHK ラジオの周波数は？", "地域によって違います。東京は NHK AM が 594 kHz、NHK FM が 82.5 MHz、大阪は NHK AM が 666 kHz、NHK FM が 88.1 MHz です。ほかの地域は上の表と NHK の公式サイトで確認してください。"],
+      ["NHK ラジオ第1 と第2 はどうなりましたか？", "2026年3月30日から、ラジオ第1 は NHK AM になりました（周波数は同じ）。ラジオ第2 は 2026年3月29日で放送を終了しました。"],
+      ["NHK の短波放送の周波数は？", "海外向けの NHKワールド・ラジオ日本の日本語放送は、" + esc(SEASON.label) + " の予定表で " + swTop.join("・") + " kHz など " + swF.length + " の周波数を使っています。時間と対象地域は上の表を見てください。"],
+      ["NHK ラジオはネットでも聞けますか？", "国内向けの番組は NHK の公式ネット配信で聞くことができます。短波のラジオ日本は WebSDR などのオンライン受信機でも聞けます。"]
+    ];
+    b += seoFaqHtml(f) + seoFaqLd(f) + JA_MORE;
+    write("ja/nhk/index.html", shell({
+      lang: "ja",
+      title: "NHKラジオ 周波数一覧（" + yr + "年）NHK AM・FM・短波ラジオ日本 | ShortwaveHQ",
+      desc: "NHK ラジオの周波数一覧。東京・大阪など主な地域の NHK AM（旧ラジオ第1）と NHK FM、海外向け短波 NHKワールド・ラジオ日本の日本語放送の周波数と時間を掲載。",
+      canonical: "/ja/nhk/", kicker: "日本語 · NHK ラジオ",
+      h1: "<span style=\"color:#c0392b\">NHK</span>ラジオ 周波数一覧",
+      bodyHtml: b,
+      breadcrumbs: [["ホーム", "/"], ["短波放送 周波数一覧", "/ja/"], ["NHKラジオ 周波数", "/ja/nhk/"]]
+    }));
+    urls.push("/ja/nhk/");
   })();
   var JA_PRINT = "<p class=\"noprint\" style=\"margin:.4rem 0 1rem\"><button type=\"button\" onclick=\"window.print()\" class=\"cta o\" style=\"cursor:pointer;font:inherit;font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:600\">\uD83D\uDDA8 印刷・PDFで保存</button> <span style=\"font-size:.8rem\">一覧を印刷したり、PDFとして保存したりできます（印刷画面で「PDFに保存」を選択）。</span></p><style>@media print{.mast,.crumbs,.noprint,footer,.cta{display:none!important}body{background:#fff!important;color:#000!important}table,th,td{color:#000!important;background:#fff!important;border-color:#999!important}a{color:#000!important;text-decoration:none}}</style>";
   write("ja/index.html", shell({
@@ -2866,6 +2930,10 @@ var NSL_BUILT = false;
   function stnLk(n) { return stnLinkHtml(n); }
 
   var body = "<p class='lede'>The " + esc(SEASON.label) + " EIBI schedule lists <strong>" + nS + " numbers and mystery stations</strong> on <strong>" + nF + " frequencies</strong>. Numbers stations don't publish schedules, so these entries come from hobbyist logs. Times are UTC and can change without notice. For what they are and who runs them, read <a href='/numbers-stations-explained/'>Numbers Stations Explained</a>.</p>";
+  (function () {
+    var e = ["E06", "E07", "E11", "S06"].filter(function (c) { return nm.some(function (n) { return n.indexOf(c + " ") === 0; }); });
+    body += "<p style=\"font-size:.92rem;background:#181c22;border:1px solid #3a4252;border-radius:6px;padding:.7rem .9rem;margin:.6rem 0\"><strong>Quick answer:</strong> Yes, numbers stations are still active. This season's schedule lists " + nS + " of them on " + nF + " shortwave frequencies" + (e.length ? ", including " + e.join(", ") : "") + ". The best-known military marker, <a href=\"/stations/uvb-76/\">UVB-76 \u201cThe Buzzer\u201d</a>, is on 4625 kHz around the clock. Times below are UTC.</p>";
+  })();
 
   // on air now
   var seenA = {}, act = [];
@@ -3039,7 +3107,7 @@ var ZH_BUILT = false, ES_BUILT = false, DE_BUILT = false, KO_BUILT = false, PT_B
     body += "<h2>" + C.hHow + "</h2>" + C.howHtml;
 
     var faq = C.faq({ nS: nS, nF: nF, stns: stns, freqs: freqs, nmPlain: nmPlain });
-    if (extra.faq) faq.splice(Math.min(2, faq.length), 0, extra.faq);
+    if (extra.faq) { var xf = Array.isArray(extra.faq[0]) ? extra.faq : [extra.faq]; Array.prototype.splice.apply(faq, [Math.min(2, faq.length), 0].concat(xf)); }
     body += seoFaqHtml(faq) + seoFaqLd(faq);
     body += "<p><a class='cta' href='/listen-online/'>" + C.cta + "</a></p>";
     body += "<h2>" + C.hRel + "</h2><div class='tags'>" + C.related + "</div>";
@@ -3099,14 +3167,17 @@ var ZH_BUILT = false, ES_BUILT = false, DE_BUILT = false, KO_BUILT = false, PT_B
       var t = "<h2>NHK 世界广播（日本）中文短波频率</h2><p>时刻表中 NHK 世界广播（NHK Radio Japan）安排了 " + list.length + " 个中文短波时段，频率和时间如下。</p><table><tr><th>频率</th><th>播出时间（UTC）</th><th>北京时间</th><th>对象地区</th></tr>";
       list.forEach(function (r) { t += "<tr><td>" + freqLinkHtml(String(kHz(r.freq))) + "</td><td>" + h.utcWin(r) + "</td><td>" + h.locWin(r) + "</td><td>" + esc(ZH_TGT[r.tgt] || r.tgt || "—") + "</td></tr>"; });
       t += "</table>";
-      return { html: t, faq: ["NHK 中文短波频率是多少？", "时刻表中 NHK 世界广播的中文短波频率有 " + fl.join("、") + " kHz。不同频率对应不同的播出时段和对象地区，请参考上表。"] };
+      var cri = uniq(allRows.filter(function (r) { return r.stn === "China Radio International"; }).map(function (r) { return String(kHz(r.freq)); })).sort(function (a, b) { return a - b; });
+      var fq = [["NHK 中文短波频率是多少？", "时刻表中 NHK 世界广播的中文短波频率有 " + fl.join("、") + " kHz。不同频率对应不同的播出时段和对象地区，请参考上表。"]];
+      if (cri.length >= 3) fq.push(["中国国际广播电台的中文短波频率是多少？", "本季时刻表中，中国国际广播电台（CRI）的中文短波广播使用 " + cri.slice(0, 8).join("、") + (cri.length > 8 ? " 等" : "") + " kHz。具体播出时间见上方的频率表。"]);
+      return { html: t, faq: fq };
     },
     faq: function (c) {
       return [
         ["中文短波广播有哪些频率？", SEASON.label + " 时刻表中有 " + c.nS + " 个电台用中文广播，较常用的频率包括 " + c.freqs.slice(0, 5).join("、") + " kHz。不同时间和季节适合收听的频率不同。"],
         ["哪些电台提供中文短波广播？", "时刻表中中文播出较多的电台包括 " + c.stns.slice(0, 6).map(c.nmPlain).join("、") + " 等。"],
         ["UTC 如何换算成北京时间？", "北京时间 = UTC + 8 小时。例如 UTC 12:00 即北京时间 20:00，UTC 20:00 即北京时间次日 04:00。"],
-        ["没有收音机能收听短波广播吗？", "可以。用网络上的 WebSDR 或 KiwiSDR 接收机，在浏览器中即可收听短波广播。本站的 “Listen Online” 页面提供接收机链接。"]
+        ["没有收音机能收听短波广播吗？有哪些短波收听网站？", "可以。用网络上的 WebSDR 或 KiwiSDR 接收机，在浏览器中即可收听真实的短波信号，例如荷兰特文特大学的 WebSDR。本站的 “Listen Online” 页面提供接收机链接。"]
       ];
     },
     cta: "没有收音机？在线收听（Listen Online）", hRel: "相关页面",
