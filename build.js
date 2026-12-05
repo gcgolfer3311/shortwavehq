@@ -203,6 +203,7 @@ var OVR_NOTES = {}, SCH_OVERRIDDEN = false;
 // the EIBI listing (e.g. "ashna radio" for "VoA Radio Ashna"). {F} = frequencies.
 var STATION_SEO = {
   "BBC": { hubName: "BBC World Service", title: "BBC Shortwave Frequencies & Schedule" },
+  "Radio Romania International": { hubTitle: "Radio Romania International English Shortwave Frequencies {Y}", hubDesc: "Radio Romania International's English shortwave frequencies and UTC times ({S}), the best frequency tonight, and how to listen online. Updated daily." },
   "VoA Radio Ashna": { title: "Radio Ashna (VOA Pashto & Dari) Frequencies & Times", desc: "Radio Ashna, VOA's Pashto and Dari service to Afghanistan, on shortwave: {F} kHz. Full 2026 schedule with UTC times and live on-air status." }
 };
 console.log("Schedule season: " + SEASON.label + " (" + SEASON.valid + "), next: " + SEASON.next.label);
@@ -760,7 +761,7 @@ function hubValidYt(id) { return /^[A-Za-z0-9_-]{6,20}$/.test(String(id || ""));
 console.log("Station hubs: " + HUB_ORDER.length + " stations" + (TNE ? "" : " (engine missing: best-frequency tables skipped)"));
 
 // ── 6. Station pages ─────────────────────────────────────────────
-var FX = require("./build_features.js")({ SITE: SITE, SEASON: SEASON, esc: esc, kHz: kHz, write: write, ROOT: __dirname });
+var FX = require("./build_features.js")({ SITE: SITE, SEASON: SEASON, esc: esc, kHz: kHz, write: write, ROOT: __dirname, seoFaqHtml: seoFaqHtml, seoFaqLd: seoFaqLd });
 for (var sn = 0; sn < stationNames.length; sn++) {
   var name = stationNames[sn];
   // Skip placeholder/junk station names entirely
@@ -791,7 +792,7 @@ for (var sn = 0; sn < stationNames.length; sn++) {
   if (desc.length > 160) desc = name + " shortwave schedule 2026: " + freqs.length + " frequenc" + (freqs.length > 1 ? "ies" : "y") + ", UTC times and live on-air status.";
   if (title.length > 70) title = name + " Shortwave Schedule | ShortwaveHQ";
   if (title.length > 70) title = name + " Schedule | ShortwaveHQ";
-  if (STATION_SEO[name]) { title = STATION_SEO[name].title + " | ShortwaveHQ"; if (STATION_SEO[name].desc) desc = STATION_SEO[name].desc.replace("{F}", topF.join(", ")); }
+  if (STATION_SEO[name] && STATION_SEO[name].title) { title = STATION_SEO[name].title + " | ShortwaveHQ"; if (STATION_SEO[name].desc) desc = STATION_SEO[name].desc.replace("{F}", topF.join(", ")); }
   var FXS = FX.station(name, sl, rows);
   var tbl = "<table><thead><tr><th>Frequency</th><th>Time (UTC)</th><th>Language</th><th>Target</th><th>Transmitter Site</th><th>Power</th><th>Calendar</th></tr></thead><tbody>";
   for (var ri = 0; ri < rows.length; ri++) {
@@ -963,6 +964,8 @@ for (var sn = 0; sn < stationNames.length; sn++) {
     title = ht + " | ShortwaveHQ";
     desc = hn + " shortwave schedule (" + SEASON.label + "): frequencies, UTC times, English broadcasts and the best frequency tonight. Updated daily.";
     if (desc.length > 160) desc = hn + " shortwave schedule: frequencies, UTC times and English broadcasts. Updated daily.";
+    if (STATION_SEO[name] && STATION_SEO[name].hubTitle) { title = STATION_SEO[name].hubTitle.replace("{Y}", hy); if (title.length <= 56) title += " | ShortwaveHQ"; }
+    if (STATION_SEO[name] && STATION_SEO[name].hubDesc) desc = STATION_SEO[name].hubDesc.replace("{S}", SEASON.label);
   }
   if (JA_ST[name]) body = "<p lang=\"ja\" style=\"font-size:.85rem\"><a href=\"/ja/stations/" + sl + "/\">\u65e5\u672c\u8a9e\uff1a\u5468\u6ce2\u6570\u3068\u653e\u9001\u6642\u9593\uff08\u65e5\u672c\u6642\u9593\uff09\u2192</a></p>" + body;
   body += gearBox("Radios that can hear " + name, "Any of these portable shortwave radios can tune " + esc(name) + "'s frequencies. A few metres of wire as an outdoor antenna makes a bigger difference than the radio.");
@@ -1183,16 +1186,16 @@ function onAirUntil(r) {
   if (r.s === 0 && r.e >= 1440) return "continuous";
   return fmtTime(r.e >= 1440 ? r.e - 1440 : r.e) + " UTC";
 }
-function onAirSection(max, heading) {
+function onAirSection(max, heading, tune) {
   var oa = onAirNowRows(max);
   if (!oa.rows.length) return { html: "", oa: oa };
   var t = "<h2>" + heading + "</h2><p>As of <strong>" + BUILD_NOW_LABEL + "</strong>, <strong>" + oa.stations + " shortwave radio station" + (oa.stations === 1 ? " is" : "s are") + " scheduled to be on the air</strong> across " + oa.total + " frequency slots (EIBI " + SEASON.label + " schedule, rebuilt daily). English-language broadcasts are listed first. For up-to-the-minute status, use the <a href=\"/\">live tracker</a>.</p>"
-    + "<table><tr><th>Station</th><th>Frequency</th><th>Language</th><th>Target</th><th>On air until</th></tr>";
+    + "<table><tr><th>Station</th><th>Frequency</th><th>Language</th><th>Target</th><th>On air until</th>" + (tune ? "<th>Listen</th>" : "") + "</tr>";
   for (var i = 0; i < oa.rows.length; i++) {
     var r = oa.rows[i], kk = String(kHz(r.freq));
     var sc = (stationSlug[r.stn] && byStation[r.stn] && byStation[r.stn].length >= MIN_STATION_ENTRIES) ? "<a href=\"/stations/" + stationSlug[r.stn] + "/\">" + esc(r.stn) + "</a>" : esc(r.stn);
     var fc = (byFreq[kk] && byFreq[kk].length >= MIN_FREQ_ENTRIES) ? "<a href=\"/frequency/" + kk + "-khz/\">" + kk + " kHz</a>" : kk + " kHz";
-    t += "<tr><td>" + sc + "</td><td>" + fc + "</td><td>" + esc(r.lang || "\u2014") + "</td><td>" + esc(r.tgt || "\u2014") + "</td><td>" + onAirUntil(r) + "</td></tr>";
+    t += "<tr><td>" + sc + "</td><td>" + fc + "</td><td>" + esc(r.lang || "\u2014") + "</td><td>" + esc(r.tgt || "\u2014") + "</td><td>" + onAirUntil(r) + "</td>" + (tune ? "<td><a href=\"http://websdr.ewi.utwente.nl:8901/?tune=" + kk + "am\" target=\"_blank\" rel=\"nofollow noopener\">Tune \u25B6</a></td>" : "") + "</tr>";
   }
   t += "</table>";
   return { html: t, oa: oa };
@@ -1263,7 +1266,7 @@ function freqLinkHtml(kk) {
 }
 
 // ── Listen Online / On-Air Now landing page ─────────────────────
-var LO_ONAIR = onAirSection(12, "Shortwave Radio Stations On Air Right Now");
+var LO_ONAIR = onAirSection(12, "Shortwave Radio Stations On Air Right Now", true);
 var LO_FAQ = [
   ["Can I listen to shortwave radio online for free?", "Yes. A WebSDR or KiwiSDR is a real shortwave receiver connected to the internet that you tune in your browser, free, with no account or software. Pick a receiver from the links on this page, tune to a frequency from our schedule, and select AM mode for most broadcasts."],
   ["How do I know which shortwave stations are on the air right now?", "Shortwave stations broadcast on published schedules in UTC. ShortwaveHQ lists every station scheduled to be on air at the time of the last daily rebuild (see the table above), and the live tracker on the homepage shows current status as you search."],
@@ -1273,8 +1276,8 @@ var LO_FAQ = [
   ["What time zone do shortwave schedules use?", "UTC (Coordinated Universal Time). Convert the UTC start time to your local time before you tune in, and tune a few minutes early since signals can take a moment to settle."],
   ["What is the best time to listen to shortwave radio?", "Lower bands (49m, 41m, 31m) usually carry best after dark and into the early morning; higher bands (25m, 19m, 16m) often perform better during the day. Which band is strongest depends on the time of day, the season and solar conditions."]
 ];
-var loBody = "<p class=\"lede\">Want to listen to shortwave radio online right now, without owning a receiver? You have two options: a live web-based SDR you tune yourself, or our live database showing exactly which stations are broadcasting on-air at this moment.</p>"
-  + "<p>New to this? Read our step-by-step guide: <a href=\"/how-to-listen-to-shortwave-radio-online/\">how to listen to shortwave radio online</a> (about two minutes, no radio needed).</p>"
+var loBody = "<p style=\"font-size:.95rem;background:#181c22;border:1px solid #3a4252;border-left:4px solid #c0392b;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1rem\"><strong>Quick answer:</strong> Yes, you can listen to shortwave radio online free. Open a WebSDR such as the <a href=\"http://websdr.ewi.utwente.nl:8901/\" target=\"_blank\" rel=\"noopener\">University of Twente receiver</a> in your browser, type in a frequency, and choose AM. No radio, app or account needed." + (LO_ONAIR.oa && LO_ONAIR.oa.stations ? " At the last update, " + LO_ONAIR.oa.stations + " stations were on the air; tap <strong>Tune</strong> in the table below to hear one." : "") + "</p>"
+  + "<p class=\"lede\">Want to hear radio stations from around the world right now, without owning a receiver? You have two options: a live web-based receiver you tune yourself, or our live schedule showing exactly which shortwave stations are on the air at this moment.</p>"
   + "<h2>Option 1: Listen Live via WebSDR</h2><p>A WebSDR is a real shortwave receiver connected to the internet that anyone can tune remotely, free, in your browser. No account, no software install. We link to three independent receiver networks below \u2014 if one is slow or temporarily offline, try another.</p><p><a class=\"cta\" href=\"http://websdr.ewi.utwente.nl:8901/\" target=\"_blank\" rel=\"noopener\">Twente WebSDR (NL)</a> <a class=\"cta o\" href=\"https://kiwisdr.com/public/\" target=\"_blank\" rel=\"noopener\">KiwiSDR Network</a> <a class=\"cta o\" href=\"https://www.receiverbook.de/\" target=\"_blank\" rel=\"noopener\">Receiverbook (all SDR types)</a></p><p>New to this? Read <a href=\"/how-to-listen-to-shortwave-radio-online/\">how to listen to shortwave radio online, step by step</a>.</p>"
   + "<h2>Option 2: See What's On Air Right Now</h2><p>ShortwaveHQ tracks the full 2026 EIBI broadcast schedule and shows you, in real time, which stations are transmitting on which frequency at this exact moment \u2014 so you know what to tune to before you start listening.</p><p><a class=\"cta\" href=\"/\">Open Live Band Conditions &amp; On-Air Tracker</a></p>"
   + LO_ONAIR.html
@@ -1292,7 +1295,7 @@ var loBody = "<p class=\"lede\">Want to listen to shortwave radio online right n
   + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/stations/\">All Stations</a><a href=\"/frequency/\">All Frequencies</a><a href=\"/bands/\">Shortwave Bands</a><a href=\"/schedules-by-country/\">Schedules by Country</a><a href=\"/best-shortwave-radios-for-beginners/\">Best Beginner Radios</a><a href=\"/how-to-listen-to-shortwave-radio-online/\">How to Listen Online</a></div>";
 write("listen-online/index.html", shell({
   title: "Shortwave Radio Online: Listen Free, Live Now | ShortwaveHQ",
-  desc: "Listen to shortwave radio online free: tune live receivers in your browser and see which stations are on air right now. No radio, no app, no signup needed.",
+  desc: "Listen to shortwave radio online free: hear radio stations from around the world on live receivers in your browser. See what's on air now. No app or signup.",
   canonical: "/listen-online/", kicker: "Listen Live \u00b7 On-Air Now \u00b7 International Broadcasts",
   h1: "Listen to Shortwave <span style=\"color:#c0392b\">Radio Online Free</span>", bodyHtml: loBody,
   breadcrumbs: [["Home", "/"], ["Listen Online", "/listen-online/"]]
@@ -1835,36 +1838,64 @@ write("site-tour/index.html", shell({
 urls.push("/site-tour/");
 
 // ── Best Shortwave Radios for Beginners ─────────────────────────
-var brBody = "<p class=\"lede\">If you're buying your first shortwave radio, the honest advice is simpler than most buying guides make it sound: get something with SSB (single sideband) capability, don't overspend before you know if you'll stick with the hobby, and don't judge a radio by FM performance alone \u2014 shortwave reception is a different skill.</p>"
-  + "<h2>Our Top Beginner Pick: Tecsun PL-330</h2><p>At $79\u2013$99, the PL-330 is the radio most 2026 buying guides agree on for a first purchase. It's compact enough to travel with, has real SSB tuning (not a stripped-down version), and its PLL tuning means you can dial in an exact frequency instead of hunting with an analog knob. If you only buy one radio to start, this is the one.</p>"
-  + gearBuy("tecsun-pl-330")
-  + "<h2>Best Value: XHDATA D-808</h2><p>At $59\u2013$79, the D-808 punches well above its price \u2014 full band coverage including SSB and AIR band, with sensitivity that regularly outperforms radios two or three times its cost. If budget is the deciding factor, start here.</p>"
-  + gearBuy("xhdata-d-808")
-  + "<h2>Best for Emergency Prep: Kaito KA500</h2><p>At $39\u2013$59, the KA500 isn't the best pure DXing radio on this list, but it's the most versatile: solar, hand-crank, battery, and USB power, plus NOAA weather alerts. If you want a radio that pulls double duty for emergencies, this is it.</p>"
-  + gearBuy("kaito-ka500")
-  + "<h2>What to Avoid as a Beginner</h2><p>Skip radios with no SSB mode \u2014 you'll be locked out of a huge portion of what makes shortwave interesting (utility stations, ham traffic, numbers stations). Also be cautious of ultra-cheap unbranded radios on marketplace sites with no model name; quality control on those varies wildly.</p>"
-  + "<h2>Not Sure Which One Fits You?</h2><p>Answer two quick questions in the Radio Finder tool on our <a href=\"/\">Equipment page</a> and get a specific recommendation based on your budget and how you plan to use it.</p>"
-  + "<h2>Read Full Reviews</h2><p>We've published hands-on reviews of several budget and mid-range radios, including real-world reception notes and verdicts, in the Reviews section of our <a href=\"/\">homepage</a>.</p>"
-  + "<p style=\"font-size:.78rem;opacity:.75\">Amazon links are affiliate links: ShortwaveHQ earns from qualifying purchases at no extra cost to you.</p>"
-  + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/listen-online/\">Listen Online</a><a href=\"/best-antennas-for-apartments/\">Antennas for Small Spaces</a><a href=\"/stations/\">All Stations</a></div>";
-write("best-shortwave-radios-for-beginners/index.html", shell({
-  title: "Best Shortwave Radios for Beginners (2026) | ShortwaveHQ",
-  desc: "Our picks for the best shortwave radios for beginners in 2026, including the Tecsun PL-330, XHDATA D-808, and Kaito KA500 \u2014 with honest guidance on what to avoid.",
-  canonical: "/best-shortwave-radios-for-beginners/", kicker: "Buying Guide \u00b7 2026",
-  h1: "Best Shortwave Radios for <span style=\"color:#c0392b\">Beginners</span>", bodyHtml: brBody,
-  breadcrumbs: [["Home", "/"], ["Best Radios for Beginners", "/best-shortwave-radios-for-beginners/"]]
-}));
-urls.push("/best-shortwave-radios-for-beginners/");
+// Rewritten Dec 2026: specs come from data/radios.json (via GEAR), no prices
+// (Amazon prices change hourly), quick answer + comparison table + FAQ schema.
+(function () {
+  var PK = [
+    ["tecsun-pl-330", "Best overall", "The safest first radio. It covers the whole shortwave range, adds SSB in 10 Hz steps and synchronous AM, and fits in a shirt pocket. It charges over USB-C, and its ETM+ scan fills 24 memories with whatever is on the air each hour, which is a big help when you don't know where to start."],
+    ["xhdata-d-808", "Best value with SSB", "A larger budget portable with full shortwave and SSB, plus the aircraft band (118–137 MHz) and RDS on FM. Good if you want to hear more than broadcasters without spending much."],
+    ["xhdata-d-219", "Cheapest way to start", "A simple needle-dial pocket radio on two AA batteries. No SSB and no display, but it pulls in the big international stations, and it makes an easy gift. We tested it.", "/reviews/xhdata-d-219/"],
+    ["c-crane-skywave-ssb-2", "Best for travel and emergencies", "Travel size on two AA cells (about 60–70 hours), with SSB, the aircraft band and NOAA weather alerts. A good grab-and-go radio."],
+    ["kaito-ka500", "Best crank radio", "Five ways to power it, including a hand crank and a solar panel, plus the weather band. Basic shortwave only (3.2–22 MHz, no SSB), so it's an emergency radio first and a listening radio second."],
+    ["tecsun-pl-990x", "Best step-up radio", "Tecsun's flagship portable for when you're hooked: SSB, synchronous AM in a larger portable made for listening at home."]
+  ].filter(function (p) { return GEAR[p[0]] && /amazon\.com\/dp\//.test(GEAR[p[0]].buy || ""); });
+  function yn(v) { return v === true ? "Yes" : v === "software" ? "Software" : "No"; }
+  var first = PK[0] ? GEAR[PK[0][0]].name : "Tecsun PL-330";
+  var b = "<p style=\"font-size:.95rem;background:#181c22;border:1px solid #3a4252;border-left:4px solid #c0392b;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1rem\"><strong>Quick answer:</strong> The best shortwave radio for most beginners is the <strong>" + esc(first) + "</strong>: full shortwave coverage, SSB and synchronous AM in a pocket-size radio. On a tighter budget, the XHDATA D-808 adds SSB and the aircraft band, and the XHDATA D-219 is the cheapest simple radio that still pulls in the big international stations.</p>"
+    + "<p class=\"lede\">Buying your first shortwave radio is easier than most guides make it sound. Pick a radio that covers the whole shortwave range, get SSB if you want to hear ham radio and other voice traffic, and add a few meters of wire to the antenna jack. These picks are for different budgets and uses. Every spec comes from the manufacturer's data in our <a href=\"/radios/\">radio database</a>, and the radios marked “tested” we've used ourselves.</p>"
+    + "<h2>Beginner shortwave radios compared</h2><div style=\"overflow-x:auto\"><table><thead><tr><th>Radio</th><th>Best for</th><th>Shortwave</th><th>SSB</th><th>Sync AM</th><th>Power</th></tr></thead><tbody>"
+    + PK.map(function (p) { var r = GEAR[p[0]]; return "<tr><td><a href=\"/radios/" + r.slug + "/\">" + esc(r.name) + "</a></td><td>" + esc(p[1]) + "</td><td>" + esc(String(r.sw || "—").split(" (")[0]) + "</td><td>" + yn(r.ssb) + "</td><td>" + yn(r.sync) + "</td><td>" + esc(String(r.power || "—")) + "</td></tr>"; }).join("")
+    + "</tbody></table></div>"
+    + PK.map(function (p) { var r = GEAR[p[0]]; return "<h2>" + esc(p[1]) + ": " + esc(r.name) + (p[3] ? " (tested)" : "") + "</h2><p>" + esc(p[2]) + "</p>" + gearBuy(p[0]) + (p[3] ? "<p><a href=\"" + p[3] + "\">Read our hands-on " + esc(r.name) + " review →</a></p>" : ""); }).join("")
+    + "<h2>What to look for in your first radio</h2><ul style=\"margin:0 0 1rem 1.2rem;line-height:1.75\">"
+    + "<li><strong>Full shortwave coverage.</strong> 1.7–30 MHz gets you every band. Cheaper radios often stop around 22 MHz, which is fine for the main broadcast bands.</li>"
+    + "<li><strong>SSB</strong> (single sideband) lets you hear ham radio, aviation and maritime voice traffic. Not needed for international broadcasters, but it's where a lot of the fun is. <a href=\"/glossary/ssb/\">What is SSB?</a></li>"
+    + "<li><strong>Synchronous AM</strong> reduces fading distortion on weak broadcasts. Nice to have, not essential.</li>"
+    + "<li><strong>An external antenna jack.</strong> A few meters of wire usually improves reception more than any other upgrade. Try our <a href=\"/tools/longwire-antenna-calculator/\">longwire calculator</a>.</li>"
+    + "<li><strong>Digital tuning.</strong> Typing in an exact frequency from our schedule beats hunting with a knob.</li></ul>"
+    + "<h2>Buying it as a gift?</h2><p>For someone curious but new, the XHDATA D-219 is simple and cheap. For someone who will stick with it, the Tecsun PL-330 is the radio they won't outgrow quickly. Add a <a href=\"https://www.amazon.com/s?tag=shortwave1877-20&k=shortwave+longwire+antenna+kit\" target=\"_blank\" rel=\"nofollow sponsored noopener\">wire antenna kit</a> and they're set. More ideas in our <a href=\"/black-friday-shortwave-radio-deals/\">shortwave radio gift guide</a>.</p>"
+    + "<h2>Once it arrives</h2><p>Open the <a href=\"/\">live search</a> to see what's on the air right now, and check <a href=\"/tonight/\">Tonight</a> for the strongest stations to try first. No radio yet? You can <a href=\"/listen-online/\">listen to shortwave online free</a> in the meantime.</p>"
+    + "<p style=\"font-size:.78rem;opacity:.75\">Amazon links are affiliate links: ShortwaveHQ earns from qualifying purchases at no extra cost to you. We don't list prices because they change daily; the buttons show today's price.</p>";
+  var bf = [
+    ["What is the best shortwave radio for beginners?", "For most people, the " + first + ". It covers the whole shortwave range, has SSB and synchronous AM, and is small enough to carry. The XHDATA D-808 is a cheaper option with SSB, and the XHDATA D-219 is the simplest low-cost radio."],
+    ["Do I need SSB on my first shortwave radio?", "Not to hear international broadcasters like BBC World Service or Radio Romania. You need SSB to hear ham radio, aviation and maritime voice traffic, which many listeners end up enjoying, so it's worth having if your budget allows."],
+    ["Do I need an antenna for a shortwave radio?", "Every portable has a built-in telescopic antenna that works for strong stations. Clipping a few meters of wire to it, or plugging wire into an external antenna jack, is the cheapest upgrade and often improves reception a lot."],
+    ["What is a good shortwave radio for emergencies?", "A radio with several power sources and weather alerts. The Kaito KA500 has a hand crank and solar panel; the C.Crane CC Skywave SSB 2 runs for days on two AA cells and has NOAA weather alerts."],
+    ["Can I listen to shortwave without buying a radio?", "Yes. WebSDR and KiwiSDR receivers let you tune real shortwave radios in your browser for free. See our Listen Online page."]
+  ];
+  var il = { "@context": "https://schema.org", "@type": "ItemList", "name": "Best shortwave radios for beginners", "itemListElement": PK.map(function (p, i) { return { "@type": "ListItem", "position": i + 1, "name": GEAR[p[0]].name, "url": SITE + "/radios/" + p[0] + "/" }; }) };
+  b += seoFaqHtml(bf) + seoFaqLd(bf) + "<script type=\"application/ld+json\">" + JSON.stringify(il) + "</script>"
+    + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/radios/\">Radio Database</a><a href=\"/compare/\">Compare Radios</a><a href=\"/handheld-radios-with-shortwave/\">Handheld Radios With Shortwave</a><a href=\"/best-antennas-for-apartments/\">Antennas for Small Spaces</a><a href=\"/listen-online/\">Listen Online</a></div>";
+  write("best-shortwave-radios-for-beginners/index.html", shell({
+    title: "Best Shortwave Radios for Beginners (" + BUILD_NOW.getUTCFullYear() + "): Tested Picks",
+    desc: "The best shortwave radios for beginners, compared: Tecsun PL-330, XHDATA D-808, D-219 and more. SSB, sync AM, power and gift picks, with honest advice.",
+    canonical: "/best-shortwave-radios-for-beginners/", kicker: "Buying Guide · " + BUILD_NOW.getUTCFullYear(),
+    h1: "Best Shortwave Radios for <span style=\"color:#c0392b\">Beginners</span>", bodyHtml: b,
+    breadcrumbs: [["Home", "/"], ["Best Radios for Beginners", "/best-shortwave-radios-for-beginners/"]]
+  }));
+  urls.push("/best-shortwave-radios-for-beginners/");
+})();
 
 // ── AM Radio DX Guide (/am-radio-dx-guide/) ─────────────────────
 var amFaq = [
+  ["What is AM radio DXing?", "AM radio DXing is the hobby of tuning for distant AM (medium wave) stations, usually at night, when signals travel by skywave. Listeners log the station, the frequency and the distance, and many keep a list of their farthest catches."],
   ["What is AM broadcasting?", "AM broadcasting is radio that uses amplitude modulation on the medium wave (MW) band, 530\u20131700 kHz in North America. It is the original broadcast radio band, with stations on channels spaced 10 kHz apart in the Americas (9 kHz in most of the world)."],
   ["Why do AM radio stations travel farther at night?", "During the day the lowest layer of the ionosphere absorbs AM signals, so you mostly hear stations through ground wave, within roughly 100 miles. After sunset that layer fades, and AM signals can bounce off the higher ionosphere (skywave) and arrive hundreds or even thousands of miles away."],
-  ["What is AM DXing?", "AM DXing is the hobby of tuning for distant AM stations, usually at night. Listeners log the station, the frequency and the distance, and many keep a list of the farthest catches."],
   ["What radio do I need to hear distant AM stations?", "Any portable with a good AM (MW) tuner works, but a rotatable ferrite or loop antenna and narrow bandwidth filters help a lot. A pocket radio with a plug-in ferrite rod, like the ZHIWHIS ZWS-A330, pulled in stations up to 814 miles away in our test."],
   ["When is the best time to listen for distant AM stations?", "From shortly after local sunset to just before sunrise, with the best results often after midnight. Winter nights usually give longer-distance AM reception than summer."]
 ];
-var amBody = "<p class=\"lede\">AM broadcasting is the original radio band, and at night it turns into a long-distance band. This guide explains AM radio stations, why they travel hundreds of miles after dark, and how to hear them, using real catches from our own test in San Tan Valley, Arizona.</p>"
+var amBody = "<p style=\"font-size:.95rem;background:#181c22;border:1px solid #3a4252;border-left:4px solid #c0392b;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1rem\"><strong>Quick answer:</strong> AM radio DXing is the hobby of tuning in distant AM (medium wave) stations, usually at night, when signals bounce off the ionosphere and can travel hundreds or thousands of miles. All you need is an AM radio, ideally one with a rotatable antenna, and a quiet spot after dark.</p>"
+  + "<p class=\"lede\">AM broadcasting is the original radio band, and at night it turns into a long-distance band. This guide explains AM radio stations, why they travel hundreds of miles after dark, and how to hear them, using real catches from our own test in San Tan Valley, Arizona.</p>"
   + "<h2>What Is AM Broadcasting?</h2><p>AM (amplitude modulation) broadcasting uses the medium wave band, 530\u20131700 kHz in North America. Stations are spaced 10 kHz apart in the Americas, and 9 kHz in most of the rest of the world. It is the band behind talk radio, sports, news and many classic stations.</p>"
   + "<h2>Why AM Stations Travel Farther at Night</h2><p>In daytime the lowest layer of the ionosphere absorbs AM signals, so you hear mostly the local ground wave. After sunset that layer fades. AM signals can then bounce off the higher ionosphere and come down hundreds or thousands of miles away. This is called skywave, and it is why a 50,000-watt &ldquo;clear channel&rdquo; station can cover half a continent after dark.</p>"
   + "<h2>Our AM Catches: A Real Log</h2><p>We tested the <a href=\"/reviews/zhiwhis-zws-a330/\">ZHIWHIS ZWS-A330</a> with its plug-in ferrite rod antenna after midnight from San Tan Valley, Arizona. These are the stations we logged.</p>"
@@ -1887,10 +1918,10 @@ var amBody = "<p class=\"lede\">AM broadcasting is the original radio band, and 
   + seoFaqHtml(amFaq) + seoFaqLd(amFaq)
   + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/listen-online/\">Listen Online</a><a href=\"/tonight/\">Tonight</a><a href=\"/bands/\">Shortwave Bands</a><a href=\"/band-scans/\">Band Scans</a><a href=\"/best-antennas-for-apartments/\">Antennas for Small Spaces</a></div>";
 write("am-radio-dx-guide/index.html", shell({
-  title: "AM Radio DX Guide: How to Hear Distant AM Stations at Night",
-  desc: "What AM broadcasting is, why AM stations travel farther at night, and how to hear them. Real log: San Francisco, Salt Lake City and Oklahoma City from Arizona.",
+  title: "What Is AM Radio DXing? How to Hear Distant AM Stations at Night",
+  desc: "AM radio DXing explained: why AM stations travel farther at night and how to hear them. Real log of San Francisco, Salt Lake City and Oklahoma City from Arizona.",
   canonical: "/am-radio-dx-guide/", kicker: "Guide \u00b7 AM Broadcasting \u00b7 DX",
-  h1: "AM Radio DX Guide: <span style=\"color:#c0392b\">Hear Distant Stations</span>", bodyHtml: amBody,
+  h1: "AM Radio DXing: <span style=\"color:#c0392b\">Hear Distant Stations</span>", bodyHtml: amBody,
   breadcrumbs: [["Home", "/"], ["AM Radio DX Guide", "/am-radio-dx-guide/"]]
 }));
 urls.push("/am-radio-dx-guide/");
@@ -1938,8 +1969,9 @@ urls.push("/handheld-radios-with-shortwave/");
     ["rtl-sdr-blog-v4", "Best for computer tinkerers", "Plugs into a computer and shows the band as a live waterfall. Covers shortwave through its built-in upconverter, plus VHF and UHF."]
   ].filter(function (p) { var r = GEAR[p[0]]; return r && /amazon\.com\/(dp|s)/.test(r.buy || ""); });
   if (BF.length < 5) return;
-  var body = "<p class=\"lede\">Black Friday and Cyber Monday are the best time of year to buy a shortwave radio, and a radio makes a great gift for anyone curious about what's on the air. These are the radios worth buying on sale, who each one suits, and how to tell a real deal from a fake one.</p>"
-    + "<p style=\"font-size:.85rem\">We don't list prices here because Amazon's change by the hour. Every button opens the live listing, so you see today's real price.</p>"
+  var body = "<p style=\"font-size:.95rem;background:#181c22;border:1px solid #3a4252;border-left:4px solid #c0392b;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1rem\"><strong>Quick answer:</strong> The best shortwave radio gift for most people is the <strong>Tecsun PL-330</strong>, a pocket radio with full shortwave, SSB and synchronous AM. For a budget gift or stocking stuffer, the <strong>XHDATA D-219</strong> is simple and runs on AA batteries. Add a wire antenna kit and they're set.</p>"
+    + "<p class=\"lede\">A shortwave radio is a great gift for anyone curious about what's on the air, from a teenager into gadgets to someone who grew up listening to world radio. These are the radios worth giving, who each one suits, and how to tell a real holiday deal from a fake one.</p>"
+    + "<p style=\"font-size:.85rem\">We don't list prices here because Amazon's change by the hour. Every button opens the live listing, so you see today's real price. <strong>Ordering for the holidays?</strong> Check the delivery date on the Amazon listing before you buy, and look for the extended holiday return window on your order page.</p>"
     + "<h2>The picks</h2>"
     + BF.map(function (p) {
       var r = GEAR[p[0]];
@@ -1966,7 +1998,7 @@ urls.push("/handheld-radios-with-shortwave/");
     + "<p>Once it arrives, use our <a href=\"/\">live search</a> to see what's on the air right now, and <a href=\"/tonight/\">Tonight</a> for the best stations to try first. Comparing more models? See the <a href=\"/radios/\">radio database</a> and <a href=\"/best-shortwave-radios-for-beginners/\">best radios for beginners</a>.</p>"
     + "<p style=\"font-size:.75rem;color:#b4c0d0\">Amazon links are affiliate links: ShortwaveHQ earns from qualifying purchases at no extra cost to you. Specs come from manufacturer data in our <a href=\"/radios/\">radio database</a>.</p>";
   var bfFaq = [
-    ["Is Black Friday a good time to buy a shortwave radio?", "Yes. Many radios sold on Amazon drop in price for Black Friday and Cyber Monday. Check the listing's price history with a tool like camelcamelcamel or Keepa to confirm the discount is real."],
+    ["Is the holiday season a good time to buy a shortwave radio?", "Often, yes. Many radios sold on Amazon drop in price around Black Friday, Cyber Monday and the holidays. Check the listing's price history with a tool like camelcamelcamel or Keepa to confirm a discount is real."],
     ["What is the best shortwave radio to give as a gift?", "The Tecsun PL-330 is the best all-round pick: full shortwave coverage with SSB and synchronous AM in a pocket-size radio. For a low-cost stocking stuffer, the XHDATA D-219 is simple and runs on AA batteries."],
     ["Do I need SSB?", "Only if you want to hear ham radio and other voice traffic that uses single sideband. For international broadcast stations, a radio without SSB is fine."],
     ["Do I need an antenna?", "Every portable has a built-in telescopic antenna, but a few meters of wire clipped to the antenna jack is the cheapest upgrade and often improves reception a lot."]
@@ -1974,11 +2006,11 @@ urls.push("/handheld-radios-with-shortwave/");
   body += seoFaqHtml(bfFaq) + seoFaqLd(bfFaq)
     + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/?page=reviews\">All Reviews</a><a href=\"/radios/\">Radio Database</a><a href=\"/compare/\">Compare Radios</a><a href=\"/handheld-radios-with-shortwave/\">Handheld Radios With Shortwave</a><a href=\"/best-antennas-for-apartments/\">Antennas</a></div>";
   write("black-friday-shortwave-radio-deals/index.html", shell({
-    title: "Black Friday Shortwave Radio Deals 2026: Best Picks | ShortwaveHQ",
-    desc: "The shortwave radios worth buying this Black Friday and Cyber Monday: gift, budget, travel and serious picks, plus how to spot a fake deal.",
-    canonical: "/black-friday-shortwave-radio-deals/", kicker: "Guide · Black Friday & Holiday Gifts · 2026",
-    h1: "Black Friday <span style=\"color:#c0392b\">Shortwave Radio</span> Deals", bodyHtml: body,
-    breadcrumbs: [["Home", "/"], ["Black Friday Shortwave Radio Deals", "/black-friday-shortwave-radio-deals/"]]
+    title: "Best Shortwave Radio Gifts 2026: Picks for Every Budget",
+    desc: "The best shortwave radios to give as gifts in 2026: pocket, budget, travel, emergency and serious-listener picks, plus how to spot a real holiday deal.",
+    canonical: "/black-friday-shortwave-radio-deals/", kicker: "Gift Guide · Holiday 2026",
+    h1: "Shortwave Radio <span style=\"color:#c0392b\">Gift Guide</span>", bodyHtml: body,
+    breadcrumbs: [["Home", "/"], ["Shortwave Radio Gift Guide", "/black-friday-shortwave-radio-deals/"]]
   }));
   urls.push("/black-friday-shortwave-radio-deals/");
 })();

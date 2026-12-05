@@ -235,9 +235,7 @@ module.exports = function (C) {
       if (/Discontinued/i.test(a.status) || /Discontinued/i.test(b.status)) L.push("The " + (/Discontinued/i.test(a.status) ? a.name : b.name) + " is discontinued and only available used.");
       return L;
     }
-    function pickLines(a, b) {
-      var L = [];
-      function why(x, y) {
+    function why(x, y) {
         var w = x.bestFor ? [x.bestFor] : [];
         if ((x.ssb === true) && y.ssb !== true) w.push("you want SSB for amateur and utility listening");
         if (x.sync === true && y.sync !== true) w.push("you want synchronous AM to fight fading");
@@ -259,6 +257,8 @@ module.exports = function (C) {
           return true;
         });
       }
+    function pickLines(a, b) {
+      var L = [];
       var wa = why(a, b), wb = why(b, a);
       L.push("<p><strong>Choose the " + esc(a.name) + "</strong> if " + (wa.length ? wa.slice(0, 3).join(", ") : "it fits your budget and listening better; see the full table below") + ".</p>");
       L.push("<p><strong>Choose the " + esc(b.name) + "</strong> if " + (wb.length ? wb.slice(0, 3).join(", ") : "it fits your budget and listening better; see the full table below") + ".</p>");
@@ -271,7 +271,9 @@ module.exports = function (C) {
       var dl = diffLines(a, b);
       var faq = [["Which is better for shortwave, the " + a.name + " or the " + b.name + "?", "It depends on what you listen to. " + dl.slice(0, 3).join(" ") + " See the full spec table for every difference."],
         ["Do both radios have SSB?", "The " + a.name + ": " + yn(a.ssb).replace(/<[^>]+>/g, "") + ". The " + b.name + ": " + yn(b.ssb).replace(/<[^>]+>/g, "") + "."]];
-      var body = "<p class=\"lede\">The " + esc(a.name) + " and " + esc(b.name) + " side by side: shortwave coverage, SSB, synchronous AM, power and size, from manufacturer and retailer specifications.</p>"
+      var qa = why(a, b), qb = why(b, a);
+      var quick = (qa.length || qb.length) ? "<p style=\"font-size:.95rem;background:#181c22;border:1px solid #3a4252;border-left:4px solid #c0392b;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1rem\"><strong>Quick answer:</strong> " + (qa.length ? "Get the " + esc(a.name) + " if " + esc(qa[0]) + ". " : "") + (qb.length ? "Get the " + esc(b.name) + " if " + esc(qb[0]) + "." : "") + "</p>" : "";
+      var body = quick + "<p class=\"lede\">The " + esc(a.name) + " and " + esc(b.name) + " side by side: shortwave coverage, SSB, synchronous AM, power and size, from manufacturer and retailer specifications.</p>"
         + "<h2>Key differences</h2>" + (dl.length ? "<ul style=\"margin:0 0 1rem 1.2rem\">" + dl.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "<p>The listed specifications are very close.</p>")
         + "<h2>Which should you buy?</h2>" + pickLines(a, b)
         + "<p>" + buyBtn(a).replace("Check price", "Check " + esc(a.name) + " price") + buyBtn(b).replace("Check price", "Check " + esc(b.name) + " price").replace("class=\"btn\"", "class=\"btn o\"") + "</p>"
@@ -279,7 +281,9 @@ module.exports = function (C) {
         + "<p class=\"small\">Sources: " + esc(a.name) + " \u2014 " + srcLinks(a.src) + "; " + esc(b.name) + " \u2014 " + srcLinks(b.src) + ". \u201cNot listed\u201d means the source does not state it.</p>"
         + "<p><a href=\"/radios/" + a.slug + "/\">" + esc(a.name) + " specs</a> \u00b7 <a href=\"/radios/" + b.slug + "/\">" + esc(b.name) + " specs</a> \u00b7 <a href=\"/compare/\">All comparisons</a></p>"
         + faqHtml(faq) + faqLd(faq);
-      var title = a.name + " vs " + b.name + " | ShortwaveHQ";
+      var title = a.name + " vs " + b.name + (a.type === "SDR" || b.type === "SDR" ? ": Which SDR to Buy?" : ": Which Shortwave Radio to Buy?");
+      if (title.length > 70) title = a.name + " vs " + b.name + ": Which to Buy?";
+      if (title.length > 70) title = a.name + " vs " + b.name + " | ShortwaveHQ";
       if (title.length > 70) title = a.name.replace(/^(Tecsun|XHDATA|Sangean|C\.Crane|Sony|ZHIWHIS|Elecevolve|SDRplay|Airspy|Kaito) /, "") + " vs " + b.name + " | ShortwaveHQ";
       if (title.length > 70) title = a.name + " vs " + b.name;
       var desc = clip(a.name + " vs " + b.name + ": shortwave coverage, SSB, synchronous AM, power, size and weight compared side by side. " + (dl[0] || ""), 158);
@@ -318,13 +322,15 @@ module.exports = function (C) {
       var body = "<p class=\"lede\"><strong>" + esc(g.t) + ":</strong> " + esc(g.s) + "</p>" + g.b
         + (g.links && g.links.length ? "<h2>Use it on ShortwaveHQ</h2><div class=\"tags\">" + g.links.map(function (l) { return "<a href=\"" + l[1] + "\">" + esc(l[0]) + "</a>"; }).join("") + "</div>" : "")
         + (rel.length ? "<h2>Related terms</h2><div class=\"tags\">" + rel.map(function (s) { return "<a href=\"/glossary/" + s + "/\">" + esc(GBY[s].t) + "</a>"; }).join("") + "</div>" : "")
+        + (g.faq && g.faq.length && C.seoFaqHtml ? C.seoFaqHtml(g.faq) + C.seoFaqLd(g.faq) : "")
         + "<p><a href=\"/glossary/\">\u2190 Full shortwave glossary</a></p>"
         + ld({ "@context": "https://schema.org", "@type": "DefinedTerm", "name": g.t, "description": g.s, "url": SITE + "/glossary/" + g.slug + "/", "inDefinedTermSet": SITE + "/glossary/" });
       var short = g.t.replace(/\s*\(.*\)$/, "");
       var title = "What Is " + short + "? Shortwave Glossary | ShortwaveHQ";
       if (title.length > 70) title = short + " Explained | ShortwaveHQ";
       if (title.length > 70) title = short + " | ShortwaveHQ";
-      page("/glossary/" + g.slug + "/", { title: title, desc: clip(short + ": " + g.s, 158), canonical: "/glossary/" + g.slug + "/", kicker: "Shortwave Glossary", h1: "What is " + esc(short) + "?", bodyHtml: body, breadcrumbs: [["Home", "/"], ["Glossary", "/glossary/"], [short, "/glossary/" + g.slug + "/"]] });
+      if (g.title) title = g.title.length <= 56 ? g.title + " | ShortwaveHQ" : g.title;
+      page("/glossary/" + g.slug + "/", { title: title, desc: g.desc || clip(short + ": " + g.s, 158), canonical: "/glossary/" + g.slug + "/", kicker: "Shortwave Glossary", h1: g.h1 || "What is " + esc(short) + "?", bodyHtml: body, breadcrumbs: [["Home", "/"], ["Glossary", "/glossary/"], [short, "/glossary/" + g.slug + "/"]] });
     });
     var gs = GL.slice().sort(function (a, b) { return a.t.localeCompare(b.t); });
     var gIdx = "<p class=\"lede\">" + GL.length + " shortwave radio terms in plain English, from SINPO and SSB to the grey line and MUF.</p><div class=\"az\">"

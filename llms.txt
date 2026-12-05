@@ -16,6 +16,11 @@ Run by Michael Smith (KM7FMJ), based in Arizona, USA. All content is based on pe
 - [Radio Database](https://hqshortwaveradio.com/radios/): specs for shortwave receivers and SDRs (coverage, SSB, synchronous AM, power, size), each sourced; unlisted specs are marked "Not listed", never guessed
 - [Radio Comparisons](https://hqshortwaveradio.com/compare/): side-by-side spec comparisons of popular radios
 - [Shortwave Glossary](https://hqshortwaveradio.com/glossary/): plain-English definitions of shortwave terms (SINPO, SSB, MUF, grey line, etc.)
+- [Listen to Shortwave Online](https://hqshortwaveradio.com/listen-online/): listen to shortwave radio online free on WebSDR/KiwiSDR receivers, with stations on air now and one-tap tune links
+- [Best Shortwave Radios for Beginners](https://hqshortwaveradio.com/best-shortwave-radios-for-beginners/): beginner picks compared (SSB, synchronous AM, coverage, power) from sourced specs
+- [Shortwave Radio Gift Guide](https://hqshortwaveradio.com/black-friday-shortwave-radio-deals/): best shortwave radios to give as gifts, by budget and use
+- [Meter Band Chart](https://hqshortwaveradio.com/glossary/meter-band/): every shortwave meter band (120 m to 11 m) with frequencies in MHz and best listening times
+- [AM Radio DXing Guide](https://hqshortwaveradio.com/am-radio-dx-guide/): what AM DXing is, why AM travels farther at night, with a real long-distance log
 - [Tools](https://hqshortwaveradio.com/tools/): dipole and longwire calculators, UTC converter, frequency/wavelength converter, live grey line map
 - [UVB-76 (The Buzzer)](https://hqshortwaveradio.com/stations/uvb-76/): Russian military marker on 4625 kHz USB, how to listen online, callsign history (UZB-76 to NZhTI), sourced from Priyom
 - [Next Season](https://hqshortwaveradio.com/next-season/): next A/B season start date and an HFCC-based preview when coordination data is published
