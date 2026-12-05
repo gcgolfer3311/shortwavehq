@@ -17,6 +17,7 @@ Run by Michael Smith (KM7FMJ), based in Arizona, USA. All content is based on pe
 - [Radio Comparisons](https://hqshortwaveradio.com/compare/): side-by-side spec comparisons of popular radios
 - [Shortwave Glossary](https://hqshortwaveradio.com/glossary/): plain-English definitions of shortwave terms (SINPO, SSB, MUF, grey line, etc.)
 - [Listen to Shortwave Online](https://hqshortwaveradio.com/listen-online/): listen to shortwave radio online free on WebSDR/KiwiSDR receivers, with stations on air now and one-tap tune links
+- [Shortwave Listening Guide for Beginners](https://hqshortwaveradio.com/shortwave-listening-guide/): how to start shortwave listening (SWL): radio, UTC, which bands to use day and night, English stations to start with
 - [Best Shortwave Radios for Beginners](https://hqshortwaveradio.com/best-shortwave-radios-for-beginners/): beginner picks compared (SSB, synchronous AM, coverage, power) from sourced specs
 - [Shortwave Radio Gift Guide](https://hqshortwaveradio.com/black-friday-shortwave-radio-deals/): best shortwave radios to give as gifts, by budget and use
 - [Meter Band Chart](https://hqshortwaveradio.com/glossary/meter-band/): every shortwave meter band (120 m to 11 m) with frequencies in MHz and best listening times
