@@ -5,6 +5,20 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Follow the Bible Min. shortwave (B-26)
 BEGIN:VEVENT
+UID:follow-the-bible-min-6040-2000@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T200000Z
+DTEND:20261025T203000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Follow the Bible Min. on 6040 kHz (French)
+LOCATION:6040 kHz shortwave
+DESCRIPTION:Follow the Bible Min. on 6040 kHz\, French\, beamed to W. Afric
+ a. Schedule from EIBI B-26 (valid until the A-27 season change). Times can
+  change\; check https://hqshortwaveradio.com/stations/follow-the-bible-min
+ /
+URL:https://hqshortwaveradio.com/stations/follow-the-bible-min/
+END:VEVENT
+BEGIN:VEVENT
 UID:follow-the-bible-min-7315-2000@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T200000Z
@@ -114,6 +128,33 @@ DESCRIPTION:Follow the Bible Min. on 11660 kHz\, English\, beamed to W. Afr
  ica. Schedule from EIBI B-26 (valid until the A-27 season change). Times c
  an change\; check https://hqshortwaveradio.com/stations/follow-the-bible-m
  in/
+URL:https://hqshortwaveradio.com/stations/follow-the-bible-min/
+END:VEVENT
+BEGIN:VEVENT
+UID:follow-the-bible-min-11830-1800@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T180000Z
+DTEND:20261025T183000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Follow the Bible Min. on 11830 kHz (Portuguese)
+LOCATION:11830 kHz shortwave
+DESCRIPTION:Follow the Bible Min. on 11830 kHz\, Portuguese\, beamed to S. 
+ Africa. Schedule from EIBI B-26 (valid until the A-27 season change). Time
+ s can change\; check https://hqshortwaveradio.com/stations/follow-the-bibl
+ e-min/
+URL:https://hqshortwaveradio.com/stations/follow-the-bible-min/
+END:VEVENT
+BEGIN:VEVENT
+UID:follow-the-bible-min-11870-1600@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T160000Z
+DTEND:20261025T163000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Follow the Bible Min. on 11870 kHz (Farsi)
+LOCATION:11870 kHz shortwave
+DESCRIPTION:Follow the Bible Min. on 11870 kHz\, Farsi\, beamed to Iran. Sc
+ hedule from EIBI B-26 (valid until the A-27 season change). Times can chan
+ ge\; check https://hqshortwaveradio.com/stations/follow-the-bible-min/
 URL:https://hqshortwaveradio.com/stations/follow-the-bible-min/
 END:VEVENT
 BEGIN:VEVENT

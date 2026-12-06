@@ -10,11 +10,11 @@ DTSTAMP:20261025T000000Z
 DTSTART:20261025T010000Z
 DTEND:20261025T020000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
-SUMMARY:Radio Habana Cuba on 15140 kHz (English)
+SUMMARY:Radio Habana Cuba on 15140 kHz (CR)
 LOCATION:15140 kHz shortwave
-DESCRIPTION:Radio Habana Cuba on 15140 kHz\, English\, beamed to North Amer
- ica. Schedule from EIBI B-26 (valid until the A-27 season change). Times c
- an change\; check https://hqshortwaveradio.com/stations/radio-habana-cuba/
+DESCRIPTION:Radio Habana Cuba on 15140 kHz\, CR\, beamed to North America. 
+ Schedule from EIBI B-26 (valid until the A-27 season change). Times can ch
+ ange\; check https://hqshortwaveradio.com/stations/radio-habana-cuba/
 URL:https://hqshortwaveradio.com/stations/radio-habana-cuba/
 BEGIN:VALARM
 ACTION:DISPLAY

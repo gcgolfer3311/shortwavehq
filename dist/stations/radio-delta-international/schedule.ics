@@ -5,9 +5,9 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Radio Delta International shortwave (B-26)
 BEGIN:VEVENT
-UID:radio-delta-international-3985-1500@hqshortwaveradio.com
+UID:radio-delta-international-3985-0600@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
-DTSTART:20261025T150000Z
+DTSTART:20261025T060000Z
 DTEND:20261026T000000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:Radio Delta International on 3985 kHz (Dutch)
@@ -19,14 +19,14 @@ DESCRIPTION:Radio Delta International on 3985 kHz\, Dutch\, beamed to Europ
 URL:https://hqshortwaveradio.com/stations/radio-delta-international/
 END:VEVENT
 BEGIN:VEVENT
-UID:radio-delta-international-6040-0600@hqshortwaveradio.com
+UID:radio-delta-international-5980-0600@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T060000Z
 DTEND:20261025T170000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
-SUMMARY:Radio Delta International on 6040 kHz (Dutch)
-LOCATION:6040 kHz shortwave
-DESCRIPTION:Radio Delta International on 6040 kHz\, Dutch\, beamed to Europ
+SUMMARY:Radio Delta International on 5980 kHz (Dutch)
+LOCATION:5980 kHz shortwave
+DESCRIPTION:Radio Delta International on 5980 kHz\, Dutch\, beamed to Europ
  e. Schedule from EIBI B-26 (valid until the A-27 season change). Times can
   change\; check https://hqshortwaveradio.com/stations/radio-delta-internat
  ional/
@@ -47,6 +47,20 @@ DESCRIPTION:Radio Delta International on 6190 kHz\, Dutch\, beamed to Europ
 URL:https://hqshortwaveradio.com/stations/radio-delta-international/
 END:VEVENT
 BEGIN:VEVENT
+UID:radio-delta-international-9800-0800@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T080000Z
+DTEND:20261025T140000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Radio Delta International on 9800 kHz (English)
+LOCATION:9800 kHz shortwave
+DESCRIPTION:Radio Delta International on 9800 kHz\, English\, beamed to Eur
+ ope. Schedule from EIBI B-26 (valid until the A-27 season change). Times c
+ an change\; check https://hqshortwaveradio.com/stations/radio-delta-intern
+ ational/
+URL:https://hqshortwaveradio.com/stations/radio-delta-international/
+END:VEVENT
+BEGIN:VEVENT
 UID:radio-delta-international-9900-0900@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T090000Z
@@ -61,10 +75,10 @@ DESCRIPTION:Radio Delta International on 9900 kHz\, English\, beamed to Eur
 URL:https://hqshortwaveradio.com/stations/radio-delta-international/
 END:VEVENT
 BEGIN:VEVENT
-UID:radio-delta-international-12085-0900@hqshortwaveradio.com
+UID:radio-delta-international-12085-0800@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
-DTSTART:20261025T090000Z
-DTEND:20261025T160000Z
+DTSTART:20261025T080000Z
+DTEND:20261025T170000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:Radio Delta International on 12085 kHz (Dutch)
 LOCATION:12085 kHz shortwave

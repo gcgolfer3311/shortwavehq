@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShortwaveHQ//Shortwave Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Xinjiang RTV 5960 kHz 14:00 UTC
+BEGIN:VEVENT
+UID:xinjiang-rtv-5960-1400@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T140000Z
+DTEND:20261025T180000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Xinjiang RTV on 5960 kHz (Mandarin)
+LOCATION:5960 kHz shortwave
+DESCRIPTION:Xinjiang RTV on 5960 kHz\, Mandarin\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/xinjiang-rtv/
+URL:https://hqshortwaveradio.com/stations/xinjiang-rtv/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Xinjiang RTV on 5960 kHz in 10 minutes
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

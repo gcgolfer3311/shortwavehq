@@ -8,13 +8,13 @@ BEGIN:VEVENT
 UID:radio-habana-cuba-11760-0331@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T033100Z
-DTEND:20261025T043100Z
+DTEND:20261025T040000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
-SUMMARY:Radio Habana Cuba on 11760 kHz (English)
+SUMMARY:Radio Habana Cuba on 11760 kHz (CR)
 LOCATION:11760 kHz shortwave
-DESCRIPTION:Radio Habana Cuba on 11760 kHz\, English\, beamed to Am. Schedu
- le from EIBI B-26 (valid until the A-27 season change). Times can change\;
-  check https://hqshortwaveradio.com/stations/radio-habana-cuba/
+DESCRIPTION:Radio Habana Cuba on 11760 kHz\, CR\, beamed to Am. Schedule fr
+ om EIBI B-26 (valid until the A-27 season change). Times can change\; chec
+ k https://hqshortwaveradio.com/stations/radio-habana-cuba/
 URL:https://hqshortwaveradio.com/stations/radio-habana-cuba/
 BEGIN:VALARM
 ACTION:DISPLAY

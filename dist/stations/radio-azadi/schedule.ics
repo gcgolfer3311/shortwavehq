@@ -1,0 +1,72 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShortwaveHQ//Shortwave Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Radio Azadi shortwave (B-26)
+BEGIN:VEVENT
+UID:radio-azadi-9350-1330@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T133000Z
+DTEND:20261025T163000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Radio Azadi on 9350 kHz (Pashto)
+LOCATION:9350 kHz shortwave
+DESCRIPTION:Radio Azadi on 9350 kHz\, Pashto\, beamed to Afghanistan. Sched
+ ule from EIBI B-26 (valid until the A-27 season change). Times can change\
+ ; check https://hqshortwaveradio.com/stations/radio-azadi/
+URL:https://hqshortwaveradio.com/stations/radio-azadi/
+END:VEVENT
+BEGIN:VEVENT
+UID:radio-azadi-15225-0230@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T023000Z
+DTEND:20261025T043000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Radio Azadi on 15225 kHz (Pashto)
+LOCATION:15225 kHz shortwave
+DESCRIPTION:Radio Azadi on 15225 kHz\, Pashto\, beamed to Afghanistan. Sche
+ dule from EIBI B-26 (valid until the A-27 season change). Times can change
+ \; check https://hqshortwaveradio.com/stations/radio-azadi/
+URL:https://hqshortwaveradio.com/stations/radio-azadi/
+END:VEVENT
+BEGIN:VEVENT
+UID:radio-azadi-15225-0430@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T043000Z
+DTEND:20261025T053000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Radio Azadi on 15225 kHz (Pashto)
+LOCATION:15225 kHz shortwave
+DESCRIPTION:Radio Azadi on 15225 kHz\, Pashto\, beamed to Afghanistan. Sche
+ dule from EIBI B-26 (valid until the A-27 season change). Times can change
+ \; check https://hqshortwaveradio.com/stations/radio-azadi/
+URL:https://hqshortwaveradio.com/stations/radio-azadi/
+END:VEVENT
+BEGIN:VEVENT
+UID:radio-azadi-17720-0230@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T023000Z
+DTEND:20261025T053000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Radio Azadi on 17720 kHz (Pashto)
+LOCATION:17720 kHz shortwave
+DESCRIPTION:Radio Azadi on 17720 kHz\, Pashto\, beamed to Afghanistan. Sche
+ dule from EIBI B-26 (valid until the A-27 season change). Times can change
+ \; check https://hqshortwaveradio.com/stations/radio-azadi/
+URL:https://hqshortwaveradio.com/stations/radio-azadi/
+END:VEVENT
+BEGIN:VEVENT
+UID:radio-azadi-21720-0230@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T023000Z
+DTEND:20261025T053000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Radio Azadi on 21720 kHz (Pashto)
+LOCATION:21720 kHz shortwave
+DESCRIPTION:Radio Azadi on 21720 kHz\, Pashto\, beamed to Afghanistan. Sche
+ dule from EIBI B-26 (valid until the A-27 season change). Times can change
+ \; check https://hqshortwaveradio.com/stations/radio-azadi/
+URL:https://hqshortwaveradio.com/stations/radio-azadi/
+END:VEVENT
+END:VCALENDAR

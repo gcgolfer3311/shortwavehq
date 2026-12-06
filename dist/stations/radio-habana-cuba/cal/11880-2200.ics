@@ -10,9 +10,9 @@ DTSTAMP:20261025T000000Z
 DTSTART:20261025T220000Z
 DTEND:20261025T230000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
-SUMMARY:Radio Habana Cuba on 11880 kHz (English)
+SUMMARY:Radio Habana Cuba on 11880 kHz (Spanish)
 LOCATION:11880 kHz shortwave
-DESCRIPTION:Radio Habana Cuba on 11880 kHz\, English\, beamed to Central Am
+DESCRIPTION:Radio Habana Cuba on 11880 kHz\, Spanish\, beamed to Central Am
  erica. Schedule from EIBI B-26 (valid until the A-27 season change). Times
   can change\; check https://hqshortwaveradio.com/stations/radio-habana-cub
  a/

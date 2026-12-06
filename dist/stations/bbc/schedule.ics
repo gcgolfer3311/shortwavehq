@@ -57,6 +57,19 @@ DESCRIPTION:BBC on 5845 kHz\, Korean\, beamed to Far East. Schedule from EI
 URL:https://hqshortwaveradio.com/stations/bbc/
 END:VEVENT
 BEGIN:VEVENT
+UID:bbc-5975-1330@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T133000Z
+DTEND:20261025T140000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:BBC on 5975 kHz (Pashto)
+LOCATION:5975 kHz shortwave
+DESCRIPTION:BBC on 5975 kHz\, Pashto\, beamed to Afghanistan. Schedule from
+  EIBI B-26 (valid until the A-27 season change). Times can change\; check 
+ https://hqshortwaveradio.com/stations/bbc/
+URL:https://hqshortwaveradio.com/stations/bbc/
+END:VEVENT
+BEGIN:VEVENT
 UID:bbc-5975-1400@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T140000Z
@@ -421,9 +434,48 @@ DESCRIPTION:BBC on 9410 kHz\, Pashto\, beamed to Afghanistan. Schedule from
 URL:https://hqshortwaveradio.com/stations/bbc/
 END:VEVENT
 BEGIN:VEVENT
+UID:bbc-9410-0330@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T033000Z
+DTEND:20261025T040000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:BBC on 9410 kHz (Dari)
+LOCATION:9410 kHz shortwave
+DESCRIPTION:BBC on 9410 kHz\, Dari\, beamed to Afghanistan. Schedule from E
+ IBI B-26 (valid until the A-27 season change). Times can change\; check ht
+ tps://hqshortwaveradio.com/stations/bbc/
+URL:https://hqshortwaveradio.com/stations/bbc/
+END:VEVENT
+BEGIN:VEVENT
+UID:bbc-9410-0400@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T040000Z
+DTEND:20261025T043000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:BBC on 9410 kHz (Pashto)
+LOCATION:9410 kHz shortwave
+DESCRIPTION:BBC on 9410 kHz\, Pashto\, beamed to Afghanistan. Schedule from
+  EIBI B-26 (valid until the A-27 season change). Times can change\; check 
+ https://hqshortwaveradio.com/stations/bbc/
+URL:https://hqshortwaveradio.com/stations/bbc/
+END:VEVENT
+BEGIN:VEVENT
 UID:bbc-9410-0500@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T050000Z
+DTEND:20261025T070000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:BBC on 9410 kHz (English)
+LOCATION:9410 kHz shortwave
+DESCRIPTION:BBC on 9410 kHz\, English\, beamed to W. Africa. Schedule from 
+ EIBI B-26 (valid until the A-27 season change). Times can change\; check h
+ ttps://hqshortwaveradio.com/stations/bbc/
+URL:https://hqshortwaveradio.com/stations/bbc/
+END:VEVENT
+BEGIN:VEVENT
+UID:bbc-9410-0529@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T052900Z
 DTEND:20261025T070000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:BBC on 9410 kHz (English)
@@ -450,7 +502,33 @@ BEGIN:VEVENT
 UID:bbc-9465-1600@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T160000Z
-DTEND:20261025T200000Z
+DTEND:20261025T163000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:BBC on 9465 kHz (SO)
+LOCATION:9465 kHz shortwave
+DESCRIPTION:BBC on 9465 kHz\, SO\, beamed to E. Africa. Schedule from EIBI 
+ B-26 (valid until the A-27 season change). Times can change\; check https:
+ //hqshortwaveradio.com/stations/bbc/
+URL:https://hqshortwaveradio.com/stations/bbc/
+END:VEVENT
+BEGIN:VEVENT
+UID:bbc-9465-1630@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T163000Z
+DTEND:20261025T183000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:BBC on 9465 kHz (SO)
+LOCATION:9465 kHz shortwave
+DESCRIPTION:BBC on 9465 kHz\, SO\, beamed to E. Africa. Schedule from EIBI 
+ B-26 (valid until the A-27 season change). Times can change\; check https:
+ //hqshortwaveradio.com/stations/bbc/
+URL:https://hqshortwaveradio.com/stations/bbc/
+END:VEVENT
+BEGIN:VEVENT
+UID:bbc-9465-1830@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T183000Z
+DTEND:20261025T190000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:BBC on 9465 kHz (SO)
 LOCATION:9465 kHz shortwave
@@ -629,6 +707,19 @@ DESCRIPTION:BBC on 11965 kHz\, French\, beamed to Madagascar. Schedule from
 URL:https://hqshortwaveradio.com/stations/bbc/
 END:VEVENT
 BEGIN:VEVENT
+UID:bbc-11995-1330@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T133000Z
+DTEND:20261025T140000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:BBC on 11995 kHz (Pashto)
+LOCATION:11995 kHz shortwave
+DESCRIPTION:BBC on 11995 kHz\, Pashto\, beamed to Afghanistan. Schedule fro
+ m EIBI B-26 (valid until the A-27 season change). Times can change\; check
+  https://hqshortwaveradio.com/stations/bbc/
+URL:https://hqshortwaveradio.com/stations/bbc/
+END:VEVENT
+BEGIN:VEVENT
 UID:bbc-11995-1400@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T140000Z
@@ -684,20 +775,7 @@ BEGIN:VEVENT
 UID:bbc-12065-1200@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T120000Z
-DTEND:20261025T150000Z
-RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
-SUMMARY:BBC on 12065 kHz (SO)
-LOCATION:12065 kHz shortwave
-DESCRIPTION:BBC on 12065 kHz\, SO\, beamed to E. Africa. Schedule from EIBI
-  B-26 (valid until the A-27 season change). Times can change\; check https
- ://hqshortwaveradio.com/stations/bbc/
-URL:https://hqshortwaveradio.com/stations/bbc/
-END:VEVENT
-BEGIN:VEVENT
-UID:bbc-12065-1330@hqshortwaveradio.com
-DTSTAMP:20261025T000000Z
-DTSTART:20261025T133000Z
-DTEND:20261025T163000Z
+DTEND:20261025T210000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:BBC on 12065 kHz (SO)
 LOCATION:12065 kHz shortwave
@@ -717,6 +795,19 @@ LOCATION:12095 kHz shortwave
 DESCRIPTION:BBC on 12095 kHz\, Pashto\, beamed to Afghanistan. Schedule fro
  m EIBI B-26 (valid until the A-27 season change). Times can change\; check
   https://hqshortwaveradio.com/stations/bbc/
+URL:https://hqshortwaveradio.com/stations/bbc/
+END:VEVENT
+BEGIN:VEVENT
+UID:bbc-12095-0330@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T033000Z
+DTEND:20261025T040000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:BBC on 12095 kHz (Dari)
+LOCATION:12095 kHz shortwave
+DESCRIPTION:BBC on 12095 kHz\, Dari\, beamed to Afghanistan. Schedule from 
+ EIBI B-26 (valid until the A-27 season change). Times can change\; check h
+ ttps://hqshortwaveradio.com/stations/bbc/
 URL:https://hqshortwaveradio.com/stations/bbc/
 END:VEVENT
 BEGIN:VEVENT
@@ -954,6 +1045,19 @@ DESCRIPTION:BBC on 15110 kHz\, Burmese\, beamed to SE Asia. Schedule from E
 URL:https://hqshortwaveradio.com/stations/bbc/
 END:VEVENT
 BEGIN:VEVENT
+UID:bbc-15310-0400@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T040000Z
+DTEND:20261025T043000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:BBC on 15310 kHz (Pashto)
+LOCATION:15310 kHz shortwave
+DESCRIPTION:BBC on 15310 kHz\, Pashto\, beamed to Afghanistan. Schedule fro
+ m EIBI B-26 (valid until the A-27 season change). Times can change\; check
+  https://hqshortwaveradio.com/stations/bbc/
+URL:https://hqshortwaveradio.com/stations/bbc/
+END:VEVENT
+BEGIN:VEVENT
 UID:bbc-15310-0430@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T043000Z
@@ -996,7 +1100,7 @@ BEGIN:VEVENT
 UID:bbc-15310-0930@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T093000Z
-DTEND:20261025T103000Z
+DTEND:20261025T100000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:BBC on 15310 kHz (Pashto)
 LOCATION:15310 kHz shortwave
@@ -1227,6 +1331,58 @@ DESCRIPTION:BBC on 15685 kHz\, TIG\, beamed to E. Africa. Schedule from EIB
 URL:https://hqshortwaveradio.com/stations/bbc/
 END:VEVENT
 BEGIN:VEVENT
+UID:bbc-17535-1200@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T120000Z
+DTEND:20261025T190000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:BBC on 17535 kHz (Hausa)
+LOCATION:17535 kHz shortwave
+DESCRIPTION:BBC on 17535 kHz\, Hausa\, beamed to W. Africa. Schedule from E
+ IBI B-26 (valid until the A-27 season change). Times can change\; check ht
+ tps://hqshortwaveradio.com/stations/bbc/
+URL:https://hqshortwaveradio.com/stations/bbc/
+END:VEVENT
+BEGIN:VEVENT
+UID:bbc-17535-1600@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T160000Z
+DTEND:20261025T180000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:BBC on 17535 kHz (Hausa)
+LOCATION:17535 kHz shortwave
+DESCRIPTION:BBC on 17535 kHz\, Hausa\, beamed to W. Africa. Schedule from E
+ IBI B-26 (valid until the A-27 season change). Times can change\; check ht
+ tps://hqshortwaveradio.com/stations/bbc/
+URL:https://hqshortwaveradio.com/stations/bbc/
+END:VEVENT
+BEGIN:VEVENT
+UID:bbc-17535-1800@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T180000Z
+DTEND:20261025T183000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:BBC on 17535 kHz (Hausa)
+LOCATION:17535 kHz shortwave
+DESCRIPTION:BBC on 17535 kHz\, Hausa\, beamed to W. Africa. Schedule from E
+ IBI B-26 (valid until the A-27 season change). Times can change\; check ht
+ tps://hqshortwaveradio.com/stations/bbc/
+URL:https://hqshortwaveradio.com/stations/bbc/
+END:VEVENT
+BEGIN:VEVENT
+UID:bbc-17535-1830@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T183000Z
+DTEND:20261025T190000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:BBC on 17535 kHz (Hausa)
+LOCATION:17535 kHz shortwave
+DESCRIPTION:BBC on 17535 kHz\, Hausa\, beamed to W. Africa. Schedule from E
+ IBI B-26 (valid until the A-27 season change). Times can change\; check ht
+ tps://hqshortwaveradio.com/stations/bbc/
+URL:https://hqshortwaveradio.com/stations/bbc/
+END:VEVENT
+BEGIN:VEVENT
 UID:bbc-17640-1200@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T120000Z
@@ -1237,19 +1393,6 @@ LOCATION:17640 kHz shortwave
 DESCRIPTION:BBC on 17640 kHz\, French\, beamed to W. Africa. Schedule from 
  EIBI B-26 (valid until the A-27 season change). Times can change\; check h
  ttps://hqshortwaveradio.com/stations/bbc/
-URL:https://hqshortwaveradio.com/stations/bbc/
-END:VEVENT
-BEGIN:VEVENT
-UID:bbc-17670-1400@hqshortwaveradio.com
-DTSTAMP:20261025T000000Z
-DTSTART:20261025T140000Z
-DTEND:20261025T180000Z
-RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
-SUMMARY:BBC on 17670 kHz (Hausa)
-LOCATION:17670 kHz shortwave
-DESCRIPTION:BBC on 17670 kHz\, Hausa\, beamed to W. Africa. Schedule from E
- IBI B-26 (valid until the A-27 season change). Times can change\; check ht
- tps://hqshortwaveradio.com/stations/bbc/
 URL:https://hqshortwaveradio.com/stations/bbc/
 END:VEVENT
 BEGIN:VEVENT
@@ -1438,7 +1581,7 @@ BEGIN:VEVENT
 UID:bbc-17810-0930@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T093000Z
-DTEND:20261025T103000Z
+DTEND:20261025T100000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:BBC on 17810 kHz (Pashto)
 LOCATION:17810 kHz shortwave

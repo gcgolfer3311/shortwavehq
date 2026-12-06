@@ -19,10 +19,38 @@ DESCRIPTION:S11a Polish Spy Numbers on 6252 kHz\, Russian\, beamed to World
 URL:https://hqshortwaveradio.com/stations/s11a-polish-spy-numbers/
 END:VEVENT
 BEGIN:VEVENT
+UID:s11a-polish-spy-numbers-6252-1040@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T104000Z
+DTEND:20261025T105000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:S11a Polish Spy Numbers on 6252 kHz (Russian)
+LOCATION:6252 kHz shortwave
+DESCRIPTION:S11a Polish Spy Numbers on 6252 kHz\, Russian\, beamed to World
+ wide. Schedule from EIBI B-26 (valid until the A-27 season change). Times 
+ can change\; check https://hqshortwaveradio.com/stations/s11a-polish-spy-n
+ umbers/
+URL:https://hqshortwaveradio.com/stations/s11a-polish-spy-numbers/
+END:VEVENT
+BEGIN:VEVENT
 UID:s11a-polish-spy-numbers-6814-0915@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T091500Z
 DTEND:20261025T092500Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:S11a Polish Spy Numbers on 6814 kHz (Russian)
+LOCATION:6814 kHz shortwave
+DESCRIPTION:S11a Polish Spy Numbers on 6814 kHz\, Russian\, beamed to World
+ wide. Schedule from EIBI B-26 (valid until the A-27 season change). Times 
+ can change\; check https://hqshortwaveradio.com/stations/s11a-polish-spy-n
+ umbers/
+URL:https://hqshortwaveradio.com/stations/s11a-polish-spy-numbers/
+END:VEVENT
+BEGIN:VEVENT
+UID:s11a-polish-spy-numbers-6814-1040@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T104000Z
+DTEND:20261025T105000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:S11a Polish Spy Numbers on 6814 kHz (Russian)
 LOCATION:6814 kHz shortwave
@@ -83,20 +111,6 @@ RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:S11a Polish Spy Numbers on 11559 kHz (Russian)
 LOCATION:11559 kHz shortwave
 DESCRIPTION:S11a Polish Spy Numbers on 11559 kHz\, Russian\, beamed to Worl
- dwide. Schedule from EIBI B-26 (valid until the A-27 season change). Times
-  can change\; check https://hqshortwaveradio.com/stations/s11a-polish-spy-
- numbers/
-URL:https://hqshortwaveradio.com/stations/s11a-polish-spy-numbers/
-END:VEVENT
-BEGIN:VEVENT
-UID:s11a-polish-spy-numbers-21854-0725@hqshortwaveradio.com
-DTSTAMP:20261025T000000Z
-DTSTART:20261025T072500Z
-DTEND:20261025T073500Z
-RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
-SUMMARY:S11a Polish Spy Numbers on 21854 kHz (Russian)
-LOCATION:21854 kHz shortwave
-DESCRIPTION:S11a Polish Spy Numbers on 21854 kHz\, Russian\, beamed to Worl
  dwide. Schedule from EIBI B-26 (valid until the A-27 season change). Times
   can change\; check https://hqshortwaveradio.com/stations/s11a-polish-spy-
  numbers/

@@ -33,9 +33,23 @@ DESCRIPTION:WRMI Radio Miami International on 5010 kHz\, English\, beamed t
 URL:https://hqshortwaveradio.com/stations/wrmi-radio-miami-international/
 END:VEVENT
 BEGIN:VEVENT
-UID:wrmi-radio-miami-international-5050-0100@hqshortwaveradio.com
+UID:wrmi-radio-miami-international-5050-0000@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
-DTSTART:20261025T010000Z
+DTSTART:20261025T000000Z
+DTEND:20261025T010000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:WRMI Radio Miami International on 5050 kHz (English)
+LOCATION:5050 kHz shortwave
+DESCRIPTION:WRMI Radio Miami International on 5050 kHz\, English\, beamed t
+ o Central America. Schedule from EIBI B-26 (valid until the A-27 season ch
+ ange). Times can change\; check https://hqshortwaveradio.com/stations/wrmi
+ -radio-miami-international/
+URL:https://hqshortwaveradio.com/stations/wrmi-radio-miami-international/
+END:VEVENT
+BEGIN:VEVENT
+UID:wrmi-radio-miami-international-5050-0200@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T020000Z
 DTEND:20261025T050000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:WRMI Radio Miami International on 5050 kHz (English)
@@ -134,7 +148,35 @@ BEGIN:VEVENT
 UID:wrmi-radio-miami-international-7780-0000@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T000000Z
-DTEND:20261025T110000Z
+DTEND:20261025T010000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:WRMI Radio Miami International on 7780 kHz (English)
+LOCATION:7780 kHz shortwave
+DESCRIPTION:WRMI Radio Miami International on 7780 kHz\, English\, beamed t
+ o W. North America. Schedule from EIBI B-26 (valid until the A-27 season c
+ hange). Times can change\; check https://hqshortwaveradio.com/stations/wrm
+ i-radio-miami-international/
+URL:https://hqshortwaveradio.com/stations/wrmi-radio-miami-international/
+END:VEVENT
+BEGIN:VEVENT
+UID:wrmi-radio-miami-international-7780-0200@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T020000Z
+DTEND:20261025T030000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:WRMI Radio Miami International on 7780 kHz (Hindi)
+LOCATION:7780 kHz shortwave
+DESCRIPTION:WRMI Radio Miami International on 7780 kHz\, Hindi\, beamed to 
+ W. North America. Schedule from EIBI B-26 (valid until the A-27 season cha
+ nge). Times can change\; check https://hqshortwaveradio.com/stations/wrmi-
+ radio-miami-international/
+URL:https://hqshortwaveradio.com/stations/wrmi-radio-miami-international/
+END:VEVENT
+BEGIN:VEVENT
+UID:wrmi-radio-miami-international-7780-0300@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T030000Z
+DTEND:20261025T120000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:WRMI Radio Miami International on 7780 kHz (English)
 LOCATION:7780 kHz shortwave
@@ -176,7 +218,7 @@ BEGIN:VEVENT
 UID:wrmi-radio-miami-international-9955-1200@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T120000Z
-DTEND:20261025T170000Z
+DTEND:20261025T160000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:WRMI Radio Miami International on 9955 kHz (English)
 LOCATION:9955 kHz shortwave
@@ -198,6 +240,34 @@ DESCRIPTION:WRMI Radio Miami International on 9955 kHz\, English\, beamed t
  o LAm. Schedule from EIBI B-26 (valid until the A-27 season change). Times
   can change\; check https://hqshortwaveradio.com/stations/wrmi-radio-miami
  -international/
+URL:https://hqshortwaveradio.com/stations/wrmi-radio-miami-international/
+END:VEVENT
+BEGIN:VEVENT
+UID:wrmi-radio-miami-international-15770-0700@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T070000Z
+DTEND:20261025T073000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:WRMI Radio Miami International on 15770 kHz (Russian)
+LOCATION:15770 kHz shortwave
+DESCRIPTION:WRMI Radio Miami International on 15770 kHz\, Russian\, beamed 
+ to E. North America. Schedule from EIBI B-26 (valid until the A-27 season 
+ change). Times can change\; check https://hqshortwaveradio.com/stations/wr
+ mi-radio-miami-international/
+URL:https://hqshortwaveradio.com/stations/wrmi-radio-miami-international/
+END:VEVENT
+BEGIN:VEVENT
+UID:wrmi-radio-miami-international-17790-0000@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T000000Z
+DTEND:20261025T010000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:WRMI Radio Miami International on 17790 kHz (Spanish)
+LOCATION:17790 kHz shortwave
+DESCRIPTION:WRMI Radio Miami International on 17790 kHz\, Spanish\, beamed 
+ to E. North America. Schedule from EIBI B-26 (valid until the A-27 season 
+ change). Times can change\; check https://hqshortwaveradio.com/stations/wr
+ mi-radio-miami-international/
 URL:https://hqshortwaveradio.com/stations/wrmi-radio-miami-international/
 END:VEVENT
 BEGIN:VEVENT

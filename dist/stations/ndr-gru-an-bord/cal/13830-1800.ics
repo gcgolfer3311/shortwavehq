@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShortwaveHQ//Shortwave Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NDR Gruß an Bord 13830 kHz 18:00 UTC
+BEGIN:VEVENT
+UID:ndr-gru-an-bord-13830-1800@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T180000Z
+DTEND:20261025T210000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:NDR Gruß an Bord on 13830 kHz (German)
+LOCATION:13830 kHz shortwave
+DESCRIPTION:NDR Gruß an Bord on 13830 kHz\, German\, beamed to SAO. Schedu
+ le from EIBI B-26 (valid until the A-27 season change). Times can change\;
+  check https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
+URL:https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NDR Gruß an Bord on 13830 kHz in 10 minutes
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

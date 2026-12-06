@@ -1692,4 +1692,18 @@ DESCRIPTION:CNR1 Jammer/Firedrake on 21780 kHz\, Mandarin\, beamed to Far E
  ake/
 URL:https://hqshortwaveradio.com/stations/cnr1-jammer-firedrake/
 END:VEVENT
+BEGIN:VEVENT
+UID:cnr1-jammer-firedrake-21820-2300@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T230000Z
+DTEND:20261026T140000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:CNR1 Jammer/Firedrake on 21820 kHz (Mandarin)
+LOCATION:21820 kHz shortwave
+DESCRIPTION:CNR1 Jammer/Firedrake on 21820 kHz\, Mandarin\, beamed to Far E
+ ast. Schedule from EIBI B-26 (valid until the A-27 season change). Times c
+ an change\; check https://hqshortwaveradio.com/stations/cnr1-jammer-firedr
+ ake/
+URL:https://hqshortwaveradio.com/stations/cnr1-jammer-firedrake/
+END:VEVENT
 END:VCALENDAR

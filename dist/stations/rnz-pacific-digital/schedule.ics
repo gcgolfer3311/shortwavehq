@@ -18,6 +18,19 @@ DESCRIPTION:RNZ Pacific DIGITAL on 7285 kHz\, English\, beamed to Pacific.
 URL:https://hqshortwaveradio.com/stations/rnz-pacific-digital/
 END:VEVENT
 BEGIN:VEVENT
+UID:rnz-pacific-digital-9700-0600@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T060000Z
+DTEND:20261025T080000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:RNZ Pacific DIGITAL on 9700 kHz (English)
+LOCATION:9700 kHz shortwave
+DESCRIPTION:RNZ Pacific DIGITAL on 9700 kHz\, English\, beamed to WOc. Sche
+ dule from EIBI B-26 (valid until the A-27 season change). Times can change
+ \; check https://hqshortwaveradio.com/stations/rnz-pacific-digital/
+URL:https://hqshortwaveradio.com/stations/rnz-pacific-digital/
+END:VEVENT
+BEGIN:VEVENT
 UID:rnz-pacific-digital-11690-1759@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T175900Z

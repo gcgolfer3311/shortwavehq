@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShortwaveHQ//Shortwave Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Radio Northern Europe International 9900 kHz 09:25 UTC
+BEGIN:VEVENT
+UID:radio-northern-europe-international-9900-0925@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T092500Z
+DTEND:20261025T095500Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Radio Northern Europe International on 9900 kHz (English)
+LOCATION:9900 kHz shortwave
+DESCRIPTION:Radio Northern Europe International on 9900 kHz\, English\, bea
+ med to Japan. Schedule from EIBI B-26 (valid until the A-27 season change)
+ . Times can change\; check https://hqshortwaveradio.com/stations/radio-nor
+ thern-europe-international/
+URL:https://hqshortwaveradio.com/stations/radio-northern-europe-internation
+ al/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Radio Northern Europe International on 9900 kHz in 10 minutes
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
