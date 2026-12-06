@@ -1962,7 +1962,7 @@ var amBody = "<p style=\"font-size:.95rem;background:#181c22;border:1px solid #3
   + "<li><strong>Use the right channel steps.</strong> 10 kHz in North America, 9 kHz in most other regions.</li>"
   + "<li><strong>Log it.</strong> Write down the station, frequency, time and distance. You will improve fast.</li></ul>"
   + "<h2>Radios That Work Well for AM</h2><p>You do not need an expensive radio, but a rotatable ferrite antenna and narrow filters help a lot. See our reviews of the <a href=\"/reviews/zhiwhis-zws-a330/\">ZHIWHIS ZWS-A330</a> (pocket radio with a plug-in ferrite rod) and the <a href=\"/reviews/choyong-lc100/\">ChoYong LC100</a> (competitive MW sensitivity plus internet radio), and our <a href=\"/best-shortwave-radios-for-beginners/\">best beginner radios</a>.</p>"
-  + "<h2>Next Steps for AM DXers</h2><p>Once you have heard a few distant stations, work through the <a href=\"/am/clear-channel-stations/\">clear-channel station list</a>, and add a <a href=\"/am/loop-antennas/\">loop antenna</a> to null interference. Everything for medium wave listeners is collected in our <a href=\"/am/\">AM DXing hub</a>.</p>"
+  + "<h2>Next Steps for AM DXers</h2><p>See which AM stations are within range of you with the <a href=\"/am/stations/\">AM station finder by ZIP code</a>. Once you have heard a few distant stations, work through the <a href=\"/am/clear-channel-stations/\">clear-channel station list</a>, and add a <a href=\"/am/loop-antennas/\">loop antenna</a> to null interference. Everything for medium wave listeners is collected in our <a href=\"/am/\">AM DXing hub</a>.</p>"
   + "<h2>Listen to AM and Shortwave Without a Radio</h2><p>No radio? Use a WebSDR to tune the AM band and shortwave in your browser. Start on the <a href=\"/listen-online/\">Listen Online</a> page.</p>"
   + seoFaqHtml(amFaq) + seoFaqLd(amFaq)
   + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/am/\">AM DXing Hub</a><a href=\"/am/clear-channel-stations/\">Clear-Channel Stations</a><a href=\"/am/loop-antennas/\">Loop Antennas for AM</a><a href=\"/listen-online/\">Listen Online</a><a href=\"/tonight/\">Tonight</a><a href=\"/bands/\">Shortwave Bands</a><a href=\"/band-scans/\">Band Scans</a><a href=\"/best-antennas-for-apartments/\">Antennas for Small Spaces</a></div>";
@@ -1981,36 +1981,17 @@ urls.push("/am-radio-dx-guide/");
 // I-A/I-B/I-N). KGA 1510 left out (reported downgraded to Class B).
 var AM_QA = "font-size:.95rem;background:#181c22;border:1px solid #3a4252;border-left:4px solid #c0392b;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1rem";
 var AM_LOGGED = { "KNBR": 673, "KSL": 525, "KOKC": 814 }; // from our own A330 test log (San Tan Valley, AZ)
-var AM_CLASS_A = [
-  [640, "KFI", "Los Angeles", "CA"], [650, "WSM", "Nashville", "TN"], [660, "WFAN", "New York", "NY"],
-  [670, "WSCR", "Chicago", "IL"], [680, "KNBR", "San Francisco", "CA"], [700, "WLW", "Cincinnati", "OH"],
-  [710, "WOR", "New York", "NY"], [710, "KIRO", "Seattle", "WA"], [720, "WGN", "Chicago", "IL"],
-  [750, "WSB", "Atlanta", "GA"], [760, "WJR", "Detroit", "MI"], [770, "WABC", "New York", "NY"],
-  [780, "WBBM", "Chicago", "IL"], [810, "KGO", "San Francisco", "CA"], [810, "WGY", "Schenectady", "NY"],
-  [820, "WBAP", "Fort Worth", "TX"], [830, "WCCO", "Minneapolis", "MN"], [840, "WHAS", "Louisville", "KY"],
-  [850, "KOA", "Denver", "CO"], [870, "WWL", "New Orleans", "LA"], [880, "WCBS", "New York", "NY"],
-  [890, "WLS", "Chicago", "IL"], [1000, "WMVP", "Chicago", "IL"], [1000, "KOMO", "Seattle", "WA"],
-  [1020, "KDKA", "Pittsburgh", "PA"], [1030, "WBZ", "Boston", "MA"], [1040, "WHO", "Des Moines", "IA"],
-  [1060, "KYW", "Philadelphia", "PA"], [1070, "KNX", "Los Angeles", "CA"], [1080, "WTIC", "Hartford", "CT"],
-  [1080, "KRLD", "Dallas", "TX"], [1090, "KAAY", "Little Rock", "AR"], [1090, "WBAL", "Baltimore", "MD"],
-  [1100, "WTAM", "Cleveland", "OH"], [1110, "WBT", "Charlotte", "NC"], [1110, "KFAB", "Omaha", "NE"],
-  [1120, "KMOX", "St. Louis", "MO"], [1130, "KWKH", "Shreveport", "LA"], [1130, "WBBR", "New York", "NY"],
-  [1140, "WRVA", "Richmond", "VA"], [1160, "KSL", "Salt Lake City", "UT"], [1170, "KFAQ", "Tulsa", "OK"],
-  [1170, "WWVA", "Wheeling", "WV"], [1180, "WHAM", "Rochester", "NY"], [1190, "KEX", "Portland", "OR"],
-  [1200, "WOAI", "San Antonio", "TX"], [1210, "WPHT", "Philadelphia", "PA"], [1500, "WFED", "Washington", "DC"],
-  [1500, "KSTP", "St. Paul", "MN"], [1510, "WLAC", "Nashville", "TN"], [1520, "WWKB", "Buffalo", "NY"],
-  [1520, "KOKC", "Oklahoma City", "OK"], [1530, "KFBK", "Sacramento", "CA"], [1530, "WCKY", "Cincinnati", "OH"],
-  [1540, "KXEL", "Waterloo", "IA"], [1560, "KNZR", "Bakersfield", "CA"], [1560, "WFME", "New York", "NY"]
-];
-var AM_ALASKA = [
-  [640, "KYUK", "Bethel"], [650, "KENI", "Anchorage"], [660, "KFAR", "Fairbanks"], [670, "KDLG", "Dillingham"],
-  [680, "KBRW", "Utqiaġvik (Barrow)"], [700, "KBYR", "Anchorage"], [720, "KOTZ", "Kotzebue"], [750, "KFQD", "Anchorage"],
-  [780, "KNOM", "Nome"], [820, "KCBF", "Fairbanks"], [850, "KICY", "Nome"], [890, "KBBI", "Homer"],
-  [1020, "KVNT", "Eagle River"], [1080, "KOAN", "Anchorage"], [1170, "KJNP", "North Pole"]
-];
-var AM_REGION = { West: ["CA", "CO", "OR", "UT", "WA"], Midwest: ["IA", "IL", "MI", "MN", "MO", "NE", "OH"], South: ["AR", "DC", "GA", "KY", "LA", "MD", "NC", "OK", "TN", "TX", "VA", "WV"], Northeast: ["CT", "MA", "NY", "PA"] };
-var AM_CC_SRC = "https://www.fcc.gov/node/39858";
-var AM_TAGS = "<h2>Browse More</h2><div class=\"tags\"><a href=\"/am/\">AM DXing Hub</a><a href=\"/am-radio-dx-guide/\">AM DX Guide</a><a href=\"/am/clear-channel-stations/\">Clear-Channel Stations</a><a href=\"/am/loop-antennas/\">Loop Antennas for AM</a><a href=\"/listen-online/\">Listen Online</a><a href=\"/radios/\">Radio Database</a></div>";
+// Station data: data/am_stations.json, built by tools/import_fcc_am.py from the
+// FCC AM Query export (licensed US stations, one row per facility).
+var AMDB = (function () {
+  try { var d = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "am_stations.json"), "utf8")); return d && d.stations && d.stations.length > 3000 ? d : null; } catch (e) { return null; }
+})();
+var AM_ST_NAMES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "Washington, DC", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", PR: "Puerto Rico", VI: "US Virgin Islands", GU: "Guam", MP: "Northern Mariana Islands", AS: "American Samoa" };
+var AM_CLASS_A = AMDB ? AMDB.stations.filter(function (r) { return r[9] === "A" && r[4] !== "AK"; }).map(function (r) { return [r[2], r[1], r[3], r[4]]; }) : [];
+var AM_ALASKA = AMDB ? AMDB.stations.filter(function (r) { return r[9] === "A" && r[4] === "AK"; }).map(function (r) { return [r[2], r[1], r[3]]; }) : [];
+var AM_REGION = { West: ["AZ", "CA", "CO", "HI", "ID", "MT", "NM", "NV", "OR", "UT", "WA", "WY"], Midwest: ["IA", "IL", "IN", "KS", "MI", "MN", "MO", "ND", "NE", "OH", "SD", "WI"], South: ["AL", "AR", "DC", "DE", "FL", "GA", "KY", "LA", "MD", "MS", "NC", "OK", "SC", "TN", "TX", "VA", "WV"], Northeast: ["CT", "MA", "ME", "NH", "NJ", "NY", "PA", "RI", "VT"] };
+var AM_CC_SRC = "https://www.fcc.gov/media/radio/am-query";
+var AM_TAGS = "<h2>Browse More</h2><div class=\"tags\"><a href=\"/am/\">AM DXing Hub</a><a href=\"/am/stations/\">AM Stations Near Me</a><a href=\"/am-radio-dx-guide/\">AM DX Guide</a><a href=\"/am/clear-channel-stations/\">Clear-Channel Stations</a><a href=\"/am/loop-antennas/\">Loop Antennas for AM</a><a href=\"/listen-online/\">Listen Online</a><a href=\"/radios/\">Radio Database</a></div>";
 function amCrumbs(last, url) { return url ? [["Home", "/"], ["AM DXing", "/am/"], [last, url]] : [["Home", "/"], ["AM DXing", "/am/"]]; }
 
 // Radios in our spec database with a listed MW range (receivers only, not SDRs)
@@ -2018,7 +1999,7 @@ var AM_RADIOS = Object.keys(GEAR).map(function (k) { return GEAR[k]; })
   .filter(function (r) { return r && r.mw && /kHz/.test(r.mw) && r.sync !== "software" && !/sdr|airspy/i.test(r.slug); });
 
 // 1) Clear-channel station list
-(function () {
+if (AMDB) (function () {
   var shared = {};
   AM_CLASS_A.forEach(function (r) { shared[r[0]] = (shared[r[0]] || 0) + 1; });
   var sharedList = Object.keys(shared).filter(function (f) { return shared[f] > 1; }).map(Number).sort(function (a, b) { return a - b; });
@@ -2032,6 +2013,7 @@ var AM_RADIOS = Object.keys(GEAR).map(function (k) { return GEAR[k]; })
     + "<h2>US Class A (clear-channel) AM stations by region</h2>";
   Object.keys(AM_REGION).forEach(function (reg) {
     var rows = AM_CLASS_A.filter(function (r) { return AM_REGION[reg].indexOf(r[3]) >= 0; });
+    if (!rows.length) return;
     b += "<h3 style=\"font-family:Syne,sans-serif;font-size:1rem;margin:1.2rem 0 .4rem\">" + reg + " (" + rows.length + ")</h3><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th><th>Our log</th></tr></thead><tbody>" + rows.map(row).join("") + "</tbody></table>";
   });
   b += "<h2>Alaska Class A stations</h2><p>Alaska's Class A stations run lower power on many of the same channels. For DXers in the western US and Canada they are a real challenge on winter nights.</p><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th></tr></thead><tbody>"
@@ -2041,7 +2023,7 @@ var AM_RADIOS = Object.keys(GEAR).map(function (k) { return GEAR[k]; })
     + "<li><strong>Listen for the ID at the top of the hour.</strong> US stations must identify near the top of each hour, which is the easiest time to confirm a catch.</li>"
     + "<li><strong>Watch the shared channels.</strong> Two Class A stations share " + sharedList.map(function (f) { return f + " kHz"; }).join(", ") + ". Rotate your radio or <a href=\"/am/loop-antennas/\">loop antenna</a> to peak one and null the other.</li>"
     + "<li><strong>Write it down:</strong> frequency, call sign, time in UTC, and how it sounded. A log is how you see your progress.</li></ul>"
-    + "<p style=\"font-size:.85rem\">Source: FCC Media Bureau, <a href=\"" + AM_CC_SRC + "\" target=\"_blank\" rel=\"noopener\">AM broadcast station classes</a> (Class A, formerly I-A, I-B and I-N). KGA 1510 kHz, Spokane, is left out because it has been reported downgraded to Class B. Call signs change over time; check the FCC AM Query for a station's current license before you rely on it.</p>";
+    + "<p style=\"font-size:.85rem\">Source: licensed Class A stations in the <a href=\"" + AM_CC_SRC + "\" target=\"_blank\" rel=\"noopener\">FCC AM Query</a>, data retrieved " + esc(AMDB ? AMDB.retrieved : "") + ". Call signs change over time; check the FCC AM Query for a station's current license.</p>";
   var f = [
     ["What is a clear-channel AM station?", "A clear-channel station, now called Class A by the FCC, is an AM station on a frequency reserved for wide-area nighttime coverage. Class A stations run 10,000 to 50,000 watts, most at 50,000, and their skywave signals can be heard hundreds of miles away after dark."],
     ["How many clear-channel stations are in the US?", "The FCC list has " + (AM_CLASS_A.length + AM_ALASKA.length) + " Class A AM stations: " + AM_CLASS_A.length + " in the lower 48 states and Washington, DC, and " + AM_ALASKA.length + " in Alaska."],
@@ -2106,6 +2088,7 @@ var AM_RADIOS = Object.keys(GEAR).map(function (k) { return GEAR[k]; })
   var b = "<p style=\"" + AM_QA + "\"><strong>Quick answer:</strong> AM DXing (also called medium wave or MW DXing) is the hobby of hearing distant AM radio stations on 530–1700 kHz, mostly at night when signals bounce off the ionosphere. It uses the same radios as shortwave listening, and the first targets are the 50,000-watt clear-channel stations. A rotatable loop antenna is the most useful upgrade.</p>"
     + "<p class=\"lede\">ShortwaveHQ is a shortwave site, but almost every shortwave radio also has an AM band, and many listeners tune both on the same night. This section collects everything we have for medium wave DXers.</p>"
     + "<div class=\"grid\">"
+    + (AMDB ? "<a href=\"/am/stations/\"><strong>AM Stations Near Me</strong><span>Search " + AMDB.stations.length.toLocaleString("en-US") + " US AM stations by ZIP code and distance</span></a>" : "")
     + "<a href=\"/am-radio-dx-guide/\"><strong>AM Radio DX Guide</strong><span>Why AM travels farther at night, with our real log</span></a>"
     + "<a href=\"/am/clear-channel-stations/\"><strong>Clear-Channel Stations</strong><span>All " + (AM_CLASS_A.length + AM_ALASKA.length) + " US Class A stations by region</span></a>"
     + "<a href=\"/am/loop-antennas/\"><strong>Loop Antennas for AM</strong><span>Peak, null and beat the noise indoors</span></a>"
@@ -2145,6 +2128,112 @@ var AM_RADIOS = Object.keys(GEAR).map(function (k) { return GEAR[k]; })
     breadcrumbs: amCrumbs()
   }));
   urls.push("/am/");
+})();
+
+// 4) AM stations near me: ZIP + distance finder (/am/stations/) and state lists
+if (AMDB) (function () {
+  var S = AMDB.stations;
+  // compact client data: [call,freq,city,st,lat,lon,dayKW,nightKW,cls]
+  write("am/data/stations.json", JSON.stringify(S.map(function (r) { return [r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]]; })));
+  var Z = {};
+  try { Z = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us_zips.json"), "utf8")).zips || {}; } catch (e) { Z = {}; }
+  var shards = {};
+  Object.keys(Z).forEach(function (z) { var k = z.charAt(0); (shards[k] = shards[k] || {})[z] = Z[z]; });
+  Object.keys(shards).forEach(function (k) { write("am/data/zip/" + k + ".json", JSON.stringify(shards[k])); });
+
+  function kwTxt(k) { return k > 0 ? (k >= 1 ? String(+k.toFixed(1)) : String(+k.toFixed(3))) + " kW" : "Off"; }
+  var byState = {};
+  S.forEach(function (r) { (byState[r[4]] = byState[r[4]] || []).push(r); });
+  var states = Object.keys(byState).filter(function (st) { return AM_ST_NAMES[st] && byState[st].length >= 5; })
+    .sort(function (a, b) { return AM_ST_NAMES[a] < AM_ST_NAMES[b] ? -1 : 1; });
+  var stSlug = {}; states.forEach(function (st) { stSlug[st] = slug(AM_ST_NAMES[st]); });
+  var total = S.length, nightOn = S.filter(function (r) { return r[8] > 0; }).length;
+  var src = "<p style=\"font-size:.85rem\">Station data: licensed US AM stations from the <a href=\"https://www.fcc.gov/media/radio/am-query\" target=\"_blank\" rel=\"noopener\">FCC AM Query</a>, retrieved " + esc(AMDB.retrieved) + ". Power is the licensed day and night power; many stations also use directional antennas, so coverage is not a simple circle.</p>";
+
+  // Finder page
+  var stLinks = "<div class=\"grid\">" + states.map(function (st) { return "<a href=\"/am/stations/" + stSlug[st] + "/\">" + esc(AM_ST_NAMES[st]) + "<span>" + byState[st].length + " AM stations</span></a>"; }).join("") + "</div>";
+  var ui = "<form id=\"amf\" style=\"background:#181c22;border:1px solid #3a4252;border-radius:6px;padding:1rem;margin:.6rem 0 1rem\" onsubmit=\"return false\">"
+    + "<div style=\"display:flex;flex-wrap:wrap;gap:.7rem;align-items:flex-end\">"
+    + "<label style=\"font-family:'IBM Plex Mono',monospace;font-size:.7rem;display:flex;flex-direction:column;gap:4px\">ZIP code<input id=\"amzip\" inputmode=\"numeric\" maxlength=\"5\" pattern=\"[0-9]{5}\" placeholder=\"85143\" style=\"font-size:1rem;padding:10px;width:8.5rem;background:#111418;color:#ece6dc;border:1px solid #3a4252;border-radius:4px\"></label>"
+    + "<label style=\"font-family:'IBM Plex Mono',monospace;font-size:.7rem;display:flex;flex-direction:column;gap:4px\">Distance<select id=\"ammi\" style=\"font-size:1rem;padding:10px;background:#111418;color:#ece6dc;border:1px solid #3a4252;border-radius:4px\"><option value=\"50\">50 miles</option><option value=\"100\" selected>100 miles</option><option value=\"250\">250 miles</option><option value=\"500\">500 miles</option><option value=\"1000\">1,000 miles</option></select></label>"
+    + "<label style=\"font-family:'IBM Plex Mono',monospace;font-size:.7rem;display:flex;flex-direction:column;gap:4px\">Time<select id=\"ammode\" style=\"font-size:1rem;padding:10px;background:#111418;color:#ece6dc;border:1px solid #3a4252;border-radius:4px\"><option value=\"day\">Daytime</option><option value=\"night\">Night</option></select></label>"
+    + "<button id=\"amgo\" type=\"submit\" class=\"cta\" style=\"border:0;cursor:pointer;margin:0\">Find stations</button>"
+    + "<button id=\"amloc\" type=\"button\" class=\"cta o\" style=\"cursor:pointer;margin:0\">Use my location</button></div></form>"
+    + "<div id=\"amout\" aria-live=\"polite\"><p style=\"font-size:.9rem\">Enter a ZIP code to list every AM station within the distance you choose.</p></div>";
+  var js = "<script>(function(){var D=null,ZC={},sortBy='dist',last=null;"
+    + "function $(i){return document.getElementById(i)}"
+    + "function e(s){return String(s).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})}"
+    + "function mi(a,b,c,d){var R=3958.8,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))}"
+    + "function kw(k){return k>0?(k>=1?String(+k.toFixed(1)):String(+k.toFixed(3)))+' kW':'Off'}"
+    + "function msg(t){$('amout').innerHTML='<p style=\"font-size:.9rem\">'+t+'</p>'}"
+    + "function data(){return D?Promise.resolve(D):fetch('/am/data/stations.json').then(function(r){return r.json()}).then(function(j){D=j;return D})}"
+    + "function zip(z){var k=z.charAt(0);return(ZC[k]?Promise.resolve(ZC[k]):fetch('/am/data/zip/'+k+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){ZC[k]=j;return j})).then(function(m){return m[z]||null})}"
+    + "function run(lat,lon,label){var R=+$('ammi').value,M=$('ammode').value;last=[lat,lon,label];msg('Searching…');data().then(function(d){var out=[];for(var i=0;i<d.length;i++){var s=d[i],p=M==='night'?s[7]:s[6];if(!(p>0))continue;var m=mi(lat,lon,s[4],s[5]);if(m<=R)out.push([s,m,p])}"
+    + "out.sort(sortBy==='freq'?function(a,b){return a[0][1]-b[0][1]||a[1]-b[1]}:function(a,b){return a[1]-b[1]});"
+    + "if(!out.length){msg('No AM stations '+(M==='night'?'on the air at night ':'')+'within '+R+' miles of '+e(label)+'. Try a larger distance.');return}"
+    + "var h='<p style=\"font-size:.92rem\"><strong>'+out.length+' AM station'+(out.length===1?'':'s')+'</strong> within '+R.toLocaleString()+' miles of '+e(label)+(M==='night'?' licensed to broadcast at night':' licensed to broadcast in the daytime')+'. Sort by: <a href=\"#\" data-s=\"dist\">distance</a> · <a href=\"#\" data-s=\"freq\">frequency</a></p>';"
+    + "h+='<div style=\"overflow-x:auto\"><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th><th>Distance</th><th>'+(M==='night'?'Night':'Day')+' power</th><th>Class</th></tr></thead><tbody>';"
+    + "var n=Math.min(out.length,1500);for(var j=0;j<n;j++){var s=out[j][0];h+='<tr><td>'+s[1]+' kHz</td><td><strong>'+e(s[0])+'</strong></td><td>'+e(s[2])+', '+s[3]+'</td><td>'+Math.round(out[j][1])+' mi</td><td>'+kw(out[j][2])+'</td><td>'+(s[8]==='A'?'<a href=\"/am/clear-channel-stations/\">A (clear channel)</a>':e(s[8]))+'</td></tr>'}"
+    + "h+='</tbody></table></div>'+(out.length>n?'<p style=\"font-size:.85rem\">Showing the first '+n+'. Choose a smaller distance to see all of them.</p>':'');$('amout').innerHTML=h;"
+    + "var as=$('amout').querySelectorAll('a[data-s]');for(var q=0;q<as.length;q++)as[q].onclick=function(ev){ev.preventDefault();sortBy=this.getAttribute('data-s');run(last[0],last[1],last[2])}"
+    + "}).catch(function(){msg('Could not load the station list. Please reload the page and try again.')})}"
+    + "function go(){var z=($('amzip').value||'').replace(/\\D/g,'');if(z.length!==5){msg('Enter a 5-digit US ZIP code.');return}"
+    + "try{history.replaceState(null,'','?zip='+z+'&mi='+$('ammi').value+'&time='+$('ammode').value)}catch(x){}"
+    + "msg('Looking up ZIP '+z+'…');zip(z).then(function(c){if(!c){msg('ZIP code '+z+' was not found. Try a nearby ZIP code.');return}run(c[0],c[1],'ZIP '+z)}).catch(function(){msg('Could not look up that ZIP code. Please try again.')})}"
+    + "$('amf').onsubmit=function(){go();return false};"
+    + "$('amloc').onclick=function(){if(!navigator.geolocation){msg('Location is not available in this browser. Enter a ZIP code instead.');return}msg('Finding your location…');navigator.geolocation.getCurrentPosition(function(p){run(p.coords.latitude,p.coords.longitude,'your location')},function(){msg('Could not get your location. Enter a ZIP code instead.')},{timeout:10000})};"
+    + "var u=new URLSearchParams(location.search);if(u.get('mi'))$('ammi').value=u.get('mi');if(u.get('time')==='night')$('ammode').value='night';if(u.get('zip')){$('amzip').value=u.get('zip');go()}"
+    + "})();</script>";
+  var fF = [
+    ["How do I find AM radio stations near me?", "Enter your ZIP code above and choose a distance. The finder lists every licensed US AM station within that distance from FCC data, with its frequency, city, distance and power. Switch to Night to see the stations licensed to broadcast after dark."],
+    ["How many AM radio stations are there in the US?", "The FCC data used here lists " + total.toLocaleString("en-US") + " licensed AM stations in the US and its territories. " + nightOn.toLocaleString("en-US") + " of them are licensed to broadcast at night; the rest are daytime-only."],
+    ["Why do AM stations change power at night?", "After dark, AM signals travel much farther by skywave and would interfere with stations on the same frequency in other cities. To prevent this, many stations must lower their power, switch to a directional antenna, or sign off at sunset."],
+    ["How far away can I hear AM stations?", "In the daytime, usually up to about 100 miles, depending on power. At night, strong stations can be heard 500 to 1,000 miles or more. Use the Night setting with a larger distance to see what might reach you after dark."]
+  ];
+  var fb = "<p style=\"" + AM_QA + "\"><strong>Quick answer:</strong> Enter your ZIP code to see every AM radio station near you, with the frequency, city, distance and licensed power. Choose Daytime for the stations you can hear locally, or Night and a larger distance to see the distant stations that may come in after dark.</p>"
+    + ui + js
+    + "<h2>Daytime vs night AM reception</h2><p>In daytime, AM signals travel along the ground (ground wave), so you mostly hear stations within about 100 miles. After sunset, signals bounce off the ionosphere (skywave) and can travel hundreds of miles, but many stations lower their power or go off the air at night to protect other stations. The Night setting uses each station's licensed night power and leaves out daytime-only stations. Distance alone does not guarantee you will hear a station: power, antenna pattern, conditions and other stations on the same frequency all matter. For tips, see the <a href=\"/am-radio-dx-guide/\">AM DX guide</a>.</p>"
+    + "<h2>AM radio stations by state</h2>" + stLinks + src
+    + seoFaqHtml(fF) + seoFaqLd(fF) + AM_TAGS;
+  write("am/stations/index.html", shell({
+    title: "AM Radio Stations Near Me: Search by ZIP Code and Distance",
+    desc: "Find AM radio stations near you: search " + total.toLocaleString("en-US") + " US AM stations by ZIP code and distance, day or night, with frequency, city and power from FCC data.",
+    canonical: "/am/stations/", kicker: "AM DXing · Station Finder",
+    h1: "AM Radio Stations <span style=\"color:#c0392b\">Near Me</span>", bodyHtml: fb,
+    breadcrumbs: amCrumbs("AM Stations Near Me", "/am/stations/")
+  }));
+  urls.push("/am/stations/");
+
+  // State pages
+  states.forEach(function (st) {
+    var nm = AM_ST_NAMES[st], L = byState[st].slice().sort(function (a, b) { return a[2] - b[2] || (a[1] < b[1] ? -1 : 1); });
+    var night = L.filter(function (r) { return r[8] > 0; }).length, dayOnly = L.length - night;
+    var big = L.filter(function (r) { return Math.max(r[7], r[8]) >= 50; });
+    var cityN = {}; L.forEach(function (r) { cityN[r[3]] = (cityN[r[3]] || 0) + 1; });
+    var topCities = Object.keys(cityN).sort(function (a, b) { return cityN[b] - cityN[a] || (a < b ? -1 : 1); }).slice(0, 5);
+    var bigTxt = big.length ? big.slice(0, 8).map(function (r) { return r[1] + " (" + r[2] + " kHz, " + r[3] + ")"; }).join(", ") + (big.length > 8 ? " and " + (big.length - 8) + " more" : "") : "";
+    var b = "<p style=\"" + AM_QA + "\"><strong>Quick answer:</strong> " + esc(nm) + " has " + L.length + " licensed AM radio stations in FCC data. " + night + " are licensed to broadcast at night" + (dayOnly ? " and " + dayOnly + " are daytime-only" : "") + "." + (big.length ? " The most powerful, at 50,000 watts, " + (big.length === 1 ? "is " : "are ") + esc(bigTxt) + "." : "") + " The cities with the most AM stations are " + esc(topCities.join(", ")) + ".</p>"
+      + "<p>To find the AM stations closest to you, including stations in neighboring states, search by ZIP code in the <a href=\"/am/stations/\">AM station finder</a>.</p>"
+      + "<h2>All AM stations in " + esc(nm) + "</h2><div style=\"overflow-x:auto\"><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th><th>Day power</th><th>Night power</th><th>Class</th></tr></thead><tbody>"
+      + L.map(function (r) { return "<tr><td>" + r[2] + " kHz</td><td><strong>" + esc(r[1]) + "</strong></td><td>" + esc(r[3]) + "</td><td>" + kwTxt(r[7]) + "</td><td>" + kwTxt(r[8]) + "</td><td>" + (r[9] === "A" ? "<a href=\"/am/clear-channel-stations/\">A</a>" : esc(r[9])) + "</td></tr>"; }).join("")
+      + "</tbody></table></div><p style=\"font-size:.85rem\">“Off” means the station is not licensed to broadcast at that time. Class A stations are clear-channel stations; Class B are regional, Class C local and Class D mostly daytime or low-power at night.</p>" + src;
+    var f = [
+      ["How many AM radio stations are in " + nm + "?", nm + " has " + L.length + " licensed AM stations in FCC data: " + night + " licensed to broadcast at night" + (dayOnly ? " and " + dayOnly + " daytime-only" : "") + "."],
+      ["What are the most powerful AM stations in " + nm + "?", big.length ? "The 50,000-watt AM stations in " + nm + " are " + bigTxt + "." : "No AM station in " + nm + " runs 50,000 watts. The full list above shows each station's day and night power."],
+      ["Which AM stations in " + nm + " are on at night?", night + " of " + nm + "'s AM stations are licensed to broadcast at night; the Night power column above shows their power. Daytime-only stations show “Off” at night."]
+    ];
+    b += seoFaqHtml(f) + seoFaqLd(f)
+      + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/am/stations/\">AM Stations Near Me</a><a href=\"/am/clear-channel-stations/\">Clear-Channel Stations</a><a href=\"/am/\">AM DXing Hub</a><a href=\"/am-radio-dx-guide/\">AM DX Guide</a><a href=\"/am/loop-antennas/\">Loop Antennas</a></div>";
+    write("am/stations/" + stSlug[st] + "/index.html", shell({
+      title: "AM Radio Stations in " + nm + ": Full List (" + L.length + " Stations)",
+      desc: "All " + L.length + " AM radio stations in " + nm + " by frequency, with city, day and night power and station class, from FCC data. Find the AM stations near you.",
+      canonical: "/am/stations/" + stSlug[st] + "/", kicker: "AM Stations · " + nm,
+      h1: "AM Radio Stations <span style=\"color:#c0392b\">in " + esc(nm) + "</span>", bodyHtml: b,
+      breadcrumbs: [["Home", "/"], ["AM DXing", "/am/"], ["AM Stations", "/am/stations/"], [nm, "/am/stations/" + stSlug[st] + "/"]]
+    }));
+    urls.push("/am/stations/" + stSlug[st] + "/");
+  });
+  console.log("AM finder: " + total + " stations, " + Object.keys(Z).length + " ZIPs, " + states.length + " state pages");
 })();
 
 // ── Handheld radios with shortwave (/handheld-radios-with-shortwave/) ──
