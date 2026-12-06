@@ -22,6 +22,9 @@ Run by Michael Smith (KM7FMJ), based in Arizona, USA. All content is based on pe
 - [Shortwave Radio Gift Guide](https://hqshortwaveradio.com/black-friday-shortwave-radio-deals/): best shortwave radios to give as gifts, by budget and use
 - [Meter Band Chart](https://hqshortwaveradio.com/glossary/meter-band/): every shortwave meter band (120 m to 11 m) with frequencies in MHz and best listening times
 - [AM Radio DXing Guide](https://hqshortwaveradio.com/am-radio-dx-guide/): what AM DXing is, why AM travels farther at night, with a real long-distance log
+- [AM DXing Hub](https://hqshortwaveradio.com/am/): medium wave (MW) DXing section: AM vs shortwave, what to chase, radios with AM coverage, AM DX clubs
+- [Clear-Channel AM Stations](https://hqshortwaveradio.com/am/clear-channel-stations/): every US Class A (clear-channel) AM station by region, from the FCC station class list
+- [Loop Antennas for AM](https://hqshortwaveradio.com/am/loop-antennas/): passive tuned, broadband and active loop antennas for AM DXing, and how to peak and null stations
 - [Tools](https://hqshortwaveradio.com/tools/): dipole and longwire calculators, UTC converter, frequency/wavelength converter, live grey line map
 - [UVB-76 (The Buzzer)](https://hqshortwaveradio.com/stations/uvb-76/): Russian military marker on 4625 kHz USB, how to listen online, callsign history (UZB-76 to NZhTI), sourced from Priyom
 - [Next Season](https://hqshortwaveradio.com/next-season/): next A/B season start date and an HFCC-based preview when coordination data is published
