@@ -118,7 +118,10 @@ select.hear-inp option{color:#000}
 .bcal-pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:.6rem .8rem;border-bottom:1px solid var(--bdr);font-family:var(--mono);font-size:.7rem;color:var(--muted)}
 .bcal-cap{padding:.4rem .8rem;font-family:var(--mono);font-size:.68rem;color:var(--muted)}
 .bcal-scroll{overflow-x:auto;max-height:640px;overflow-y:auto}
-body.not-home #home-faq,body.not-home #seo-foot{display:none}
+body.not-home #home-faq,body.not-home #seo-foot,body.not-home footer.footer .footer-in,body.not-home footer.footer .fgrid2{display:none}
+.fslim{display:none;font-family:var(--mono);font-size:.74rem;line-height:2;padding-top:.4rem}.fslim a{color:rgba(255,255,255,.85);margin-right:1rem;text-decoration:none}.fslim a:hover{text-decoration:underline}
+body.not-home .fslim{display:block}
+.now-more{display:block;width:100%;margin:.8rem 0;white-space:normal}
 #pg-qsl .two>*{min-width:0}
 .qempty{grid-column:1/-1;padding:2rem 1rem;text-align:center;font-family:var(--serif);font-size:.86rem;color:var(--muted);line-height:1.7}.qempty a{color:var(--red)}
 a.ni{text-decoration:none}
@@ -1427,6 +1430,7 @@ a,button,input,select,textarea{touch-action:manipulation}
     <div class="hlbl">Live Broadcast Intelligence</div>
     <h2 class="htitle">What's On the Air <em>Right Now</em></h2>
     <div class="hsub">UTC <span id="now-utc">--:--</span> &nbsp;·&nbsp; <span id="oa-ct">-- stations</span> active worldwide</div>
+    <div class="hsub" style="font-size:.66rem;opacity:.8"><span id="now-src"></span> &middot; <a href="/how-it-works/" style="color:inherit">How this works</a></div>
 
   </div>
   <div class="wrap" style="padding-top:1.6rem;padding-bottom:4rem">
@@ -1883,7 +1887,7 @@ a,button,input,select,textarea{touch-action:manipulation}
       <button class="tn-share" type="button" onclick="tnShare()">Share tonight's list</button>
     </div>
     <div id="tn-body"><div class="tn-empty">Loading tonight's schedule&hellip;</div></div>
-    <div class="tn-foot">These are predictions, not guarantees. Picks come from the published EIBI schedule, where each broadcast is aimed, a band model driven by NOAA's solar flux and K-index, and a check of day and night along the path from the transmitter to you (low bands don't carry over daylight paths; the highest bands close at night). Transmitter locations are approximate &mdash; your antenna, noise, and local conditions decide the rest. Tapping <b>Heard it</b> saves the catch to <a onclick="go('log',document.getElementById('n-log'))">My Log</a> on this device. Heard something great? <a onclick="go('propagation',document.getElementById('n-propagation'))">Share it on the Reception Log</a> so other listeners know the band is open.</div>
+    <div class="tn-foot">These are predictions, not guarantees. Picks come from the published EIBI schedule, where each broadcast is aimed, a band model driven by NOAA's solar flux and K-index, and a check of day and night along the path from the transmitter to you (low bands don't carry over daylight paths; the highest bands close at night). Transmitter locations are approximate (<a href="/how-it-works/" style="color:inherit">how it works</a>) &mdash; your antenna, noise, and local conditions decide the rest. Tapping <b>Heard it</b> saves the catch to <a onclick="go('log',document.getElementById('n-log'))">My Log</a> on this device. Heard something great? <a onclick="go('propagation',document.getElementById('n-propagation'))">Share it on the Reception Log</a> so other listeners know the band is open.</div>
   </div>
 </div>
 <div class="page" id="pg-enthusiast">
@@ -2411,6 +2415,7 @@ Yours sincerely,
 </section>
 
 <footer class="footer">
+  <div class="fslim wrap"><a href="/">Home</a><a href="/site-map/">All pages</a><a href="/how-it-works/">How it works</a><a href="/corrections/">Corrections</a><a href="/about/">About</a><a href="mailto:hqshortwaveradio@gmail.com">Contact</a><a href="https://www.facebook.com/groups/836185586242956" target="_blank" rel="noopener">Listeners group</a></div>
   <div class="footer-in wrap">
     <div>
       <div class="fb">Shortwave<em>HQ</em></div>
@@ -2432,6 +2437,8 @@ Yours sincerely,
       <a class="fl" href="/reviews/" style="text-decoration:none" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey){event.preventDefault();go('reviews',document.getElementById('n-reviews'));}">Radio Reviews</a>
       <a class="fl" href="/?page=history" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&event.button===0){event.preventDefault();go('history',document.getElementById('n-history'));}">Station History</a>
       <a class="fl" href="/site-map/">All Pages (site map)</a>
+      <a class="fl" href="/how-it-works/">How Our Data &amp; Predictions Work</a>
+      <a class="fl" href="/corrections/">Corrections Log</a>
       <a class="fl" href="/best-shortwave-radios-for-beginners/">Beginner's Guide</a>
       <a class="fl" href="/listen-online/">Listen Online (WebSDR)</a>
       <a class="fl" href="/am/">AM / MW DXing</a>
@@ -2467,7 +2474,7 @@ Yours sincerely,
       <a class="fl" href="https://gmrshq.com" target="_blank" rel="noopener">GMRS HQ</a>
     </div></div>
   </div>
-  <div class="wrap" style="border-top:1px solid rgba(255,255,255,.1);margin-top:1.6rem;padding-top:1.8rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+  <div class="wrap fgrid2" style="border-top:1px solid rgba(255,255,255,.1);margin-top:1.6rem;padding-top:1.8rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem">
     <div>
       <div style="font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red2);margin-bottom:.6rem">📬 Get in Touch</div>
       <p style="font-family:var(--serif);font-size:.86rem;line-height:1.7;color:rgba(255,255,255,.7);margin-bottom:.7rem">This site is a work in progress, built by one shortwave listener. Questions, corrections, or ideas to make it better? Please reach out — I'd love to hear from you.</p>
@@ -2768,7 +2775,7 @@ function openHide(){
 }
 document.addEventListener("DOMContentLoaded",hideSyncBtns);
 function rareBadge(){var b=document.createElement("span");b.className="rare-b";b.textContent="RARE";b.title="On the air 2 hours a day or less, across all frequencies — a good DX target";return b;}
-var rareFilter=false,hereFilter=false;
+var rareFilter=false,hereFilter=false,nowShow=60,nowKey="";
 function toggleHereFilter(){hereFilter=!hereFilter;var b=document.getElementById("now-here-btn");if(b)b.classList.toggle("on",hereFilter);renderNow();}
 // How likely a broadcast is to be audible where the visitor is, right now:
 // band conditions at their location x day/night along the path x beam direction.
@@ -3194,6 +3201,11 @@ var TN_GEO={"China":[34,108],"Taiwan":[23.7,121],"USA":[39,-98],"North Korea":[4
 "ARG":[-34,-64],"Bolivia":[-17,-65],"FJI":[-18,178],"OCE":[-17.5,-149.5],"AZR":[38.5,-28],"KGZ":[41.5,74.5],"CHL":[-33,-71],"Liberia":[6.5,-9.5],
 "COG":[-1,15],"GUM":[13.45,144.75],"KEN":[0,38],"Sri Lanka":[7.5,80.7],"Ukraine":[49,32],"SUI":[46.8,8.2],"BEL":[50.5,4.5],"CTI":[7.5,-5.5],
 "MEX":[23,-102],"IRL":[53.4,-8],"Kuwait":[29.3,47.7],"UZB":[41,64],"TRD":[10.5,-61.3],
+"Bulgaria":[42.7,25.5],"Hungary":[47.2,19.5],"Belarus":[53.7,28],"Thailand":[15,101],"Greece":[39,22],"Tunisia":[34,9],"Somalia":[5,46],"Senegal":[14.5,-14.5],
+"Vatican":[41.9,12.45],"Sweden":[60,15],"N. Marianas":[15.2,145.75],"Oman":[21,57],"UAE":[24,54],"Nigeria":[9,8],"BOT":[-22.3,24.7],"STP":[0.3,6.7],"ASC":[-7.95,-14.37],
+"ARM":[40.2,44.5],"TJK":[38.5,69],"PLW":[7.5,134.6],"SNG":[1.35,103.8],"AUT":[48,16.5],"ARS":[24,45],"AFS":[-26.5,28],"GUF":[5,-52.7],"MDA":[47,29],"LTU":[55,24],"CYP":[34.9,33],
+"KAZ":[48,68],"TKM":[38,58],"PAK":[30,70],"BGD":[23.7,90.4],"NPL":[28,84],"SDN":[15,30],"EGY":[27,30],"MRC":[32,-6],"ZMB":[-14,28],"ZWE":[-19,30],"RRW":[-2,30],"UGA":[1,32],"TZA":[-6,35],"MOZ":[-18,35],"AGL":[-12,17.5],"GAB":[-0.7,11.6],"CME":[6,12],"GHA":[7.9,-1],"BFA":[12.2,-1.6],"NIG":[9,8],
+"ALB":[41,20],"ISL":[65,-18],"POR":[39.5,-8],"I":[42.5,12.5],"SRB":[44,21],"HRV":[45.1,15.2],"LVA":[57,25],"EST":[59,25],"GEO":[42,43.5],"AZE":[40.3,47.7],"MNG":[47,104],"LAO":[18,103],"CBG":[12.5,105],"MLA":[4,102],"BRU":[4.5,114.7],"PNG":[-6,145],"NCL":[-21.3,165.5],"FJI":[-18,178],"ATA":[-75,0],"GRL":[72,-40],"PRU":[-9,-75],"CHL":[-33,-71],"ARG":[-34,-64],"URG":[-33,-56],"PRG":[-23,-58],"VEN":[7,-66],"GUY":[5,-59],"SUR":[4,-56],"HTI":[19,-72.3],"DOM":[19,-70.5],"JMC":[18.1,-77.3],"PTR":[18.2,-66.5],"GTM":[15.5,-90.3],"HND":[15,-86.5],"NCG":[12.9,-85.2],"CTR":[10,-84],"PNR":[8.5,-80],"ALS":[64,-150],"HWA":[21,-157.5],
 "AGL":[-12,17.5],"Afghanistan":[34,66],"Africa":[5,20],"Am":[15,-80],"As":[30,100],"BTN":[27.5,90.5],"C. Europe":[49,15],"C. North America":[40,-95],
 "CAf":[5,20],"COD":[-3,23],"Caribbean":[17,-72],"Caucasus":[42,45],"Central America":[14,-87],"Central Asia":[42,65],"E. Africa":[5,38],
 "E. Europe":[52,30],"E. North America":[40,-77],"EOc":[-15,-150],"Europe":[49,10],"Far East":[35,120],"Korea":[38,127],"LAm":[-10,-60],
@@ -3218,6 +3230,10 @@ function tnGcPoint(a,b,f){
   return [Math.atan2(z,Math.sqrt(x*x+y*y))/r,Math.atan2(y,x)/r];
 }
 function tnTxLoc(r){
+  // Best: real transmitter coordinates (HFCC match). Next: the relay country
+  // EIBI gives for this broadcast. Otherwise estimate from station country/target.
+  if(r.lat!=null&&r.lon!=null&&isFinite(r.lat))return [+r.lat,+r.lon];
+  if(r.tx&&TN_GEO[r.tx])return TN_GEO[r.tx];
   var g=TN_GEO[r.site]||null,t=TN_GEO[r.tgt]||null;
   if(!g&&typeof SITE_COORDS!=="undefined"&&SITE_COORDS[r.site])g=SITE_COORDS[r.site];
   // Long-haul broadcasts are usually relayed from a site near the target
@@ -3605,6 +3621,7 @@ function renderTonight(){
   _loadSchedule(function(){
     if(!SCH||!SCH.length){body.innerHTML="<div class=\"tn-empty\">The schedule didn't load. Check your connection and refresh the page.</div>";return;}
     var p=tnCompute();TN_STATE.plan=p;
+    swSyncParams("tonight",{region:TN_STATE.region,slot:TN_STATE.slot});
     tnRenderControls(p);tnRenderBands(p);tnRenderLists(p);tnRenderProgress();
   });
 }
@@ -4044,6 +4061,10 @@ function swApplyParams(pg){
   var q=new URLSearchParams(location.search);
   function setv(id,v){var el=document.getElementById(id);if(el&&v!=null)el.value=v;}
   if(pg==="finder"){setv("fd-name",q.get("q"));setv("fd-lang",q.get("lang"));setv("fd-region",q.get("reg"));setv("fd-type",q.get("type"));runFinder();}
+  if(pg==="tonight"&&(q.get("region")||q.get("slot"))){try{tnInitState();}catch(e){}
+    if(q.get("region")&&tnRegion(q.get("region")).id===q.get("region")){TN_STATE.region=q.get("region");tnApplyOff();}
+    if(q.get("slot")&&tnSlot(q.get("slot")).id===q.get("slot"))TN_STATE.slot=q.get("slot");
+    renderTonight();}
   if(pg==="now"){setv("now-reg",q.get("reg"));setv("now-band",q.get("band"));if(q.get("here")==="1"&&!hereFilter)toggleHereFilter();else renderNow();}
 }
 function go(pg,btn,fromPop){
@@ -4579,8 +4600,11 @@ function seRow(s){
 // ── TICKER ──────────────────────────────────────────────────────
 function updateTicker(){
   var track=document.getElementById("tk-track");if(!track)return;
-  var onAir=[];for(var i=0;i<SCH.length;i++)if(isOn(SCH[i]))onAir.push(SCH[i]);
+  var onAir=[],seenT={};for(var i=0;i<SCH.length;i++){var r=SCH[i];if(!isOn(r)||r.type!=="International"||/DIGITAL|Jammer|Various|pirates/i.test(r.stn)||seenT[r.stn])continue;seenT[r.stn]=1;onAir.push(r);}
   if(!onAir.length)return;
+  // Well-known broadcasters first: English, then stations with the most scheduled broadcasts.
+  var nRows={};for(var q=0;q<SCH.length;q++)nRows[SCH[q].stn]=(nRows[SCH[q].stn]||0)+1;
+  onAir.sort(function(a,b){return ((b.lang==="English")-(a.lang==="English"))||((nRows[b.stn]||0)-(nRows[a.stn]||0))||parseFloat(a.freq)-parseFloat(b.freq);});
   var items="";
   for(var j=0;j<Math.min(onAir.length,14);j++)
     items+="<span class='tk-it'>"+onAir[j].freq+" MHz \u2014 "+onAir[j].stn+"</span><span class='tk-sep'> \u00b7 </span>";
@@ -4691,6 +4715,9 @@ function renderNow(){
   var rows=[];
   for(var i=0;i<SCH.length;i++){var s=SCH[i];if(!isOn(s))continue;if(!keep(s))continue;if(favFilter&&!isFav(s.freq+"|"+s.stn))continue;if(useHide&&swHidden(s)){hidCt++;continue;}rows.push(s);}
   rows.sort(function(a,b){return parseFloat(a.freq)-parseFloat(b.freq);});
+  if(hereFilter)rows.sort(function(a,b){return here(b).lvl-here(a).lvl||parseFloat(a.freq)-parseFloat(b.freq);});
+  var fk=[reg,band,nowF,hereFilter,favFilter,rareFilter].join("|");if(fk!==nowKey){nowKey=fk;nowShow=60;}
+  var srcEl=document.getElementById("now-src");if(srcEl&&window._schMeta)srcEl.textContent="Schedule: "+_schMeta.source+", imported "+_schMeta.updated;
   var hn=document.getElementById("now-hidenote");if(hn){hn.innerHTML="";if(hidCt)hn.appendChild(hideNote(hidCt));}
   var soonBox=document.getElementById("now-soon");
   if(soonBox){
@@ -4715,9 +4742,12 @@ function renderNow(){
   if(!guide)return;guide.innerHTML="";
   if(!rows.length){if(empty)empty.style.display="block";return;}
   if(empty)empty.style.display="none";
-  for(var k=0;k<rows.length;k++){var gr=makeRow(rows[k]),hh=here(rows[k]),gm=gr.querySelector(".gm");
+  for(var k=0;k<rows.length&&k<nowShow;k++){var gr=makeRow(rows[k]),hh=here(rows[k]),gm=gr.querySelector(".gm");
     if(gm){var ht=document.createElement("span");ht.className="here-tag here-"+hh.lvl;ht.textContent=hh.txt;ht.title=hh.why;gm.appendChild(ht);}
     guide.appendChild(gr);}
+  if(rows.length>nowShow){var mb=document.createElement("button");mb.type="button";mb.className="btn btn-o now-more";
+    mb.textContent="Show "+Math.min(60,rows.length-nowShow)+" more ("+(rows.length-nowShow)+" not shown) \u2014 or narrow with the band, region or \u201cLikely where I am\u201d filters";
+    mb.onclick=function(){nowShow+=60;renderNow();};guide.appendChild(mb);}
   drawGL("gl-now",295,142);
   var hp=document.getElementById("now-prop");var hb=document.getElementById("now-bands");
   if(hp){hp.innerHTML="";var items=[{l:"SFI",v:pvd(pV.sfi),col:pV.sfi>=130?"#4ade80":pV.sfi>=100?"#fbbf24":"#f87171",lbl:pV.sfi>=130?"High":pV.sfi>=100?"Mod":"Low"},{l:"K-Index",v:pvd(pV.k),col:pV.k<=2?"#4ade80":pV.k<=4?"#fbbf24":"#f87171",lbl:pV.k<=2?"Quiet":pV.k<=4?"Unsettled":"Disturbed"},{l:"Sunspots",v:pvd(pV.ssn),col:"#86efac",lbl:"Cycle 25"}];for(var ii=0;ii<items.length;ii++){var it=items[ii];var d=document.createElement("div");d.style.cssText="background:var(--p2);border:1px solid var(--bdr);border-radius:3px;padding:8px;text-align:center";d.innerHTML="<div style='font-family:var(--mono);font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:var(--m2);margin-bottom:2px'>"+it.l+"</div><div style='font-family:var(--mono);font-size:1.15rem;font-weight:600;color:"+it.col+"'>"+it.v+"</div><div style='font-family:var(--serif);font-size:.74rem;color:var(--muted);font-style:italic'>"+it.lbl+"</div>";hp.appendChild(d);}}
@@ -5222,7 +5252,7 @@ function renderPropLoc(){
   box.innerHTML="";
   var p=document.createElement("p");
   p.innerHTML="Showing conditions for <strong>"+tnEsc(rx.name)+"</strong> \u2014 it's <strong>"+sun+"</strong> there now (sun "+Math.round(el)+"\u00b0). "+
-    "These are estimates from NOAA's solar flux and K-index plus the day/night at your location, not measurements. Whether you hear a particular station also depends on day or night along the whole path: use <a href=\"/?page=identify\">What am I hearing?</a> or <a href=\"/?page=tonight\">Tonight</a> for station-by-station estimates.";
+    "These are estimates from NOAA's solar flux and K-index plus the day/night at your location, not measurements. Whether you hear a particular station also depends on day or night along the whole path: use <a href=\"/?page=identify\">What am I hearing?</a> or <a href=\"/?page=tonight\">Tonight</a> for station-by-station estimates. <a href=\"/how-it-works/\">How these estimates work</a>.";
   box.appendChild(p);
   var row=document.createElement("div");row.className="prop-loc-row";
   var sel=document.createElement("select");sel.className="inp";sel.setAttribute("aria-label","Your region");
@@ -7119,6 +7149,7 @@ function loadGuestbookLive(){
         SCH=merged;
         var badge=document.getElementById("sch-source");
         if(badge&&d.updated_utc)badge.textContent="Schedule: "+d.source+" \u00b7 updated "+d.updated_utc;
+        window._schMeta={source:d.source||"EIBI",updated:d.updated_utc||""};
       }
       go();
     }).catch(go);

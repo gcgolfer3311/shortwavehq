@@ -430,6 +430,15 @@ def lang_name(code):
                 return LANG[first]
     return code if code else "Various"
 
+def tx_from_remarks(remarks):
+    """Transmitter country from an EIBI Remarks value such as "/BOT" or "/D-n".
+    Returns the site's display name for that country, or None."""
+    m = re.match(r"^/([A-Z]{1,3})(?![A-Za-z])", (remarks or "").strip())
+    if not m:
+        return None
+    return COUNTRY.get(m.group(1), m.group(1))
+
+
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "ShortwaveHQ-updater/1.0"})
     with urllib.request.urlopen(req, timeout=45) as r:
@@ -479,6 +488,7 @@ def build():
             continue
 
         itu = parts[3].strip()
+        tx_country = tx_from_remarks(parts[7])
         station = clean_station(parts[4])
         lang_code = parts[5].strip()
         tgt_code = parts[6].strip()
@@ -529,6 +539,11 @@ def build():
             "kw": hfcc_kw if hfcc_kw is not None else 0,   # real HFCC power when cross-verified, else unknown
             "site": COUNTRY.get(itu, itu) or "Unknown",
         }
+        # EIBI's Remarks field starts with "/XXX" when the transmitter is in a
+        # different country from the station (relays). Keep that so the site's
+        # day/night path model starts from the real transmitter country.
+        if tx_country and tx_country != row["site"]:
+            row["tx"] = tx_country
         if hfcc_kw is not None:
             hfcc_matched += 1
             row["hfcc"] = True
