@@ -1,14 +1,75 @@
 {
  "_note": "Public corrections log shown at /corrections/. Add new entries at the top: date YYYY-MM-DD, what was wrong, what we changed. Credit readers only with their permission.",
  "entries": [
-  {"date": "2026-12-07", "area": "Station History", "was": "NHK World Radio Japan was listed as closed in 2021.", "now": "Listed as active. It is still on shortwave, with 28 frequencies in the current schedule.", "credit": "a listener in Australia"},
-  {"date": "2026-12-07", "area": "Station History", "was": "BBC said shortwave to the Americas and Europe closed 'after 2011'; Radio Romania International started '1928'; WRMI '1993' with a transmitter count we couldn't confirm; Radio Free Asia and Deutsche Welle shown with outdated status; VOA staff reinstatement dated to 2025.", "now": "BBC ended shortwave to North America in 2001 and most of Europe in 2008; RRI 1932; WRMI June 1994; Radio Free Asia reduced after 2025 cuts; Deutsche Welle has no shortwave in the current schedule; VOA staff were brought back by a March 2026 court order. Each entry now shows whether the broadcaster is in today's schedule."},
-  {"date": "2026-12-07", "area": "Recommended stations and DX Challenge", "was": "Several picks had wrong frequencies (Radio Romania International 9730, BBC Africa 17760, Radio Habana Cuba 6165, All India Radio 9950) and Voice of Greece was listed although it left shortwave in 2022.", "now": "Picks now take their frequency and times from the live schedule each day, and any pick the schedule no longer carries is hidden automatically."},
-  {"date": "2026-12-07", "area": "Numbers stations", "was": "A hand-written list with wrong ENIGMA designators and voice descriptions, and the Lincolnshire Poacher shown as active (silent since 2008).", "now": "The list is built from the current schedule."},
-  {"date": "2026-12-07", "area": "Tonight, What am I hearing?, band conditions", "was": "Predictions ignored day and night along the path, so a 49 m station in Ethiopia could be shown as audible in Australia in full daylight. Band conditions were the same for everyone on Earth.", "now": "Predictions check day and night along the transmitter-to-listener path, and band conditions are worked out for the visitor's own location. See How it works.", "credit": "a listener in Australia"},
-  {"date": "2026-12-07", "area": "QSL cards and Radio Memories", "was": "Sample QSL cards and memories were shown under invented listener names.", "now": "Removed. Only real submissions, published with permission, will appear."},
-  {"date": "2026-12-07", "area": "Wording", "was": "\"Schedules updated every 30 seconds\".", "now": "The on-air list refreshes every 30 seconds; the schedule is imported from EIBI daily, and EIBI itself is revised every few weeks.", "credit": "a listener in Australia"},
-  {"date": "2026-12-07", "area": "Navigation", "was": "Most tools shared one web address, so they couldn't be bookmarked and the back button didn't work.", "now": "Every tool has its own address, the back button works, and there's an All Pages site map.", "credit": "a listener in Australia"},
-  {"date": "2026-12-07", "area": "Equipment guide", "was": "Listed the discontinued Icom IC-R75, and synchronous detection on the Sangean ATS-909X2 (it has none).", "now": "Both corrected."}
+  {
+   "date": "2026-12-08",
+   "area": "Schedule: Iran International",
+   "was": "Listed on 5890 and 5900 kHz in the evening (from EIBI).",
+   "now": "Now on 5880 kHz, 1500-0400 UTC, 50 kW from Bulgaria, per the WRTH Web App and off-air monitoring. Its other frequencies still come from EIBI.",
+   "credit": "Rob Wagner, VK3BVW",
+   "creditUrl": "http://medxr.blogspot.com/"
+  },
+  {
+   "date": "2026-12-07",
+   "area": "Station History",
+   "was": "NHK World Radio Japan was listed as closed in 2021.",
+   "now": "Listed as active. It is still on shortwave, with 28 frequencies in the current schedule.",
+   "credit": "Rob Wagner, VK3BVW",
+   "creditUrl": "http://medxr.blogspot.com/"
+  },
+  {
+   "date": "2026-12-07",
+   "area": "Station History",
+   "was": "BBC said shortwave to the Americas and Europe closed 'after 2011'; Radio Romania International started '1928'; WRMI '1993' with a transmitter count we couldn't confirm; Radio Free Asia and Deutsche Welle shown with outdated status; VOA staff reinstatement dated to 2025.",
+   "now": "BBC ended shortwave to North America in 2001 and most of Europe in 2008; RRI 1932; WRMI June 1994; Radio Free Asia reduced after 2025 cuts; Deutsche Welle has no shortwave in the current schedule; VOA staff were brought back by a March 2026 court order. Each entry now shows whether the broadcaster is in today's schedule."
+  },
+  {
+   "date": "2026-12-07",
+   "area": "Recommended stations and DX Challenge",
+   "was": "Several picks had wrong frequencies (Radio Romania International 9730, BBC Africa 17760, Radio Habana Cuba 6165, All India Radio 9950) and Voice of Greece was listed although it left shortwave in 2022.",
+   "now": "Picks now take their frequency and times from the live schedule each day, and any pick the schedule no longer carries is hidden automatically."
+  },
+  {
+   "date": "2026-12-07",
+   "area": "Numbers stations",
+   "was": "A hand-written list with wrong ENIGMA designators and voice descriptions, and the Lincolnshire Poacher shown as active (silent since 2008).",
+   "now": "The list is built from the current schedule."
+  },
+  {
+   "date": "2026-12-07",
+   "area": "Tonight, What am I hearing?, band conditions",
+   "was": "Predictions ignored day and night along the path, so a 49 m station in Ethiopia could be shown as audible in Australia in full daylight. Band conditions were the same for everyone on Earth.",
+   "now": "Predictions check day and night along the transmitter-to-listener path, and band conditions are worked out for the visitor's own location. See How it works.",
+   "credit": "Rob Wagner, VK3BVW",
+   "creditUrl": "http://medxr.blogspot.com/"
+  },
+  {
+   "date": "2026-12-07",
+   "area": "QSL cards and Radio Memories",
+   "was": "Sample QSL cards and memories were shown under invented listener names.",
+   "now": "Removed. Only real submissions, published with permission, will appear."
+  },
+  {
+   "date": "2026-12-07",
+   "area": "Wording",
+   "was": "\"Schedules updated every 30 seconds\".",
+   "now": "The on-air list refreshes every 30 seconds; the schedule is imported from EIBI daily, and EIBI itself is revised every few weeks.",
+   "credit": "Rob Wagner, VK3BVW",
+   "creditUrl": "http://medxr.blogspot.com/"
+  },
+  {
+   "date": "2026-12-07",
+   "area": "Navigation",
+   "was": "Most tools shared one web address, so they couldn't be bookmarked and the back button didn't work.",
+   "now": "Every tool has its own address, the back button works, and there's an All Pages site map.",
+   "credit": "Rob Wagner, VK3BVW",
+   "creditUrl": "http://medxr.blogspot.com/"
+  },
+  {
+   "date": "2026-12-07",
+   "area": "Equipment guide",
+   "was": "Listed the discontinued Icom IC-R75, and synchronous detection on the Sangean ATS-909X2 (it has none).",
+   "now": "Both corrected."
+  }
  ]
 }

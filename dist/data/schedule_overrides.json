@@ -2,6 +2,37 @@
  "_note": "Corrections applied on top of EIBI at build time. Each entry only applies while its season matches the current season, then EIBI takes over again.",
  "overrides": [
   {
+   "station": "Iran International TV",
+   "season": "b26",
+   "mode": "replaceFreqs",
+   "replace": [
+    5890,
+    5900
+   ],
+   "source": "WRTH Web App frequency list, confirmed by off-air monitoring (Rob Wagner, VK3BVW, and others)",
+   "sourceUrl": "https://www.wrth.com/",
+   "sourceDate": "2026-12-08",
+   "stationSite": "Clandestine",
+   "reg": "Middle East",
+   "sites": {
+    "BUL": [
+     "Bulgaria",
+     50,
+     "Bulgaria"
+    ]
+   },
+   "note": "WRTH lists it as Radio Iran International, 50 kW from Bulgaria. Listeners report it moved to 5880 kHz by early November 2026; EIBI still listed 5890 and 5900 kHz at the time of this correction.",
+   "rows": [
+    [
+     "1500-0400",
+     "Farsi",
+     5880,
+     "BUL",
+     "Iran"
+    ]
+   ]
+  },
+  {
    "station": "AIR Akashvani Ext.Service",
    "season": "b26",
    "source": "Jose Jacob, VU2JOS (DX India)",

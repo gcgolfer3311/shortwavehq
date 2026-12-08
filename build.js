@@ -171,15 +171,20 @@ var OVR_NOTES = {}, SCH_OVERRIDDEN = false;
   (od.overrides || []).forEach(function (o) {
     if (String(o.season).toLowerCase() !== SEASON.code) { console.log("Override for " + o.station + " skipped (season " + o.season + ", current " + SEASON.code + ")"); return; }
     var before = SCH.length;
-    SCH = SCH.filter(function (r) { return r.stn !== o.station; });
+    // mode "replaceFreqs": only the listed frequencies (kHz) are replaced; the
+    // station's other EIBI rows stay. Default: the whole station is replaced.
+    var partial = o.mode === "replaceFreqs";
+    SCH = SCH.filter(function (r) { return r.stn !== o.station || (partial && (o.replace || []).indexOf(Math.round(parseFloat(r.freq) * 1000)) < 0); });
     var removed = before - SCH.length;
     (o.rows || []).forEach(function (row) {
       var t = row[0].split("-"), st = +t[0].slice(0, 2) * 60 + +t[0].slice(2), en = +t[1].slice(0, 2) * 60 + +t[1].slice(2);
       var site = (o.sites || {})[row[3]] || [row[3], 0];
-      SCH.push({ freq: (row[2] / 1000).toFixed(3), stn: o.station, lang: row[1], s: st, e: en, tgt: row[4], type: "International", reg: "Worldwide", kw: site[1], site: site[0] });
+      var nr = { freq: (row[2] / 1000).toFixed(3), stn: o.station, lang: row[1], s: st, e: en, tgt: row[4], type: "International", reg: o.reg || "Worldwide", kw: site[1], site: o.stationSite || site[0] };
+      if (o.stationSite && site[0] !== o.stationSite) nr.tx = site[2] || site[0];
+      SCH.push(nr);
     });
     SCH_OVERRIDDEN = true;
-    OVR_NOTES[o.station] = "<div class=\"card\" style=\"background:#181c22;border:1px solid #3a4252;border-left:4px solid #2ecc71;border-radius:6px;padding:.8rem 1rem;margin:.8rem 0;font-size:.88rem\"><strong>Schedule source:</strong> " + esc(o.source) + ", <a href=\"" + esc(o.sourceUrl) + "\" target=\"_blank\" rel=\"noopener\">" + esc(o.sourceUrl.replace(/^https?:\/\//, "")) + "</a> (" + esc(o.sourceDate) + "). This replaces the EIBI listing for " + SEASON.label + "." + (o.note ? " " + esc(o.note) : "") + "</div>";
+    OVR_NOTES[o.station] = "<div class=\"card\" style=\"background:#181c22;border:1px solid #3a4252;border-left:4px solid #2ecc71;border-radius:6px;padding:.8rem 1rem;margin:.8rem 0;font-size:.88rem\"><strong>Schedule source:</strong> " + esc(o.source) + ", <a href=\"" + esc(o.sourceUrl) + "\" target=\"_blank\" rel=\"noopener\">" + esc(o.sourceUrl.replace(/^https?:\/\//, "")) + "</a> (" + esc(o.sourceDate) + "). " + (partial ? "This corrects " + (o.replace || []).join(" and ") + " kHz in the EIBI listing for " + SEASON.label + "; other frequencies are from EIBI." : "This replaces the EIBI listing for " + SEASON.label + ".") + (o.note ? " " + esc(o.note) : "") + "</div>";
     console.log("Override applied: " + o.station + " (" + removed + " EIBI rows replaced by " + (o.rows || []).length + " from " + o.source + ")");
   });
 })();
@@ -1906,9 +1911,10 @@ urls.push("/site-tour/");
   urls.push("/how-it-works/");
 
   var C = []; try { C = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "corrections.json"), "utf8")).entries || []; } catch (e) {}
-  var cb = "<p class=\"lede\">When we get something wrong, we fix it and say so here. Spotted an error? <a href=\"mailto:hqshortwaveradio@gmail.com?subject=Correction\">Email us</a>.</p>";
+  var cb = "<p class=\"lede\">When we get something wrong, we fix it and say so here. Spotted an error? <a href=\"mailto:hqshortwaveradio@gmail.com?subject=Correction\">Email us</a>.</p>"
+    + "<p style=\"background:#181c22;border:1px solid #3a4252;border-left:4px solid #2ecc71;border-radius:6px;padding:.8rem 1rem\"><strong>Thank you, Rob.</strong> Most of the December 2026 fixes below came from a detailed review of the site by <strong>Rob Wagner, VK3BVW</strong>, of Mount Evelyn, Australia, who writes the <a href=\"http://medxr.blogspot.com/\" target=\"_blank\" rel=\"noopener\">Mount Evelyn DX Report</a> and articles for <em>The Spectrum Monitor</em>. His feedback, and the further checks it prompted, made ShortwaveHQ more accurate and easier to use.</p>";
   cb += C.length ? "<table><tr><th>Date</th><th>Area</th><th>What was wrong</th><th>What we changed</th></tr>" + C.map(function (c) {
-    return "<tr><td>" + esc(c.date) + "</td><td>" + esc(c.area) + "</td><td>" + esc(c.was) + "</td><td>" + esc(c.now) + (c.credit ? " <em>Thanks to " + esc(c.credit) + ".</em>" : "") + "</td></tr>";
+    return "<tr><td>" + esc(c.date) + "</td><td>" + esc(c.area) + "</td><td>" + esc(c.was) + "</td><td>" + esc(c.now) + (c.credit ? " <em>Thanks to " + (c.creditUrl ? "<a href=\"" + esc(c.creditUrl) + "\" target=\"_blank\" rel=\"noopener\">" + esc(c.credit) + "</a>" : esc(c.credit)) + ".</em>" : "") + "</td></tr>";
   }).join("") + "</table>" : "<p>No corrections yet.</p>";
   cb += "<p>See also: <a href=\"/how-it-works/\">how our data and predictions work</a>.</p>";
   write("corrections/index.html", shell({
