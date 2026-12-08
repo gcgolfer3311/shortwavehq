@@ -33,6 +33,10 @@ jobs:
       - name: Build site
         run: node build.js
 
+      - name: Accuracy audit (report)
+        run: node tools/audit.js
+        continue-on-error: true
+
       - name: Submit sitemap to IndexNow (Bing/Yandex)
         run: python submit_indexnow.py
         continue-on-error: true
@@ -41,7 +45,7 @@ jobs:
         run: |
           git config user.name "shortwavehq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A data/schedule.json data/schedule-changes.json data/propagation.json data/reception.json data/lastmod.json dist sw.js
+          git add -A data/schedule.json data/schedule-changes.json data/propagation.json data/reception.json data/lastmod.json data/audit.json dist sw.js
           if [ -d data/seasons ]; then git add -A data/seasons; fi
           if git diff --staged --quiet; then
             echo "No changes to commit"
@@ -49,3 +53,8 @@ jobs:
             git commit -m "Auto-update schedule + propagation + rebuild ($(date -u +%Y-%m-%d))"
             git push
           fi
+
+      # Turns the run red (GitHub emails the repo owner) if the audit found
+      # errors. Runs after the commit so a data problem never blocks the update.
+      - name: Fail the run if the audit found errors
+        run: node tools/audit.js --strict

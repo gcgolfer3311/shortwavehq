@@ -1102,7 +1102,7 @@ a,button,input,select,textarea{touch-action:manipulation}
     <span class="tk-it">4.625 MHz — UVB-76 The Buzzer — Continuous</span><span class="tk-sep"> · </span>
     <span class="tk-it">9.770 MHz — Radio Romania International</span><span class="tk-sep"> · </span>
     <span class="tk-it">17.700 MHz — BBC World Service Africa</span><span class="tk-sep"> · </span>
-    <span class="tk-it">9.700 MHz — Radio New Zealand Pacific</span><span class="tk-sep"> · </span>
+    <span class="tk-it">9.700 MHz — RNZ Pacific</span><span class="tk-sep"> · </span>
     <span class="tk-it">11.700 MHz — Radio France Internationale</span><span class="tk-sep"> · </span>
     <span class="tk-it">EIBI A-26 + HFCC Schedule Data</span><span class="tk-sep"> · </span>
     <span class="tk-it">309 Active Stations on Air in 2026</span><span class="tk-sep"> · </span>
@@ -1111,7 +1111,7 @@ a,button,input,select,textarea{touch-action:manipulation}
     <span class="tk-it">4.625 MHz — UVB-76 The Buzzer — Continuous</span><span class="tk-sep"> · </span>
     <span class="tk-it">9.770 MHz — Radio Romania International</span><span class="tk-sep"> · </span>
     <span class="tk-it">17.700 MHz — BBC World Service Africa</span><span class="tk-sep"> · </span>
-    <span class="tk-it">9.700 MHz — Radio New Zealand Pacific</span><span class="tk-sep"> · </span>
+    <span class="tk-it">9.700 MHz — RNZ Pacific</span><span class="tk-sep"> · </span>
     <span class="tk-it">11.700 MHz — Radio France Internationale</span><span class="tk-sep"> · </span>
     <span class="tk-it">EIBI A-26 + HFCC Schedule Data</span><span class="tk-sep"> · </span>
     <span class="tk-it">309 Active Stations on Air in 2026</span><span class="tk-sep"> · </span>
@@ -2824,7 +2824,7 @@ var HIST=[
   {n:"Voice of America",q:"Voice of America|^VOA",y:"1942-present",st:"r",note:"Created during WWII to counter Axis propaganda. Still on shortwave to Africa and parts of Asia. Largely shut down in 2025; a federal court ordered VOA restored that year, and in March 2026 a court order brought more than 1,000 staff back."},
   {n:"Radio Moscow / Voice of Russia",q:"Voice of Russia|Radio Moscow",y:"1929-2014",st:"c",note:"The Soviet flagship broadcaster. Legendary Cold War English-language programming. Closed 2014 and was replaced by Radio Sputnik, which is online and on AM/FM partner stations rather than shortwave."},
   {n:"Radio Australia",q:"^Radio Australia$",y:"1939-2017",st:"c",note:"Beloved lifeline for Pacific island nations. Closed SW in January 2017. Some of its former frequencies were later used by China Radio International."},
-  {n:"Radio Netherlands Worldwide",y:"1947-2012",st:"c",note:"The Happy Station. Famous for Media Network programme. Ended its Dutch and English shortwave services in 2012. Mourned deeply by the global DX community.",story:[
+  {n:"Radio Netherlands Worldwide",q:"Radio Netherlands|^RNW",y:"1947-2012",st:"c",note:"The Happy Station. Famous for Media Network programme. Ended its Dutch and English shortwave services in 2012. Mourned deeply by the global DX community.",story:[
     "For 65 years, Radio Netherlands was appointment listening for expats, sailors, and shortwave hobbyists everywhere — the self-styled \"Happy Station,\" mixing news and Dutch culture with programming aimed squarely at the DX community, including the long-running Media Network show that many listeners credit with teaching them how to hear the world.",
     "The end came from a balance sheet, not a ratings book. In 2011 the Dutch government slashed the broadcaster's budget by roughly 70%, and international shortwave broadcasting was struck from its public mandate entirely.",
     "It didn't fade quietly. The Dutch-language service signed off with fireworks in May 2012. English and Indonesian followed that June with a full day of farewell programming beamed to every region RNW had ever served — including a special frequency opened just for listeners in eastern North America who wanted one last chance to say goodbye.",
@@ -2929,7 +2929,7 @@ var DX_TARGETS=[
   {d:"Medium",target:"RNZ Pacific",freq:"9.700",khz:"9700",band:"31M",window:"1059-1258 UTC",desc:"Strong in the Pacific and Australia. Audible in North America and sometimes Europe when conditions allow. English programming.",chance:68,m:"^RNZ Pacific$",lang:"English"},
   {d:"Medium",target:"Radio Exterior de España",freq:"9.690",khz:"9690",band:"31M",window:"0000-0300 UTC",desc:"Spain's international service in Spanish, beamed to the Americas. A big, steady signal for North American listeners.",chance:70,m:"^Radio Exterior Espa",lang:"Spanish"},
   {d:"Hard",target:"Radio Habana Cuba",freq:"6.000",khz:"6000",band:"49M",window:"0230-0330 UTC",desc:"Cuba's international voice in English. Strongest in North America at night. Needs a good antenna in Europe.",chance:44,m:"^Radio Habana Cuba",lang:"English"},
-  {d:"Hard",target:"All India Radio External Services",freq:"11.900",khz:"11900",band:"25M",window:"2000-2015 UTC",desc:"India's international service. A short English bulletin beamed at Europe. Challenging from the Americas.",chance:40,m:"Akashvani",lang:"English"},
+  {d:"Hard",target:"All India Radio External Services",freq:"15.410",khz:"15410",band:"19M",window:"0245-0300 UTC",desc:"India's international service (Akashvani). Its English bulletins are short, so be on frequency at the start. Challenging DX outside Asia.",chance:40,m:"Akashvani",lang:"English"},
   {d:"Extreme",target:"Rádio Nacional da Amazônia",freq:"11.780",khz:"11780",band:"25M",window:"0745-2000 UTC",desc:"Brazilian domestic broadcaster from Brasília serving the Amazon region in Portuguese. Very challenging DX from North America or Europe.",chance:18,m:"Nacional Amaz",lang:"Portuguese"},
   {d:"Extreme",target:"UVB-76 Voice Message",freq:"4.625",khz:"4625",band:"60M",window:"Random - unpredictable",desc:"The Buzzer tone is easy to hear. An actual voice message is the rare catch. It happens unpredictably and few people have heard one.",chance:4,m:"UVB-76",fixed:1}
 ];
