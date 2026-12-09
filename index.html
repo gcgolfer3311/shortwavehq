@@ -741,6 +741,38 @@ input[type="range"]{width:100%;accent-color:var(--red)}
 .adbox-sub{font-family:var(--serif);font-size:.78rem;color:rgba(255,255,255,.76);line-height:1.65;margin-bottom:.9rem}
 .adbox-btn{display:inline-flex;align-items:center;gap:5px;background:var(--red);color:#fff;font-family:var(--disp);font-weight:700;font-size:.76rem;padding:7px 14px;border-radius:3px;text-decoration:none;transition:background .15s}
 .adbox-btn:hover{background:var(--red2)}
+.hr-wrap{margin-top:1.8rem;background:var(--panel);border-radius:10px;padding:1.3rem 1.3rem 1rem;border:1px solid rgba(255,255,255,.1);border-top:3px solid #FF9900}
+.hr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.hr-kick{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FF9900;margin-bottom:.35rem}
+.hr-title{font-family:var(--disp);font-size:1.35rem;font-weight:800;color:#fff;line-height:1.2;margin-bottom:.35rem}
+.hr-sub{font-family:var(--serif);font-size:.84rem;color:rgba(255,255,255,.78);line-height:1.5;max-width:560px}
+.hr-quiz{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;font-family:var(--mono);font-size:.7rem;font-weight:700;padding:11px 16px;border-radius:6px;cursor:pointer}
+.hr-quiz:hover{border-color:#FF9900}
+.hr-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hr-card{background:#111418;border:1px solid rgba(255,255,255,.12);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.hr-card:hover{border-color:#FF9900;transform:translateY(-2px)}
+.hr-pic{display:block;aspect-ratio:4/3;background:#1e232a;overflow:hidden;text-decoration:none}
+.hr-pic .hr-ph span{text-decoration:none}
+.hr-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.hr-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 30%,#2a3340,#14181e)}
+.hr-ph span{font-family:var(--disp);font-weight:800;font-size:1.6rem;color:rgba(255,255,255,.85);letter-spacing:-.02em}
+.hr-body{padding:.9rem;display:flex;flex-direction:column;flex:1}
+.hr-badge{align-self:flex-start;font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#3a2f12;color:#ffc46b;border:1px solid #8a6a1f;border-radius:20px;padding:3px 10px;margin-bottom:.5rem}
+.hr-card.t .hr-badge{background:#12301f;color:#66d98f;border-color:#2f6b3f}
+.hr-name{font-family:var(--disp);font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:.3rem}
+.hr-why{font-family:var(--serif);font-size:.8rem;color:rgba(255,255,255,.8);line-height:1.5;margin:0 0 .55rem;flex:1}
+.hr-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:.7rem}
+.hr-chips span{font-family:var(--mono);font-size:.62rem;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:2px 7px}
+.hr-chips span.y{color:#66d98f;border-color:#2f6b3f}
+.hr-buy{display:block;text-align:center;background:#FF9900;color:#000;font-family:var(--mono);font-size:.76rem;font-weight:800;padding:12px;border-radius:6px;text-decoration:none}
+.hr-buy:hover{background:#ffb13b}
+.hr-more{display:block;text-align:center;font-family:var(--mono);font-size:.68rem;color:rgba(255,255,255,.8);margin-top:.5rem}
+.hr-guides{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:1rem;font-family:var(--mono);font-size:.68rem;color:rgba(255,255,255,.7)}
+.hr-guides a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:5px 12px}
+.hr-guides a:hover{border-color:#FF9900}
+.hr-disc{font-family:var(--mono);font-size:.62rem;color:rgba(255,255,255,.6);margin-top:.8rem}
+@media(max-width:900px){.hr-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.hr-wrap{padding:1rem .9rem .9rem}.hr-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;-webkit-overflow-scrolling:touch}.hr-card{flex:0 0 78%;scroll-snap-align:start}.hr-card:hover{transform:none}.hr-quiz{width:100%}.hr-title{font-size:1.15rem}}
 .ad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
 .ad-item{padding:.8rem;border:1px solid var(--bdr);border-radius:4px;background:var(--paper);transition:all .15s;box-shadow:var(--shadow)}
 .ad-item:hover{border-color:var(--ink);box-shadow:var(--shadow2);transform:translateY(-1px)}
@@ -1385,41 +1417,26 @@ a,button,input,select,textarea{touch-action:manipulation}
       </div>
     </div>
 
-    <!-- EQUIPMENT CTA BANNER (secondary — database content leads the page) -->
-    <div style="margin-top:1.8rem;background:var(--panel);border-radius:8px;padding:1.3rem 1.4rem;border:1px solid rgba(255,255,255,.1)">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+    <!-- RADIO PICKS (Dec 2026 redesign: own photos only, no prices, tested picks marked) -->
+    <div class="hr-wrap">
+      <div class="hr-head">
         <div>
-          <div style="font-family:var(--mono);font-size:.70rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FF9900;margin-bottom:.4rem">🎙 Shortwave Equipment</div>
-          <div style="font-family:var(--disp);font-size:1.15rem;font-weight:800;color:#fff;line-height:1.2;margin-bottom:.4rem">Find the right radio for you</div>
-          <div style="font-family:var(--serif);font-size:.82rem;color:rgba(255,255,255,.76);line-height:1.5">From $29 USB dongles to $1,800 professional receivers — every level covered with honest recommendations and Amazon links.</div>
+          <div class="hr-kick">Shortwave radios we recommend</div>
+          <div class="hr-title">Pick a radio and start listening tonight</div>
+          <div class="hr-sub">Chosen from our own hands-on tests and makers' specs. Radios marked "Tested by us" have a full review with video.</div>
         </div>
-        <div style="display:flex;gap:10px;flex-shrink:0;flex-wrap:wrap">
-          <a href="https://www.amazon.com/dp/B0921HN6QM?tag=shortwave1877-20" target="_blank" style="text-decoration:none;display:block;background:#FF9900;color:#000;font-family:var(--mono);font-size:.65rem;font-weight:700;padding:10px 18px;border-radius:5px;white-space:nowrap;letter-spacing:.03em" onmouseover="this.style.background='#e68a00'" onmouseout="this.style.background='#FF9900'">🔥 #1 Pick: Tecsun PL-330</a>
-          <button onclick="go('equipment',document.getElementById('n-equipment'))" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;font-family:var(--mono);font-size:.65rem;font-weight:700;padding:10px 18px;border-radius:5px;cursor:pointer;white-space:nowrap" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">View All Equipment →</button>
-        </div>
+        <button class="hr-quiz" onclick="go('equipment',document.getElementById('n-equipment'))">Not sure? Take the 2-question Radio Finder →</button>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.08)">
-        <a href="https://www.amazon.com/dp/B0921HN6QM?tag=shortwave1877-20" target="_blank" style="text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:.7rem .9rem;display:block" onmouseover="this.style.borderColor='#FF9900'" onmouseout="this.style.borderColor='rgba(255,255,255,.1)'">
-          <div style="font-family:var(--mono);font-size:.74rem;color:#FF9900;font-weight:700">$79</div>
-          <div style="font-family:var(--disp);font-size:.8rem;font-weight:700;color:#fff;margin:.2rem 0">Tecsun PL-330</div>
-          <div style="font-family:var(--mono);font-size:.69rem;color:rgba(255,255,255,.76)">Best beginner radio</div>
-        </a>
-        <a href="https://www.amazon.com/dp/B0CD745394?tag=shortwave1877-20" target="_blank" style="text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:.7rem .9rem;display:block" onmouseover="this.style.borderColor='#FF9900'" onmouseout="this.style.borderColor='rgba(255,255,255,.1)'">
-          <div style="font-family:var(--mono);font-size:.74rem;color:#FF9900;font-weight:700">$30</div>
-          <div style="font-family:var(--disp);font-size:.8rem;font-weight:700;color:#fff;margin:.2rem 0">RTL-SDR V4</div>
-          <div style="font-family:var(--mono);font-size:.69rem;color:rgba(255,255,255,.76)">Best budget SDR</div>
-        </a>
-        <a href="https://www.amazon.com/dp/B001F0MNRM?tag=shortwave1877-20" target="_blank" style="text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:.7rem .9rem;display:block" onmouseover="this.style.borderColor='#FF9900'" onmouseout="this.style.borderColor='rgba(255,255,255,.1)'">
-          <div style="font-family:var(--mono);font-size:.74rem;color:#FF9900;font-weight:700">$49</div>
-          <div style="font-family:var(--disp);font-size:.8rem;font-weight:700;color:#fff;margin:.2rem 0">Kaito KA500</div>
-          <div style="font-family:var(--mono);font-size:.69rem;color:rgba(255,255,255,.76)">Solar emergency radio</div>
-        </a>
-        <a href="https://www.amazon.com/dp/B07PZ96BZZ?tag=shortwave1877-20" target="_blank" style="text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:.7rem .9rem;display:block" onmouseover="this.style.borderColor='#FF9900'" onmouseout="this.style.borderColor='rgba(255,255,255,.1)'">
-          <div style="font-family:var(--mono);font-size:.74rem;color:#FF9900;font-weight:700">$5</div>
-          <div style="font-family:var(--disp);font-size:.8rem;font-weight:700;color:#fff;margin:.2rem 0">Longwire Antenna</div>
-          <div style="font-family:var(--mono);font-size:.69rem;color:rgba(255,255,255,.76)">Best upgrade · ever</div>
-        </a>
+      <div class="hr-row">
+        <div class="hr-card t"><a class="hr-pic" href="/reviews/zhiwhis-zws-a330/"><img src="https://i.ytimg.com/vi/1gw7cne5S54/hqdefault.jpg" alt="ZHIWHIS ZWS-A330" loading="lazy" width="480" height="360" onerror="this.outerHTML='&lt;div class=&quot;hr-ph&quot;&gt;&lt;span&gt;ZWS-A330&lt;/span&gt;&lt;/div&gt;'"></a><div class="hr-body"><span class="hr-badge">Our tested pick</span><div class="hr-name">ZHIWHIS ZWS-A330</div><p class="hr-why">Pocket SSB shortwave that also covers VHF/UHF, CB and air band. In our test it pulled in AM stations 814 miles away.</p><div class="hr-chips"><span class="y">✓ Tested by us</span><span>SSB</span></div><a class="hr-buy" href="https://www.amazon.com/dp/B0H8ZPQZTP?tag=shortwave1877-20" target="_blank" rel="nofollow sponsored noopener">Check price on Amazon →</a><a class="hr-more" href="/reviews/zhiwhis-zws-a330/">Read our review</a></div></div>
+        <div class="hr-card"><a class="hr-pic" href="/radios/tecsun-pl-330/"><div class="hr-ph"><span>PL-330</span></div></a><div class="hr-body"><span class="hr-badge">Best all-round</span><div class="hr-name">Tecsun PL-330</div><p class="hr-why">Full shortwave with SSB and synchronous AM in a shirt-pocket radio that charges over USB-C.</p><div class="hr-chips"><span>SSB</span><span>Sync AM</span></div><a class="hr-buy" href="https://www.amazon.com/dp/B0921HN6QM?tag=shortwave1877-20" target="_blank" rel="nofollow sponsored noopener">Check price on Amazon →</a><a class="hr-more" href="/radios/tecsun-pl-330/">See full specs</a></div></div>
+        <div class="hr-card t"><a class="hr-pic" href="/reviews/xhdata-d-219/"><img src="/media/xhdata-d219-thumb.jpg" alt="XHDATA D-219" loading="lazy" width="480" height="360"></a><div class="hr-body"><span class="hr-badge">Cheapest way to start</span><div class="hr-name">XHDATA D-219</div><p class="hr-why">A simple needle-dial pocket radio on two AA batteries that brings in the big international stations.</p><div class="hr-chips"><span class="y">✓ Tested by us</span><span>AA power</span></div><a class="hr-buy" href="https://www.amazon.com/dp/B0BPRPYSYF?tag=shortwave1877-20" target="_blank" rel="nofollow sponsored noopener">Check price on Amazon →</a><a class="hr-more" href="/reviews/xhdata-d-219/">Read our review</a></div></div>
+        <div class="hr-card t"><a class="hr-pic" href="/reviews/zhiwhis-zws-802/"><img src="/media/zhiwhis-zws802-photo.jpg" alt="ZHIWHIS ZWS-802" loading="lazy" width="480" height="360"></a><div class="hr-body"><span class="hr-badge">Best tabletop radio</span><div class="hr-name">ZHIWHIS ZWS-802</div><p class="hr-why">A wooden-cabinet multi-band radio with Bluetooth and dual speakers, made for listening at home.</p><div class="hr-chips"><span class="y">✓ Tested by us</span></div><a class="hr-buy" href="https://www.amazon.com/dp/B0FJX3C7LT?tag=shortwave1877-20" target="_blank" rel="nofollow sponsored noopener">Check price on Amazon →</a><a class="hr-more" href="/reviews/zhiwhis-zws-802/">Read our review</a></div></div>
+        <div class="hr-card t"><a class="hr-pic" href="/reviews/choyong-lc100/"><img src="/media/choyong-lc100-photo.jpg" alt="ChoYong LC100" loading="lazy" width="480" height="360"></a><div class="hr-body"><span class="hr-badge">Shortwave + internet radio</span><div class="hr-name">ChoYong LC100</div><p class="hr-why">Shortwave with SSB plus internet radio, so you can hear stations that have left shortwave too.</p><div class="hr-chips"><span class="y">✓ Tested by us</span><span>SSB</span></div><a class="hr-buy" href="https://www.amazon.com/dp/B0HC6LHN11?tag=shortwave1877-20" target="_blank" rel="nofollow sponsored noopener">Check price on Amazon →</a><a class="hr-more" href="/reviews/choyong-lc100/">Read our review</a></div></div>
+        <div class="hr-card"><a class="hr-pic" href="/radios/kaito-ka500/"><div class="hr-ph"><span>KA500</span></div></a><div class="hr-body"><span class="hr-badge">Best emergency radio</span><div class="hr-name">Kaito KA500</div><p class="hr-why">Five power sources, including a hand crank and solar panel, with the weather band and shortwave.</p><div class="hr-chips"><span>Crank + solar</span></div><a class="hr-buy" href="https://www.amazon.com/dp/B001F0MNRM?tag=shortwave1877-20" target="_blank" rel="nofollow sponsored noopener">Check price on Amazon →</a><a class="hr-more" href="/radios/kaito-ka500/">See full specs</a></div></div>
       </div>
+      <div class="hr-guides"><span>Buying guides:</span><a href="/best-shortwave-radios-for-beginners/">Beginners</a><a href="/best-ssb-shortwave-radio/">SSB radios</a><a href="/am/best-radio-for-am-dx/">AM DX</a><a href="/best-emergency-radio-with-shortwave/">Emergency</a><a href="/best-sdr-for-shortwave/">SDRs</a><a href="/black-friday-shortwave-radio-deals/">Gifts</a></div>
+      <div class="hr-disc">Amazon links are affiliate links: ShortwaveHQ earns from qualifying purchases at no extra cost to you. Prices change daily, so we don't list them.</div>
     </div>
   </div>
 </div>
@@ -1942,43 +1959,38 @@ a,button,input,select,textarea{touch-action:manipulation}
     <div style="background:var(--panel);border-radius:8px;padding:1.4rem;margin-bottom:1.6rem">
       <div style="font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FF9900;margin-bottom:1rem">🔥 Top Picks — Recommended by the Shortwave Community</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">
-        <a href="https://www.amazon.com/dp/B0921HN6QM?tag=shortwave1877-20" target="_blank" style="text-decoration:none;background:rgba(255,255,255,.06);border:2px solid #FF9900;border-radius:6px;padding:1rem;display:block" onmouseover="this.style.background='rgba(255,153,0,.12)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
+        <a href="https://www.amazon.com/dp/B0921HN6QM?tag=shortwave1877-20" target="_blank" rel="nofollow sponsored noopener" style="text-decoration:none;background:rgba(255,255,255,.06);border:2px solid #FF9900;border-radius:6px;padding:1rem;display:block" onmouseover="this.style.background='rgba(255,153,0,.12)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
           <div style="font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#FF9900;margin-bottom:.4rem">🔥 #1 OVERALL PICK</div>
           <div style="font-family:var(--disp);font-size:.9rem;font-weight:800;color:#fff;margin-bottom:.3rem">Tecsun PL-330</div>
-          <div style="font-family:var(--mono);font-size:.7rem;color:#FF9900;font-weight:700;margin-bottom:.4rem">$79–$99</div>
           <div style="font-family:var(--serif);font-size:.7rem;color:rgba(255,255,255,.76);line-height:1.5;margin-bottom:.8rem">Compact, SSB, PLL tuning. The pick most 2026 buying guides agree on. Fits in a shirt pocket.</div>
           <div style="background:#FF9900;color:#000;font-family:var(--mono);font-size:.76rem;font-weight:700;padding:8px 0;border-radius:4px;text-align:center">🛒 Buy on Amazon</div>
         </a>
-        <a href="https://www.amazon.com/dp/B08KL77Q4H?tag=shortwave1877-20" target="_blank" style="text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:1rem;display:block" onmouseover="this.style.background='rgba(255,153,0,.08)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
+        <a href="https://www.amazon.com/dp/B08KL77Q4H?tag=shortwave1877-20" target="_blank" rel="nofollow sponsored noopener" style="text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:1rem;display:block" onmouseover="this.style.background='rgba(255,153,0,.08)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
           <div style="font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.76);margin-bottom:.4rem">⭐ PREMIUM CHOICE</div>
           <div style="font-family:var(--disp);font-size:.9rem;font-weight:800;color:#fff;margin-bottom:.3rem">Tecsun PL990</div>
-          <div style="font-family:var(--mono);font-size:.7rem;color:#FF9900;font-weight:700;margin-bottom:.4rem">$169–$199</div>
           <div style="font-family:var(--serif);font-size:.7rem;color:rgba(255,255,255,.76);line-height:1.5;margin-bottom:.8rem">DSP, synchronous AM, SSB, Bluetooth. For listeners who want the best and don't mind paying for it.</div>
           <div style="background:#FF9900;color:#000;font-family:var(--mono);font-size:.76rem;font-weight:700;padding:8px 0;border-radius:4px;text-align:center">🛒 Buy on Amazon</div>
         </a>
-        <a href="https://www.amazon.com/dp/B0CD745394?tag=shortwave1877-20" target="_blank" style="text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:1rem;display:block" onmouseover="this.style.background='rgba(255,153,0,.08)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
+        <a href="https://www.amazon.com/dp/B0CD745394?tag=shortwave1877-20" target="_blank" rel="nofollow sponsored noopener" style="text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:1rem;display:block" onmouseover="this.style.background='rgba(255,153,0,.08)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
           <div style="font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.76);margin-bottom:.4rem">BEST TECH PICK</div>
           <div style="font-family:var(--disp);font-size:.9rem;font-weight:800;color:#fff;margin-bottom:.3rem">RTL-SDR V4</div>
-          <div style="font-family:var(--mono);font-size:.7rem;color:#FF9900;font-weight:700;margin-bottom:.4rem">$29–$35</div>
-          <div style="font-family:var(--serif);font-size:.7rem;color:rgba(255,255,255,.76);line-height:1.5;margin-bottom:.8rem">$30 USB dongle turns any laptop into a full-spectrum receiver. See the entire shortwave band at once.</div>
+          <div style="font-family:var(--serif);font-size:.7rem;color:rgba(255,255,255,.76);line-height:1.5;margin-bottom:.8rem">A USB dongle that turns any laptop into a full-spectrum receiver. See the entire shortwave band at once.</div>
           <div style="background:#FF9900;color:#000;font-family:var(--mono);font-size:.76rem;font-weight:700;padding:8px 0;border-radius:4px;text-align:center">🛒 Buy on Amazon</div>
         </a>
-        <a href="https://www.amazon.com/dp/B001F0MNRM?tag=shortwave1877-20" target="_blank" style="text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:1rem;display:block" onmouseover="this.style.background='rgba(255,153,0,.08)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
+        <a href="https://www.amazon.com/dp/B001F0MNRM?tag=shortwave1877-20" target="_blank" rel="nofollow sponsored noopener" style="text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:1rem;display:block" onmouseover="this.style.background='rgba(255,153,0,.08)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
           <div style="font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.76);margin-bottom:.4rem">EMERGENCY PICK</div>
           <div style="font-family:var(--disp);font-size:.9rem;font-weight:800;color:#fff;margin-bottom:.3rem">Kaito KA500</div>
-          <div style="font-family:var(--mono);font-size:.7rem;color:#FF9900;font-weight:700;margin-bottom:.4rem">$39–$59</div>
           <div style="font-family:var(--serif);font-size:.7rem;color:rgba(255,255,255,.76);line-height:1.5;margin-bottom:.8rem">Solar + crank + battery + USB. SW/AM/FM + NOAA weather. The survival radio.</div>
           <div style="background:#FF9900;color:#000;font-family:var(--mono);font-size:.76rem;font-weight:700;padding:8px 0;border-radius:4px;text-align:center">🛒 Buy on Amazon</div>
         </a>
-        <a href="https://www.amazon.com/dp/B07PZ96BZZ?tag=shortwave1877-20" target="_blank" style="text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:1rem;display:block" onmouseover="this.style.background='rgba(255,153,0,.08)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
-          <div style="font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.76);margin-bottom:.4rem">BEST UPGRADE · $5</div>
+        <a href="https://www.amazon.com/dp/B07PZ96BZZ?tag=shortwave1877-20" target="_blank" rel="nofollow sponsored noopener" style="text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:1rem;display:block" onmouseover="this.style.background='rgba(255,153,0,.08)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
+          <div style="font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.76);margin-bottom:.4rem">BEST UPGRADE</div>
           <div style="font-family:var(--disp);font-size:.9rem;font-weight:800;color:#fff;margin-bottom:.3rem">Longwire Antenna</div>
-          <div style="font-family:var(--mono);font-size:.7rem;color:#FF9900;font-weight:700;margin-bottom:.4rem">$5–$15</div>
           <div style="font-family:var(--serif);font-size:.7rem;color:rgba(255,255,255,.76);line-height:1.5;margin-bottom:.8rem">30 feet of wire out a window. Often doubles stations heard. The single best upgrade you can make.</div>
           <div style="background:#FF9900;color:#000;font-family:var(--mono);font-size:.76rem;font-weight:700;padding:8px 0;border-radius:4px;text-align:center">🛒 Buy on Amazon</div>
         </a>
       </div>
-      <div style="font-family:var(--mono);font-size:.67rem;color:rgba(255,255,255,.76);margin-top:.8rem">As an Amazon Associate, ShortwaveHQ earns from qualifying purchases. Prices may vary.</div>
+      <div style="font-family:var(--mono);font-size:.67rem;color:rgba(255,255,255,.76);margin-top:.8rem">As an Amazon Associate, ShortwaveHQ earns from qualifying purchases. We don't list prices because they change daily.</div>
     </div>
 
     <!-- RADIO FINDER QUIZ -->
@@ -2340,19 +2352,19 @@ Yours sincerely,
       <div style="font-family:var(--disp);font-size:1.1rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.7rem">What Radio Should I Buy?</div>
       <div style="font-family:var(--serif);font-size:.84rem;color:var(--muted);line-height:1.7;margin-bottom:1rem">No receiver required to use this site — you can listen right now via WebSDR online. But if you want your own radio, here is the honest 2026 guide:</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:.8rem">
-        <a href="https://www.amazon.com/dp/B0921HN6QM?tag=shortwave1877-20" target="_blank" style="text-decoration:none;display:block;padding:1rem;background:var(--p2);border:2px solid var(--red2);border-radius:6px">
+        <a href="https://www.amazon.com/dp/B0921HN6QM?tag=shortwave1877-20" target="_blank" rel="nofollow sponsored noopener" style="text-decoration:none;display:block;padding:1rem;background:var(--p2);border:2px solid var(--red2);border-radius:6px">
           <div style="font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red2);margin-bottom:.4rem">🔥 #1 Pick - $79</div>
           <div style="font-family:var(--disp);font-size:.9rem;font-weight:800;color:var(--ink2);margin-bottom:.4rem">Tecsun PL-330</div>
           <div style="font-family:var(--serif);font-size:.73rem;color:var(--muted);line-height:1.6">Compact, SSB, PLL. The pick most 2026 buying guides agree on. Fits in a shirt pocket.</div>
           <div style="font-family:var(--mono);font-size:.76rem;color:var(--red2);margin-top:.6rem">View on Amazon</div>
         </a>
-        <a href="https://www.amazon.com/dp/B08KL77Q4H?tag=shortwave1877-20" target="_blank" style="text-decoration:none;display:block;padding:1rem;background:var(--p2);border:1px solid var(--green);border-radius:6px">
+        <a href="https://www.amazon.com/dp/B08KL77Q4H?tag=shortwave1877-20" target="_blank" rel="nofollow sponsored noopener" style="text-decoration:none;display:block;padding:1rem;background:var(--p2);border:1px solid var(--green);border-radius:6px">
           <div style="font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:.4rem">Premium Choice - $179</div>
           <div style="font-family:var(--disp);font-size:.9rem;font-weight:800;color:var(--ink2);margin-bottom:.4rem">Tecsun PL990</div>
           <div style="font-family:var(--serif);font-size:.73rem;color:var(--muted);line-height:1.6">DSP, synchronous AM, SSB, Bluetooth audio. For listeners who want the best and don't mind paying for it.</div>
           <div style="font-family:var(--mono);font-size:.76rem;color:var(--green);margin-top:.6rem">View on Amazon</div>
         </a>
-        <a href="https://www.amazon.com/dp/B0821NMGVP?tag=shortwave1877-20" target="_blank" style="text-decoration:none;display:block;padding:1rem;background:var(--p2);border:1px solid var(--blue);border-radius:6px">
+        <a href="https://www.amazon.com/dp/B0821NMGVP?tag=shortwave1877-20" target="_blank" rel="nofollow sponsored noopener" style="text-decoration:none;display:block;padding:1rem;background:var(--p2);border:1px solid var(--blue);border-radius:6px">
           <div style="font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:.4rem">Tech Pick - $169</div>
           <div style="font-family:var(--disp);font-size:.9rem;font-weight:800;color:var(--ink2);margin-bottom:.4rem">SDRplay RSPdx</div>
           <div style="font-family:var(--serif);font-size:.73rem;color:var(--muted);line-height:1.6">Software-defined radio. See the entire band at once. Connects to laptop. Massive capability.</div>
@@ -2880,7 +2892,7 @@ var EQ={
     {lv:"Advanced",n:"AOR AR-DV1",d:"Wide-coverage digital receiver with P25, DMR, NXDN decoding. For the serious scanner/SDR enthusiast.",p:"$599-799",r:5,url:"https://www.amazon.com/s?tag=shortwave1877-20&k=AOR+AR-DV1"},
     {lv:"Beginner",n:"Tecsun PL-880",d:"Premium portable with dual conversion, SSB, and exceptional sensitivity. A step up from the PL-330 for serious listeners.",p:"$129-159",r:5,badge:"⭐ Reviewer Favorite",url:"https://www.amazon.com/dp/B00GJ51NVA?tag=shortwave1877-20"},
     {lv:"Beginner",n:"Retekess TR110",d:"Compact shortwave/AM/FM portable with digital display and SSB. Best value under $50 for the new listener.",p:"$39-49",r:4,url:"https://www.amazon.com/dp/B0C3RBY123?tag=shortwave1877-20"},
-    {lv:"Intermediate",n:"RTL-SDR Blog V4",d:"$30 USB dongle turns any laptop into a full-spectrum receiver. 500kHz-1766MHz. Best entry into software-defined radio.",p:"$29-35",r:5,url:"https://www.amazon.com/dp/B0CD745394?tag=shortwave1877-20"},
+    {lv:"Intermediate",n:"RTL-SDR Blog V4",d:"A USB dongle that turns any laptop into a full-spectrum receiver. 500kHz-1766MHz. Best entry into software-defined radio.",p:"$29-35",r:5,url:"https://www.amazon.com/dp/B0CD745394?tag=shortwave1877-20"},
     {lv:"Intermediate",n:"Tecsun PL-600",d:"Full-featured portable with SSB, fine tuning, 5 shortwave bands. A classic workhorse receiver.",p:"$79-99",r:4,url:"https://www.amazon.com/dp/B00ESUOMFW?tag=shortwave1877-20"},
     {lv:"Advanced",n:"Icom IC-R8600",d:"Professional wideband receiver 10kHz-3GHz with I/Q output for SDR. The modern standard for serious DXers.",p:"$1,499-1,799",r:5,url:"https://www.amazon.com/dp/B0891RNWGZ?tag=shortwave1877-20"}
   ],
@@ -6130,7 +6142,7 @@ var QUIZ_MATRIX={
   low:{
     casual:{n:"Retekess TR110",d:"Compact shortwave/AM/FM portable with digital display and SSB. Best value under $50 for the new listener.",p:"$39-49",url:"https://www.amazon.com/dp/B0C3RBY123?tag=shortwave1877-20"},
     emergency:{n:"Kaito KA500",d:"5-way powered survival radio — solar, crank, battery, USB, and AC. AM/FM/SW with NOAA weather alert.",p:"$39-59",url:"https://www.amazon.com/dp/B001F0MNRM?tag=shortwave1877-20"},
-    dx:{n:"RTL-SDR Blog V4",d:"$30 USB dongle turns any laptop into a full-spectrum receiver. Best entry into software-defined radio.",p:"$29-35",url:"https://www.amazon.com/dp/B0CD745394?tag=shortwave1877-20"}
+    dx:{n:"RTL-SDR Blog V4",d:"A USB dongle that turns any laptop into a full-spectrum receiver. Best entry into software-defined radio.",p:"$29-35",url:"https://www.amazon.com/dp/B0CD745394?tag=shortwave1877-20"}
   },
   mid:{
     casual:{n:"Tecsun PL-330",d:"Compact travel radio with SSB. PLL tuning, energy efficient. The #1 overall pick for most listeners.",p:"$79-99",url:"https://www.amazon.com/dp/B0921HN6QM?tag=shortwave1877-20"},
