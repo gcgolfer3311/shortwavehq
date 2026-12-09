@@ -1596,6 +1596,7 @@ try {
 
   var eb = css + guide + sheet
     + "<div class=\"guide\"><p class=\"noprint\" style=\"font-size:.82rem\">The card tables use the same schedule engine as <a href=\"/tonight/\">Tonight</a> and update daily. Local times follow your region's current clock (" + eastTz + " / " + westTz + "). Schedules change twice a year; reprint after each season change.</p>"
+    + "<p class=\"noprint\" style=\"background:#181c22;border:1px solid #3a4252;border-left:4px solid #FF9900;border-radius:6px;padding:.8rem 1rem\"><strong>Need a radio for your kit?</strong> See our <a href=\"/best-emergency-radio-with-shortwave/\">best emergency radios with shortwave</a>: crank, solar and AA-battery picks compared.</p>"
     + seoFaqHtml(faq) + seoFaqLd(faq)
     + "<h2>More</h2><div class=\"tags\"><a href=\"/best-shortwave-radios-for-beginners/\">Best beginner radios</a><a href=\"/best-antennas-for-apartments/\">Best antennas</a><a href=\"/tonight/\">Tonight</a><a href=\"/season-change/\">Season change</a><a href=\"/listen-online/\">Listen online</a><a href=\"/bands/\">Shortwave bands</a></div></div>";
 
@@ -1810,6 +1811,7 @@ try {
   scBody += "<h2>How this page works</h2><p>ShortwaveHQ pulls the EIBI shortwave schedule every day and keeps a copy of each season. Changes are computed by comparing the two, so they reflect what broadcasters have filed; always confirm with the station itself. Day-to-day edits are also logged on the <a href=\"/?page=history\">schedule change log</a>.</p>"
     + "<div class=\"tags\"><a href=\"/tonight/\">Tonight's Guide</a><a href=\"/stations/\">All Stations</a><a href=\"/bands/\">Bands</a><a href=\"/listen-online/\">Listen Online</a></div>";
   var faqLd = { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq.map(function (q) { return { "@type": "Question", "name": q[0], "acceptedAnswer": { "@type": "Answer", "text": q[1] } }; }) };
+  scBody += gearBox("New season, new radio?", "Every season change is a good time to upgrade. Each of these covers the full shortwave range; see all our <a href=\"/best-ssb-shortwave-radio/\">SSB radio picks</a>.");
   scBody += "<h2>FAQ</h2>" + faq.map(function (q) { return "<p><strong>" + esc(q[0]) + "</strong><br>" + esc(q[1]) + "</p>"; }).join("")
     + "<script type=\"application/ld+json\">" + JSON.stringify(faqLd).replace(/</g, "\\u003c") + "</script>";
   write("season-change/index.html", shell({
@@ -1964,6 +1966,7 @@ urls.push("/site-tour/");
     + "<li><strong>An external antenna jack.</strong> A few meters of wire usually improves reception more than any other upgrade. Try our <a href=\"/tools/longwire-antenna-calculator/\">longwire calculator</a>.</li>"
     + "<li><strong>Digital tuning.</strong> Typing in an exact frequency from our schedule beats hunting with a knob.</li></ul>"
     + "<h2>Buying it as a gift?</h2><p>For someone curious but new, the XHDATA D-219 is simple and cheap. For someone who will stick with it, the Tecsun PL-330 is the radio they won't outgrow quickly. Add a <a href=\"https://www.amazon.com/s?tag=shortwave1877-20&k=shortwave+longwire+antenna+kit\" target=\"_blank\" rel=\"nofollow sponsored noopener\">wire antenna kit</a> and they're set. More ideas in our <a href=\"/black-friday-shortwave-radio-deals/\">shortwave radio gift guide</a>.</p>"
+    + "<h2>More buying guides</h2><div class=\"tags\"><a href=\"/best-ssb-shortwave-radio/\">Best SSB radios</a><a href=\"/am/best-radio-for-am-dx/\">Best radios for AM DX</a><a href=\"/best-emergency-radio-with-shortwave/\">Best emergency radios</a><a href=\"/best-sdr-for-shortwave/\">Best SDRs</a></div>"
     + "<h2>Once it arrives</h2><p>New to the hobby? Our <a href=\"/shortwave-listening-guide/\">shortwave listening guide for beginners</a> walks you through your first night. Open the <a href=\"/\">live search</a> to see what's on the air right now, and check <a href=\"/tonight/\">Tonight</a> for the strongest stations to try first. No radio yet? You can <a href=\"/listen-online/\">listen to shortwave online free</a> in the meantime.</p>"
     + "<p style=\"font-size:.78rem;opacity:.75\">Amazon links are affiliate links: ShortwaveHQ earns from qualifying purchases at no extra cost to you. We don't list prices because they change daily; the buttons show today's price.</p>";
   var bf = [
@@ -1985,6 +1988,160 @@ urls.push("/site-tour/");
   }));
   urls.push("/best-shortwave-radios-for-beginners/");
 })();
+
+// ── "Best radio for..." buyer's guides (Dec 2026) ────────────────
+// Specs come only from data/radios.json (GEAR) or our own reviews. No prices
+// (Amazon Associates rules), no Amazon star ratings, no invented test results.
+var GUIDE_EXTRA = {
+  "elecevolve-mlite-880": { slug: "elecevolve-mlite-880", name: "Elecevolve MLite-880", type: "Portable SDR", ssb: true, sync: null, power: "Built-in battery", review: "/reviews/elecevolve-mlite-880/", buy: "https://elecevolve.com/products/mlite-880?DIST=QUJP", store: "Elecevolve" }
+};
+function guideRadio(s) { return GEAR[s] || GUIDE_EXTRA[s] || null; }
+function guideBtn(r) {
+  var amz = /amazon\./.test(r.buy || "");
+  return "<a class=\"gbx\" href=\"" + esc(r.buy) + "\" target=\"_blank\" rel=\"nofollow sponsored noopener\">" + (amz ? "Check price on Amazon" : "Check price at " + esc(r.store || "the store")) + " →</a>";
+}
+function guideCards(picks) {
+  return "<div class=\"gbg\">" + picks.map(function (p) {
+    var r = guideRadio(p[0]); if (!r || !r.buy) return "";
+    var chips = [];
+    if (r.review) chips.push("<span class=\"y\">✓ Tested by us</span>");
+    if (r.ssb === true) chips.push("<span>SSB</span>"); else if (r.ssb === "software") chips.push("<span>SSB in software</span>");
+    if (r.sync === true) chips.push("<span>Sync AM</span>");
+    return "<div class=\"gbc" + (r.review ? " t" : "") + "\" id=\"pick-" + r.slug + "\"><span class=\"gbb\">" + esc(p[1]) + "</span><div class=\"gbn\">" + esc(r.name) + "</div><p class=\"gbw\">" + esc(p[2]) + "</p><div class=\"gbk\">" + chips.join("") + "</div>" + guideBtn(r)
+      + "<a class=\"gbs\" href=\"" + (r.review || "/radios/" + r.slug + "/") + "\">" + (r.review ? "Read our hands-on review" : "See full specs") + "</a></div>";
+  }).join("") + "</div>";
+}
+function guideYN(v) { return v === true ? "Yes" : v === "software" ? "Software" : v === false ? "No" : "Not listed"; }
+function buildGuide(g) {
+  var picks = g.picks.filter(function (p) { var r = guideRadio(p[0]); return r && r.buy; });
+  if (picks.length < 3) { console.warn("WARNING: guide " + g.url + " skipped (fewer than 3 buyable picks)"); return; }
+  var top = guideRadio(picks[0][0]);
+  var b = "<p style=\"font-size:.95rem;background:#181c22;border:1px solid #3a4252;border-left:4px solid #c0392b;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1rem\"><strong>Quick answer:</strong> " + g.quick + "</p>"
+    + "<p class=\"lede\">" + g.lede + "</p>"
+    + "<div class=\"gb\"><h3>Our picks at a glance</h3>" + guideCards(picks) + "<p class=\"gbd\">Amazon links are affiliate links: ShortwaveHQ earns from qualifying purchases at no extra cost to you. Specs come from each maker’s listing via our <a href=\"/radios/\">radio database</a>; only radios marked “Tested by us” have a hands-on review. We don’t list prices because they change daily.</p></div>"
+    + "<h2>" + esc(g.tableH) + "</h2><div style=\"overflow-x:auto\"><table><thead><tr><th>Radio</th><th>Best for</th><th>SSB</th><th>Sync AM</th><th>Power</th><th>Tested by us</th></tr></thead><tbody>"
+    + picks.map(function (p) { var r = guideRadio(p[0]); return "<tr><td><a href=\"#pick-" + r.slug + "\">" + esc(r.name) + "</a></td><td>" + esc(p[1]) + "</td><td>" + guideYN(r.ssb) + "</td><td>" + guideYN(r.sync) + "</td><td>" + esc(String(r.power || "Not listed")) + "</td><td>" + (r.review ? "<a href=\"" + r.review + "\">Yes</a>" : "No") + "</td></tr>"; }).join("")
+    + "</tbody></table></div>"
+    + "<h2>How we chose</h2>" + g.how
+    + (g.extra || "")
+    + seoFaqHtml(g.faq) + seoFaqLd(g.faq)
+    + "<script type=\"application/ld+json\">" + JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", "name": g.h1plain, "itemListElement": picks.map(function (p, i) { var r = guideRadio(p[0]); return { "@type": "ListItem", "position": i + 1, "name": r.name, "url": SITE + (r.review || "/radios/" + r.slug + "/") }; }) }) + "</script>"
+    + "<h2>Browse More</h2><div class=\"tags\">" + BUY_GUIDE_TAGS + "<a href=\"/compare/\">Compare radios</a><a href=\"/radios/\">Radio database</a></div>";
+  write(g.url.slice(1) + "index.html", shell({
+    title: g.title, desc: g.desc, canonical: g.url, kicker: "Buying guide · Updated " + BUILD_NOW.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }),
+    h1: g.h1, bodyHtml: b, breadcrumbs: g.crumbs || [["Home", "/"], ["Radios", "/radios/"], [g.h1plain, g.url]]
+  }));
+  urls.push(g.url);
+}
+var BUY_GUIDES = [
+  ["/best-shortwave-radios-for-beginners/", "Best for beginners"],
+  ["/best-ssb-shortwave-radio/", "Best SSB radios"],
+  ["/am/best-radio-for-am-dx/", "Best for AM DX"],
+  ["/best-emergency-radio-with-shortwave/", "Best emergency radios"],
+  ["/best-sdr-for-shortwave/", "Best SDRs"]
+];
+var BUY_GUIDE_TAGS = BUY_GUIDES.map(function (x) { return "<a href=\"" + x[0] + "\">" + x[1] + "</a>"; }).join("");
+var LI = "<ul style=\"margin:0 0 1rem 1.2rem;line-height:1.75\">";
+
+buildGuide({
+  url: "/best-ssb-shortwave-radio/", h1plain: "Best SSB Shortwave Radios",
+  title: "Best SSB Shortwave Radio (2026): Pocket, Portable and Travel Picks",
+  desc: "The best SSB shortwave radios for hearing ham radio, aviation and utility voice traffic: pocket, full-size and travel picks compared on SSB tuning, sync AM and power.",
+  h1: "Best SSB <span style=\"color:#c0392b\">Shortwave Radios</span>",
+  quick: "For most listeners the best SSB shortwave radio is the <strong>Tecsun PL-330</strong>: SSB in 10 Hz steps and synchronous AM in a shirt-pocket radio. For a bigger home radio, the <strong>Tecsun PL-990x</strong>; on a budget, the <strong>XHDATA D-808</strong>; for travel on AA batteries, the <strong>C.Crane CC Skywave SSB 2</strong>.",
+  lede: "SSB (single sideband) is what lets a radio receive ham operators, aviation and maritime weather nets, and other voice traffic that sounds like Donald Duck on a plain AM radio. Every radio here has a real SSB mode with fine tuning, so voices come in clearly.",
+  tableH: "SSB shortwave radios compared",
+  picks: [
+    ["tecsun-pl-330", "Best overall", "Full shortwave coverage with SSB in 10 Hz steps and synchronous AM, in a pocket-size radio that charges over USB-C."],
+    ["zhiwhis-zws-a330", "Our tested pick", "SSB on shortwave plus VHF/UHF, CB and air band, with microSD recording. In our test it also pulled in AM stations 800+ miles away."],
+    ["tecsun-pl-990x", "Best home portable", "Tecsun's flagship: SSB with USB/LSB selection, synchronous AM, DSP and 3,150 memories in a larger radio built for long listening sessions."],
+    ["xhdata-d-808", "Best value", "Full shortwave with USB/LSB, plus the aircraft band and RDS on FM, in a budget portable."],
+    ["c-crane-skywave-ssb-2", "Best for travel", "Runs about 60–70 hours on two AA cells, with SSB in 10 Hz steps, the aircraft band and NOAA weather alerts."],
+    ["sangean-ats-909x2", "Most memories and features", "Sangean's top portable: SSB, air band, RDS, 1,674 memories and an included wind-up wire antenna."]
+  ],
+  how: LI + "<li><strong>Real SSB with fine tuning.</strong> Every pick tunes SSB in small steps (10 Hz on most), so you can zero in on a voice instead of hearing it warble.</li><li><strong>Full shortwave coverage.</strong> Ham and utility traffic is spread across 1.7–30 MHz, so each pick covers the whole range.</li><li><strong>External antenna input.</strong> SSB signals are often weak; a wire antenna makes the biggest difference.</li><li><strong>Specs from the maker.</strong> We list only what each manufacturer publishes, and we say so when a radio is not tested by us.</li></ul>",
+  extra: "<h2>What you can hear with SSB</h2>" + LI + "<li><strong>Ham radio voice</strong> on the 40 m and 20 m amateur bands, especially evenings and weekends.</li><li><strong>Aviation weather (VOLMET)</strong> and oceanic air traffic control on HF.</li><li><strong>Maritime and utility stations</strong>, including weather nets.</li></ul><p>Start with our <a href=\"/glossary/ssb/\">SSB explainer</a> and the <a href=\"/bands/\">band guide</a>.</p>",
+  faq: [
+    ["What is the best SSB shortwave radio?", "For most people, the Tecsun PL-330: SSB in 10 Hz steps and synchronous AM in a pocket-size radio. The Tecsun PL-990x is the step-up home portable, the XHDATA D-808 is the budget pick, and the C.Crane CC Skywave SSB 2 is best for travel on AA batteries."],
+    ["Do I need SSB on a shortwave radio?", "Not for international broadcasters, which use AM. You need SSB to hear ham radio, aviation weather, maritime and other utility voice traffic."],
+    ["What is the cheapest shortwave radio with SSB?", "Among the radios in our database, the XHDATA D-808 is the budget SSB pick. Prices change often, so check the current price before you buy."],
+    ["Is synchronous AM the same as SSB?", "No. SSB is a separate mode for receiving sideband voice signals. Synchronous AM is a way of receiving normal AM broadcasts that reduces fading distortion. The Tecsun PL-330 and PL-990x have both."]
+  ]
+});
+
+buildGuide({
+  url: "/am/best-radio-for-am-dx/", h1plain: "Best Radios for AM DXing",
+  crumbs: [["Home", "/"], ["AM DXing", "/am/"], ["Best Radios for AM DX", "/am/best-radio-for-am-dx/"]],
+  title: "Best Radio for AM DXing: Hear Distant AM Stations at Night",
+  desc: "The best radios for AM (medium wave) DXing: synchronous AM, narrow filters and strong ferrite reception for hearing distant AM stations at night, compared.",
+  h1: "Best Radios <span style=\"color:#c0392b\">for AM DXing</span>",
+  quick: "For hearing distant AM stations, pick a radio with <strong>synchronous AM</strong> and <strong>narrow bandwidth filters</strong>. The <strong>Tecsun PL-990x</strong> is our top pick for home DXing, the <strong>Tecsun PL-330</strong> is the pocket choice, and the <strong>ZHIWHIS ZWS-A330</strong> is the one we tested on AM from Arizona. Add an <a href=\"/am/loop-antennas/\">indoor loop antenna</a> for the biggest improvement.",
+  lede: "At night, AM stations from hundreds of miles away share the same frequencies. A good AM DX radio needs to separate stations 10 kHz apart, hold weak signals steady through fading, and pick up well on its built-in ferrite antenna.",
+  tableH: "AM DX radios compared",
+  picks: [
+    ["tecsun-pl-990x", "Best for home DXing", "Synchronous AM and DSP in Tecsun’s flagship portable, with 3,150 memories for saving the stations you log."],
+    ["zhiwhis-zws-a330", "Our tested pick", "In our own test from Arizona it pulled in probable catches including KSL Salt Lake City at 525 miles and KOKC Oklahoma City at 814 miles, and it has selectable AM bandwidths for splitting crowded channels."],
+    ["tecsun-pl-330", "Best pocket radio", "Synchronous AM in a shirt-pocket size, with selectable bandwidths and an external antenna input."],
+    ["tecsun-pl-880", "Most filter choices", "Nine selectable IF bandwidths, useful for splitting stations on crowded nighttime channels."],
+    ["sdrplay-rspdx-r2", "Best SDR for AM DX", "A high-dynamic-range (HDR) mode for LW and MW and three antenna inputs, for DXers who want a waterfall view of the whole band."]
+  ],
+  how: LI + "<li><strong>Synchronous AM</strong> reduces the distortion that comes with nighttime fading.</li><li><strong>Narrow filters</strong> separate adjacent stations; US AM channels are only 10 kHz apart.</li><li><strong>Good ferrite reception.</strong> Portable radios hear AM on a built-in ferrite rod, which is also directional: turn the radio to null interference.</li><li><strong>Specs from the maker</strong>, and our own logs where we tested a radio.</li></ul>",
+  extra: "<h2>Make any radio better on AM</h2><p>An <a href=\"/am/loop-antennas/\">indoor loop antenna</a> next to a portable radio is the most effective upgrade for AM DXing. Then use the <a href=\"/am/stations/\">AM station finder</a> to see which stations are in range of your ZIP code at night, and work through the <a href=\"/am/clear-channel-stations/\">clear-channel list</a>.</p>",
+  faq: [
+    ["What is the best radio for AM DXing?", "A radio with synchronous AM, narrow bandwidth filters and good ferrite reception. Our top pick for home DXing is the Tecsun PL-990x; the Tecsun PL-330 is the pocket option, and the ZHIWHIS ZWS-A330 is the radio we tested on AM."],
+    ["What makes a radio good at picking up distant AM stations?", "Sensitivity on its ferrite antenna, narrow filters to separate stations 10 kHz apart, and synchronous AM to reduce fading distortion. An external loop antenna helps more than anything else."],
+    ["Is a shortwave radio good for AM DXing?", "Many shortwave portables are very good on AM because they have the filters and synchronous AM that cheap AM radios lack."],
+    ["Can an SDR receive AM radio stations?", "Yes. SDRs such as the SDRplay RSPdx-R2 cover the AM band, and a waterfall display shows every station on the band at once."]
+  ]
+});
+
+buildGuide({
+  url: "/best-emergency-radio-with-shortwave/", h1plain: "Best Emergency Radios With Shortwave",
+  title: "Best Emergency Radio With Shortwave: Crank, Solar and AA Picks",
+  desc: "Emergency radios that also receive shortwave: crank and solar power, AA batteries, NOAA weather alerts and SSB compared, for storms, outages and grid-down news.",
+  h1: "Best Emergency Radios <span style=\"color:#c0392b\">With Shortwave</span>",
+  quick: "If the power is out for days, you want a radio that keeps running. The <strong>Kaito KA500</strong> has a hand crank and solar panel; the <strong>C.Crane CC Skywave SSB 2</strong> runs about 60–70 hours on two AA cells and has NOAA weather alerts; the <strong>XHDATA D-219</strong> is the cheapest AA backup, and we tested it.",
+  lede: "In a long outage, local AM and FM may go quiet, but shortwave can still bring in news from far away. A good emergency radio needs power sources you can count on, weather alerts if you live in the US, and enough shortwave coverage to hear the major broadcasters.",
+  tableH: "Emergency shortwave radios compared",
+  picks: [
+    ["kaito-ka500", "Best crank and solar", "Five power sources, including a hand crank and solar panel, plus the weather band and two shortwave ranges (3.2–22 MHz)."],
+    ["c-crane-skywave-ssb-2", "Best on batteries", "About 60–70 hours on two AA cells, with NOAA weather alerts, SSB and the aircraft band."],
+    ["xhdata-d-219", "Cheapest backup (tested)", "A simple needle-dial radio on two AA batteries that brings in the big international broadcasters. We tested it."],
+    ["tecsun-pl-330", "Best everyday radio", "Runs on a small removable BL-5C battery charged over USB-C, so a power bank or small solar charger keeps it going."]
+  ],
+  how: LI + "<li><strong>Power you can count on:</strong> crank, solar, or common AA batteries.</li><li><strong>Weather alerts</strong> (NOAA in the US) for storms and evacuations.</li><li><strong>Shortwave coverage</strong> of at least the main broadcast bands.</li><li><strong>Simple controls</strong> that anyone in the house can use.</li></ul>",
+  extra: "<h2>Plan before you need it</h2><p>Print our <a href=\"/emergency-shortwave/\">emergency shortwave guide and wallet card</a>, with the frequencies to try when the power is out, and keep it with the radio and spare batteries.</p>",
+  faq: [
+    ["What is the best emergency radio with shortwave?", "The Kaito KA500 if you want a hand crank and solar panel; the C.Crane CC Skywave SSB 2 if you prefer AA batteries and NOAA weather alerts; the XHDATA D-219 as a cheap AA backup."],
+    ["Why have shortwave in an emergency radio?", "Shortwave signals travel thousands of miles, so you can still hear national and international news when local stations are off the air."],
+    ["Do crank radios really work?", "Yes, for short listening sessions. Cranking charges the internal battery slowly, so batteries or solar are better for long listening."],
+    ["Which emergency radio has NOAA weather alerts and shortwave?", "Among the radios in our database, the C.Crane CC Skywave SSB 2 lists NOAA weather alerts along with shortwave and SSB. The Kaito KA500 has the weather band."]
+  ]
+});
+
+buildGuide({
+  url: "/best-sdr-for-shortwave/", h1plain: "Best SDRs for Shortwave",
+  title: "Best SDR for Shortwave Listening: RTL-SDR vs Airspy vs SDRplay",
+  desc: "The best SDR receivers for shortwave listening compared: RTL-SDR Blog V4, Airspy HF+ Discovery, SDRplay RSPdx-R2 and the MLite-880 portable, by coverage and use.",
+  h1: "Best SDRs <span style=\"color:#c0392b\">for Shortwave</span>",
+  quick: "To try SDR cheaply, start with the <strong>RTL-SDR Blog V4</strong>. For serious HF listening, the <strong>Airspy HF+ Discovery</strong> samples shortwave directly, and the <strong>SDRplay RSPdx-R2</strong> adds three antenna inputs and an HDR mode for LW and MW. Want SDR without a computer? The <strong>MLite-880</strong> is a portable we tested.",
+  lede: "A software-defined radio (SDR) shows the band as a live waterfall, so you can see every signal at once and click to tune. Most plug into a computer; a few, like the MLite-880, are standalone portables.",
+  tableH: "SDRs for shortwave compared",
+  picks: [
+    ["rtl-sdr-blog-v4", "Cheapest way to start", "A USB dongle that covers HF through a built-in upconverter and also VHF/UHF. Its 8-bit converter limits performance on crowded bands."],
+    ["airspy-hf-plus-discovery", "Best for HF", "A compact receiver that samples the shortwave range directly instead of using an upconverter."],
+    ["sdrplay-rspdx-r2", "Best all-rounder", "A 14-bit SDR with three antenna inputs and an HDR mode for LW, MW and NDB bands, with free SDRconnect software."],
+    ["elecevolve-mlite-880", "Best portable SDR (tested)", "A standalone DSP receiver on the Malahit platform with a waterfall display and keypad. In our test, narrowing the bandwidth pulled single stations out of crowded parts of the band."]
+  ],
+  how: LI + "<li><strong>HF performance first:</strong> how each SDR receives 1.7–30 MHz, from the maker’s published design.</li><li><strong>Ease of starting:</strong> free software and a simple USB connection.</li><li><strong>A standalone option</strong> for listening without a computer.</li></ul>",
+  extra: "<h2>Try SDR before you buy</h2><p>You can tune a real SDR in your browser for free: see <a href=\"/listen-online/\">listen to shortwave online</a>. When you get your own, an outdoor wire or a <a href=\"/am/loop-antennas/\">loop antenna</a> makes more difference than the SDR itself.</p>",
+  faq: [
+    ["What is the best SDR for shortwave?", "For a cheap start, the RTL-SDR Blog V4. For serious HF listening, the Airspy HF+ Discovery or SDRplay RSPdx-R2. For a standalone portable without a computer, the MLite-880."],
+    ["Is an RTL-SDR good for shortwave?", "It works, through a built-in upconverter, and it's the cheapest way to try SDR. Its 8-bit converter can struggle on crowded bands, which is where dedicated HF receivers do better."],
+    ["Do I need a computer for an SDR?", "Most SDRs, yes. Standalone portables such as the MLite-880 have their own screen and controls."],
+    ["Can I try an SDR for free?", "Yes. WebSDR and KiwiSDR receivers let you tune real SDRs in your browser at no cost."]
+  ]
+});
 
 // ── Shortwave listening beginner's guide (/shortwave-listening-guide/) ──
 // Pillar page for "shortwave listening", "shortwave radio guide", "shortwave for
@@ -2188,6 +2345,7 @@ if (AMDB) (function () {
   var b = "<p style=\"" + AM_QA + "\"><strong>Quick answer:</strong> AM DXing (also called medium wave or MW DXing) is the hobby of hearing distant AM radio stations on 530–1700 kHz, mostly at night when signals bounce off the ionosphere. It uses the same radios as shortwave listening, and the first targets are the 50,000-watt clear-channel stations. A rotatable loop antenna is the most useful upgrade.</p>"
     + "<p class=\"lede\">ShortwaveHQ is a shortwave site, but almost every shortwave radio also has an AM band, and many listeners tune both on the same night. This section collects everything we have for medium wave DXers.</p>"
     + "<div class=\"grid\">"
+    + "<a href=\"/am/best-radio-for-am-dx/\"><strong>Best Radios for AM DX</strong><span>Sync AM, narrow filters, tested picks</span></a>"
     + (AMDB ? "<a href=\"/am/stations/\"><strong>AM Stations Near Me</strong><span>Search " + AMDB.stations.length.toLocaleString("en-US") + " US AM stations by ZIP code and distance</span></a>" : "")
     + "<a href=\"/am-radio-dx-guide/\"><strong>AM Radio DX Guide</strong><span>Why AM travels farther at night, with our real log</span></a>"
     + "<a href=\"/am/clear-channel-stations/\"><strong>Clear-Channel Stations</strong><span>All " + (AM_CLASS_A.length + AM_ALASKA.length) + " US Class A stations by region</span></a>"
@@ -2415,6 +2573,7 @@ urls.push("/handheld-radios-with-shortwave/");
     ["Do I need SSB?", "Only if you want to hear ham radio and other voice traffic that uses single sideband. For international broadcast stations, a radio without SSB is fine."],
     ["Do I need an antenna?", "Every portable has a built-in telescopic antenna, but a few meters of wire clipped to the antenna jack is the cheapest upgrade and often improves reception a lot."]
   ];
+  body += "<h2>Gift ideas by interest</h2><div class=\"tags\"><a href=\"/best-ssb-shortwave-radio/\">For the ham-curious: SSB radios</a><a href=\"/am/best-radio-for-am-dx/\">For night owls: AM DX radios</a><a href=\"/best-emergency-radio-with-shortwave/\">For preppers: emergency radios</a><a href=\"/best-sdr-for-shortwave/\">For techies: SDRs</a></div>";
   body += seoFaqHtml(bfFaq) + seoFaqLd(bfFaq)
     + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/?page=reviews\">All Reviews</a><a href=\"/radios/\">Radio Database</a><a href=\"/compare/\">Compare Radios</a><a href=\"/handheld-radios-with-shortwave/\">Handheld Radios With Shortwave</a><a href=\"/best-antennas-for-apartments/\">Antennas</a></div>";
   write("black-friday-shortwave-radio-deals/index.html", shell({
@@ -4697,6 +4856,7 @@ urls.push("/bands/");
   if (KO_BUILT) extraLk.push("<a style=\"" + lk + "\" href=\"/ko/\" lang=\"ko\">한국어: 단파 방송 주파수</a>");
   if (RU_BUILT) extraLk.push("<a style=\"" + lk + "\" href=\"/ru/\" lang=\"ru\">Русский: короткие волны</a>");
   extraLk.push("<a style=\"" + lk + "\" href=\"/am/\">AM / medium wave DXing</a>");
+  extraLk.push("<a style=\"" + lk + "\" href=\"/best-ssb-shortwave-radio/\">Best SSB shortwave radios</a>");
   extraLk.push("<a style=\"" + lk + "\" href=\"/how-to-listen-to-shortwave-radio-online/\">How to listen to shortwave radio online</a>");
   if (NSL_BUILT) extraLk.push("<a style=\"" + lk + "\" href=\"/numbers-stations-list/\">Numbers stations frequency list</a>");
   if (extraLk.length) x += "<p style=\"" + fs1 + ";margin-top:.8rem\">" + extraLk.join(" · ") + "</p>";

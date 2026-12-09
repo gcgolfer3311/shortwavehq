@@ -19,6 +19,10 @@ Run by Michael Smith (KM7FMJ), based in Arizona, USA. All content is based on pe
 - [Listen to Shortwave Online](https://hqshortwaveradio.com/listen-online/): listen to shortwave radio online free on WebSDR/KiwiSDR receivers, with stations on air now and one-tap tune links
 - [Shortwave Listening Guide for Beginners](https://hqshortwaveradio.com/shortwave-listening-guide/): how to start shortwave listening (SWL): radio, UTC, which bands to use day and night, English stations to start with
 - [Best Shortwave Radios for Beginners](https://hqshortwaveradio.com/best-shortwave-radios-for-beginners/): beginner picks compared (SSB, synchronous AM, coverage, power) from sourced specs
+- [Best SSB Shortwave Radios](https://hqshortwaveradio.com/best-ssb-shortwave-radio/): SSB radios for ham, aviation and utility listening, compared on SSB tuning, sync AM and power (specs from makers, tested picks marked)
+- [Best Radios for AM DXing](https://hqshortwaveradio.com/am/best-radio-for-am-dx/): radios with synchronous AM and narrow filters for hearing distant AM stations, with our own AM test results
+- [Best Emergency Radios With Shortwave](https://hqshortwaveradio.com/best-emergency-radio-with-shortwave/): crank, solar and AA-battery radios with shortwave and weather alerts
+- [Best SDRs for Shortwave](https://hqshortwaveradio.com/best-sdr-for-shortwave/): RTL-SDR Blog V4, Airspy HF+ Discovery, SDRplay RSPdx-R2 and the MLite-880 portable compared
 - [Shortwave Radio Gift Guide](https://hqshortwaveradio.com/black-friday-shortwave-radio-deals/): best shortwave radios to give as gifts, by budget and use
 - [Meter Band Chart](https://hqshortwaveradio.com/glossary/meter-band/): every shortwave meter band (120 m to 11 m) with frequencies in MHz and best listening times
 - [AM Radio DXing Guide](https://hqshortwaveradio.com/am-radio-dx-guide/): what AM DXing is, why AM travels farther at night, with a real long-distance log
