@@ -6119,10 +6119,10 @@ function renderEQGrid(name){
     var nm=document.createElement("div");nm.className="enm";nm.textContent=it.n;
     var desc=document.createElement("div");desc.className="edesc";desc.textContent=it.d;
     var bot=document.createElement("div");bot.style.cssText="display:flex;justify-content:space-between;align-items:center;margin-top:4px";
-    var pr=document.createElement("div");pr.className="eprice";pr.textContent=it.p;
-    var st2=document.createElement("div");st2.className="stars";if(it.r===0){st2.textContent="";st2.style.display="none";}else{st2.textContent="★★★★★".substring(0,it.r||4)+"☆☆☆☆☆".substring(0,5-(it.r||4));}
+    var pr=document.createElement("div");pr.className="eprice";pr.textContent=/amazon\./.test(it.url||"")?"See price on Amazon":it.p;
+    var st2=document.createElement("div");st2.className="stars";if(true){st2.textContent="";st2.style.display="none";}else{st2.textContent="★★★★★".substring(0,it.r||4)+"☆☆☆☆☆".substring(0,5-(it.r||4));}
     bot.appendChild(pr);bot.appendChild(st2);
-    var lnk=document.createElement("a");lnk.href=it.url||"#";lnk.target="_blank";lnk.style.cssText="display:block;margin-top:10px;padding:9px 0;background:#FF9900;color:#000;font-family:var(--mono);font-size:.65rem;font-weight:700;text-decoration:none;border-radius:4px;text-align:center;letter-spacing:.03em;transition:background .15s";lnk.textContent="\uD83D\uDED2 Buy on Amazon";lnk.onmouseover=function(){this.style.background="#e68a00";};lnk.onmouseout=function(){this.style.background="#FF9900";};
+    var lnk=document.createElement("a");lnk.href=it.url||"#";lnk.target="_blank";lnk.rel="nofollow sponsored noopener";lnk.style.cssText="display:block;margin-top:10px;padding:9px 0;background:#FF9900;color:#000;font-family:var(--mono);font-size:.65rem;font-weight:700;text-decoration:none;border-radius:4px;text-align:center;letter-spacing:.03em;transition:background .15s";lnk.textContent="\uD83D\uDED2 Buy on Amazon";lnk.onmouseover=function(){this.style.background="#e68a00";};lnk.onmouseout=function(){this.style.background="#FF9900";};
     d.appendChild(lv);d.appendChild(nm);d.appendChild(desc);d.appendChild(bot);d.appendChild(lnk);g.appendChild(d);
   }
 }
@@ -6161,10 +6161,10 @@ function quizResult(use){
   card.style.cssText="background:rgba(255,255,255,.05);border:2px solid #FF9900;border-radius:6px;padding:1.1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap";
   var left=document.createElement("div");
   var nm=document.createElement("div");nm.style.cssText="font-family:var(--disp);font-size:1.05rem;font-weight:800;color:#fff";nm.textContent=pick.n;
-  var pr=document.createElement("div");pr.style.cssText="font-family:var(--mono);font-size:.68rem;color:#FF9900;font-weight:700;margin:.25rem 0";pr.textContent=pick.p;
+  var pr=document.createElement("div");pr.style.cssText="font-family:var(--mono);font-size:.68rem;color:#FF9900;font-weight:700;margin:.25rem 0";pr.textContent=/amazon\./.test(pick.url||"")?"":pick.p;
   var ds=document.createElement("div");ds.style.cssText="font-family:var(--serif);font-size:.75rem;color:rgba(255,255,255,.76);line-height:1.5;max-width:420px";ds.textContent=pick.d;
   left.appendChild(nm);left.appendChild(pr);left.appendChild(ds);
-  var lnk=document.createElement("a");lnk.href=pick.url;lnk.target="_blank";lnk.rel="noopener";
+  var lnk=document.createElement("a");lnk.href=pick.url;lnk.target="_blank";lnk.rel="nofollow sponsored noopener";
   lnk.style.cssText="text-decoration:none;background:#FF9900;color:#000;font-family:var(--mono);font-size:.65rem;font-weight:700;padding:12px 20px;border-radius:5px;white-space:nowrap;letter-spacing:.03em";
   lnk.textContent="🛒 Buy on Amazon";
   lnk.onmouseover=function(){this.style.background="#e68a00";};
@@ -6900,13 +6900,13 @@ function buildBuyCTA(it,pos){
   box.style.cssText="margin:"+(pos==="top"?".9rem 0":"1.1rem 0 .4rem")+";padding:1.1rem 1.2rem;background:linear-gradient(135deg,#2a1c00,#1a1200);border:3px solid #FF9900;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;box-shadow:0 2px 14px rgba(255,153,0,.2)";
   var left=document.createElement("div");
   var priceEl=document.createElement("div");priceEl.style.cssText="font-family:var(--mono);font-size:.88rem;color:#fff;font-weight:800";
-  priceEl.textContent=it.price?(it.price):"Check current price";
+  priceEl.textContent=(/amazon\./.test(it.buyUrl||it.amazonUrl||"")?"":it.price)||"See today\u2019s price";
   var sub=document.createElement("div");sub.style.cssText="font-family:var(--serif);font-size:.75rem;color:rgba(255,255,255,.72);margin-top:3px;max-width:280px";
   sub.textContent="This is the exact unit we tested \u2014 no guessing which listing or variant to buy.";
   left.appendChild(priceEl);left.appendChild(sub);
   var buyHref=it.buyUrl||it.amazonUrl;
   var buyText=it.buyUrl?("\uD83D\uDED2 "+(it.buyLabel||"Buy Now")+" \u2192"):"\uD83D\uDED2 Buy on Amazon \u2192";
-  var lnk=document.createElement("a");lnk.href=buyHref;lnk.target="_blank";lnk.rel="noopener";
+  var lnk=document.createElement("a");lnk.href=buyHref;lnk.target="_blank";lnk.rel="nofollow sponsored noopener";
   lnk.style.cssText="text-decoration:none;background:#FF9900;color:#000;font-family:var(--mono);font-size:.92rem;font-weight:800;padding:16px 28px;border-radius:6px;white-space:nowrap;letter-spacing:.03em;box-shadow:0 3px 14px rgba(255,153,0,.55);flex-shrink:0";
   lnk.textContent=buyText;
   lnk.onmouseover=function(){this.style.background="#e68a00";};
@@ -6919,10 +6919,10 @@ function buildCrossSell(it){
   box.style.cssText="margin:.6rem 0 1rem;padding:.8rem 1rem;background:var(--p2);border:1px dashed var(--bdr);border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap";
   var left=document.createElement("div");
   var lbl=document.createElement("div");lbl.style.cssText="font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--m2);margin-bottom:2px";lbl.textContent="Complete Your Setup";
-  var name=document.createElement("div");name.style.cssText="font-family:var(--serif);font-size:.82rem;font-weight:700";name.textContent="30ft Longwire Antenna Kit \u2014 $12";
-  var sub=document.createElement("div");sub.style.cssText="font-family:var(--serif);font-size:.7rem;color:var(--muted);margin-top:1px";sub.textContent="Pulls in dramatically weaker signals than any stock whip. Works with this radio or any other.";
+  var name=document.createElement("div");name.style.cssText="font-family:var(--serif);font-size:.82rem;font-weight:700";name.textContent="Longwire antenna kit";
+  var sub=document.createElement("div");sub.style.cssText="font-family:var(--serif);font-size:.7rem;color:var(--muted);margin-top:1px";sub.textContent="A long wire usually brings in weaker stations than the built-in whip. Works with this radio or any other.";
   left.appendChild(lbl);left.appendChild(name);left.appendChild(sub);
-  var lnk=document.createElement("a");lnk.href="https://www.amazon.com/s?tag=shortwave1877-20&k=shortwave+longwire+antenna+kit";lnk.target="_blank";lnk.rel="noopener";
+  var lnk=document.createElement("a");lnk.href="https://www.amazon.com/s?tag=shortwave1877-20&k=shortwave+longwire+antenna+kit";lnk.target="_blank";lnk.rel="nofollow sponsored noopener";
   lnk.style.cssText="text-decoration:none;background:none;border:1px solid var(--bdr);color:inherit;font-family:var(--mono);font-size:.76rem;font-weight:700;padding:8px 14px;border-radius:5px;white-space:nowrap";
   lnk.textContent="View on Amazon \u2192";
   box.appendChild(left);box.appendChild(lnk);
@@ -6941,8 +6941,8 @@ function renderAdGrid(){
     var nm=document.createElement("div");nm.className="ad-nm";nm.textContent=it.n;
     var desc=document.createElement("div");desc.className="ad-desc";desc.textContent=it.d;
     var bot=document.createElement("div");bot.style.cssText="display:flex;justify-content:space-between;align-items:center";
-    var pr=document.createElement("div");pr.className="ad-price";pr.textContent=it.p;
-    var lnk=document.createElement("a");lnk.href=it.url;lnk.target="_blank";lnk.className="ad-link";lnk.textContent="Amazon \u2197";
+    var pr=document.createElement("div");pr.className="ad-price";pr.textContent=/amazon\./.test(it.url||"")?"See price":it.p;
+    var lnk=document.createElement("a");lnk.href=it.url;lnk.target="_blank";lnk.rel="nofollow sponsored noopener";lnk.className="ad-link";lnk.textContent="Amazon \u2197";
     bot.appendChild(pr);bot.appendChild(lnk);
     d.appendChild(cat);d.appendChild(nm);d.appendChild(desc);d.appendChild(bot);g.appendChild(d);
   }
