@@ -28,6 +28,9 @@ Run by Michael Smith (KM7FMJ), based in Arizona, USA. All content is based on pe
 - [AM Radio DXing Guide](https://hqshortwaveradio.com/am-radio-dx-guide/): what AM DXing is, why AM travels farther at night, with a real long-distance log
 - [AM DXing Hub](https://hqshortwaveradio.com/am/): medium wave (MW) DXing section: AM vs shortwave, what to chase, radios with AM coverage, AM DX clubs
 - [AM Stations Near Me](https://hqshortwaveradio.com/am/stations/): search every licensed US AM station by ZIP code and distance, day or night, with frequency, city and power from FCC data; plus full AM station lists for each state
+- [AM Radio Frequencies](https://hqshortwaveradio.com/am/frequency/): every US AM channel (530-1700 kHz) with the licensed stations on it and a ZIP-based tool to identify which station you're hearing
+- [AM Radio Stations by City](https://hqshortwaveradio.com/am/stations/cities/): every AM station within 50 miles of 100+ US cities, with day and night power from FCC data and clear-channel stations to hear at night
+- [AM DX Log](https://hqshortwaveradio.com/am/log/): free in-browser AM logbook with states heard, farthest station and CSV export
 - [Clear-Channel AM Stations](https://hqshortwaveradio.com/am/clear-channel-stations/): every US Class A (clear-channel) AM station by region, from the FCC station class list
 - [Loop Antennas for AM](https://hqshortwaveradio.com/am/loop-antennas/): passive tuned, broadband and active loop antennas for AM DXing, and how to peak and null stations
 - [Tools](https://hqshortwaveradio.com/tools/): dipole and longwire calculators, UTC converter, frequency/wavelength converter, live grey line map
