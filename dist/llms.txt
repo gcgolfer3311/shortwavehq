@@ -31,6 +31,10 @@ Run by Michael Smith (KM7FMJ), based in Arizona, USA. All content is based on pe
 - [AM Radio Frequencies](https://hqshortwaveradio.com/am/frequency/): every US AM channel (530-1700 kHz) with the licensed stations on it and a ZIP-based tool to identify which station you're hearing
 - [AM Radio Stations by City](https://hqshortwaveradio.com/am/stations/cities/): every AM station within 50 miles of 100+ US cities, with day and night power from FCC data and clear-channel stations to hear at night
 - [AM DX Log](https://hqshortwaveradio.com/am/log/): free in-browser AM logbook with states heard, farthest station and CSV export
+- [Identify an AM Station](https://hqshortwaveradio.com/am/identify-am-station/): top-of-hour legal IDs, program clues and direction finding
+- [Why AM Changes at Night](https://hqshortwaveradio.com/am/why-am-stations-change-at-night/): skywave, night power cuts, daytime-only stations and station classes, with FCC counts
+- [AM Graveyard Channels](https://hqshortwaveradio.com/am/graveyard-channels/): the six US local channels (1230-1490 kHz) and how to DX them
+- [Trans-Atlantic AM DX](https://hqshortwaveradio.com/am/transatlantic-dx/): hearing European and African medium wave on 9 kHz split channels
 - [Clear-Channel AM Stations](https://hqshortwaveradio.com/am/clear-channel-stations/): every US Class A (clear-channel) AM station by region, from the FCC station class list
 - [Loop Antennas for AM](https://hqshortwaveradio.com/am/loop-antennas/): passive tuned, broadband and active loop antennas for AM DXing, and how to peak and null stations
 - [Tools](https://hqshortwaveradio.com/tools/): dipole and longwire calculators, UTC converter, frequency/wavelength converter, live grey line map

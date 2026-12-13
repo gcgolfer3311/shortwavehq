@@ -2267,7 +2267,7 @@ var AM_CLASS_A = AMDB ? AMDB.stations.filter(function (r) { return r[9] === "A" 
 var AM_ALASKA = AMDB ? AMDB.stations.filter(function (r) { return r[9] === "A" && r[4] === "AK"; }).map(function (r) { return [r[2], r[1], r[3]]; }) : [];
 var AM_REGION = { West: ["AZ", "CA", "CO", "HI", "ID", "MT", "NM", "NV", "OR", "UT", "WA", "WY"], Midwest: ["IA", "IL", "IN", "KS", "MI", "MN", "MO", "ND", "NE", "OH", "SD", "WI"], South: ["AL", "AR", "DC", "DE", "FL", "GA", "KY", "LA", "MD", "MS", "NC", "OK", "SC", "TN", "TX", "VA", "WV"], Northeast: ["CT", "MA", "ME", "NH", "NJ", "NY", "PA", "RI", "VT"] };
 var AM_CC_SRC = "https://www.fcc.gov/media/radio/am-query";
-var AM_TAGS = "<h2>Browse More</h2><div class=\"tags\"><a href=\"/am/\">AM DXing Hub</a><a href=\"/am/stations/\">AM Stations Near Me</a><a href=\"/am/frequency/\">AM Frequencies</a><a href=\"/am/stations/cities/\">AM Stations by City</a><a href=\"/am/log/\">My AM Log</a><a href=\"/am-radio-dx-guide/\">AM DX Guide</a><a href=\"/am/clear-channel-stations/\">Clear-Channel Stations</a><a href=\"/am/loop-antennas/\">Loop Antennas for AM</a><a href=\"/listen-online/\">Listen Online</a><a href=\"/radios/\">Radio Database</a></div>";
+var AM_TAGS = "<h2>Browse More</h2><div class=\"tags\"><a href=\"/am/\">AM DXing Hub</a><a href=\"/am/stations/\">AM Stations Near Me</a><a href=\"/am/frequency/\">AM Frequencies</a><a href=\"/am/stations/cities/\">AM Stations by City</a><a href=\"/am/log/\">My AM Log</a><a href=\"/am/identify-am-station/\">Identify a Station</a><a href=\"/am-radio-dx-guide/\">AM DX Guide</a><a href=\"/am/clear-channel-stations/\">Clear-Channel Stations</a><a href=\"/am/loop-antennas/\">Loop Antennas for AM</a><a href=\"/listen-online/\">Listen Online</a><a href=\"/radios/\">Radio Database</a></div>";
 function amCrumbs(last, url) { return url ? [["Home", "/"], ["AM DXing", "/am/"], [last, url]] : [["Home", "/"], ["AM DXing", "/am/"]]; }
 
 // Radios in our spec database with a listed MW range (receivers only, not SDRs)
@@ -2372,6 +2372,10 @@ if (AMDB) (function () {
     + "<a href=\"/am-radio-dx-guide/\"><strong>AM Radio DX Guide</strong><span>Why AM travels farther at night, with our real log</span></a>"
     + "<a href=\"/am/clear-channel-stations/\"><strong>Clear-Channel Stations</strong><span>All " + (AM_CLASS_A.length + AM_ALASKA.length) + " US Class A stations by region</span></a>"
     + "<a href=\"/am/loop-antennas/\"><strong>Loop Antennas for AM</strong><span>Peak, null and beat the noise indoors</span></a>"
+    + "<a href=\"/am/identify-am-station/\"><strong>Identify an AM Station</strong><span>Top-of-hour IDs, clues and direction finding</span></a>"
+    + "<a href=\"/am/why-am-stations-change-at-night/\"><strong>Why AM Changes at Night</strong><span>Skywave, night power and station classes</span></a>"
+    + "<a href=\"/am/graveyard-channels/\"><strong>Graveyard Channels</strong><span>DXing 1230 to 1490 kHz, the six local channels</span></a>"
+    + "<a href=\"/am/transatlantic-dx/\"><strong>Trans-Atlantic DX</strong><span>Hearing Europe and Africa on 9 kHz splits</span></a>"
     + "<a href=\"/listen-online/\"><strong>Listen Online</strong><span>Tune AM and shortwave on a WebSDR</span></a></div>"
     + "<h2>AM (medium wave) vs shortwave</h2><div style=\"overflow-x:auto\"><table><thead><tr><th></th><th>AM / medium wave</th><th>Shortwave</th></tr></thead><tbody>"
     + "<tr><td>Frequencies</td><td>530–1700 kHz (Americas, 10 kHz steps); 531–1602 kHz in most other regions (9 kHz steps)</td><td>About 2.3–26 MHz</td></tr>"
@@ -2545,6 +2549,30 @@ if (AMDB) (function () {
   console.log("AM finder: " + total + " stations, " + Object.keys(Z).length + " ZIPs, " + states.length + " state pages");
 })();
 
+// Sunrise/sunset (Almanac for Computers algorithm, zenith 90.833). Returns UT hours
+// [rise, set] for a calendar date, or null for polar day/night. Shared by build and browser.
+var SUN_SRC = "function(lat,lon,y,mo,d){var R=Math.PI/180,N=Math.round((Date.UTC(y,mo,d)-Date.UTC(y,0,0))/864e5),lh=lon/15;"
+  + "function c(rise){var t=N+((rise?6:18)-lh)/24,M=0.9856*t-3.289,L=M+1.916*Math.sin(M*R)+0.020*Math.sin(2*M*R)+282.634;L=(L%360+360)%360;"
+  + "var RA=Math.atan(0.91764*Math.tan(L*R))/R;RA=(RA%360+360)%360;RA=(RA+Math.floor(L/90)*90-Math.floor(RA/90)*90)/15;"
+  + "var sd=0.39782*Math.sin(L*R),cd=Math.cos(Math.asin(sd)),ch=(Math.cos(90.833*R)-sd*Math.sin(lat*R))/(cd*Math.cos(lat*R));if(ch>1||ch<-1)return null;"
+  + "var H=(rise?360-Math.acos(ch)/R:Math.acos(ch)/R)/15,T=H+RA-0.06571*t-6.622;return((T-lh)%24+24)%24}"
+  + "var a=c(1),b=c(0);return a==null||b==null?null:[a,b]}";
+var sunT = new Function("return " + SUN_SRC)();
+function utcHM(h) { var m = Math.round(h * 60) % 1440; return ("0" + Math.floor(m / 60)).slice(-2) + ":" + ("0" + (m % 60)).slice(-2); }
+var AM_SUN_JS = "<script>(function(){var S=" + SUN_SRC + ",el=document.getElementById('amsun');if(!el)return;var la=+el.getAttribute('data-lat'),lo=+el.getAttribute('data-lon'),o=document.getElementById('amsunout');"
+  + "function at(dt,h){return new Date(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())+h*36e5)}"
+  + "function f(t){return t.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}function u(t){return('0'+t.getUTCHours()).slice(-2)+':'+('0'+t.getUTCMinutes()).slice(-2)+' UTC'}"
+  + "var now=new Date(),tm=new Date(now.getTime()+864e5),a=S(la,lo,now.getFullYear(),now.getMonth(),now.getDate()),b=S(la,lo,tm.getFullYear(),tm.getMonth(),tm.getDate());"
+  + "if(!a||!b){o.innerHTML='<p>The sun does not rise or set here today, so there is no normal sunset transition.</p>';return}"
+  + "var rise=at(now,a[0]),set=at(now,a[1]);if(set<rise)set=new Date(set.getTime()+864e5);var nr=at(tm,b[0]);if(nr<set)nr=new Date(nr.getTime()+864e5);"
+  + "var m=6e4,tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(x){}"
+  + "o.innerHTML='<ul style=\"margin:.4rem 0 .3rem 1.1rem\"><li><strong>Sunset:</strong> '+f(set)+' ('+u(set)+')</li>'"
+  + "+'<li><strong>Sunset transition:</strong> '+f(new Date(set-30*m))+' to '+f(new Date(set.getTime()+30*m))+'. Daytime-only stations leave the air and others switch to night power.</li>'"
+  + "+'<li><strong>Best for distant stations:</strong> about '+f(new Date(set.getTime()+60*m))+' until '+f(new Date(nr-60*m))+'.</li>'"
+  + "+'<li><strong>Next sunrise:</strong> '+f(nr)+' ('+u(nr)+'). In the hour before, stations to the west are still in darkness.</li></ul>'"
+  + "+'<p style=\"font-size:.78rem;margin:0\">Times shown in your device time zone'+(tz?' ('+tz.replace(/</g,'')+')':'')+'. Calculated for the city center; accurate to within a few minutes.</p>'"
+  + "})();</script>";
+
 // 5) AM frequency pages, city pages and logbook (Dec 2026)
 if (AMDB) (function () {
   var S = AMDB.stations; // [fac,call,freq,city,st,lat,lon,day,night,cls,nce]
@@ -2584,7 +2612,7 @@ if (AMDB) (function () {
     if (A.length) qa += " " + f + " AM is a clear channel, home to " + A.map(function (r) { return r[1] + " in " + r[3] + ", " + r[4]; }).join(" and ") + ".";
     else if (big.length) qa += " The strongest at night: " + big.slice(0, 3).map(function (r) { return r[1] + " (" + r[3] + ", " + r[4] + ", " + kwT(r[8]) + ")"; }).join(", ") + ".";
     var note = "";
-    if (LOCAL_CH.indexOf(f) >= 0) note = "<p>" + f + " kHz is one of the US local (Class C) channels, shared by many low-power stations across the country. At night they pile up into a jumble, which makes this channel a classic test for nulling with a loop antenna and catching station IDs.</p>";
+    if (LOCAL_CH.indexOf(f) >= 0) note = "<p>" + f + " kHz is one of the US local (Class C) channels, shared by many low-power stations across the country. At night they pile up into a jumble, which makes this channel a classic test for nulling with a loop antenna and catching station IDs. See <a href=\"/am/graveyard-channels/\">DXing the graveyard channels</a>.</p>";
     else if (f >= 1610) note = "<p>" + f + " kHz is in the expanded AM band (1610\u20131700 kHz), opened in the 1990s with fewer stations per channel, so distant stations can be easier to hear here.</p>";
     var b = "<p style=\"" + AM_QA + "\"><strong>Quick answer:</strong> " + esc(qa) + "</p>"
       + "<div id=\"amg\" data-f=\"" + f + "\" style=\"background:#181c22;border:1px solid #3a4252;border-left:4px solid #FF9900;border-radius:6px;padding:.9rem 1rem;margin:.6rem 0 1rem\"><strong>What station am I hearing on " + f + " AM?</strong><p style=\"font-size:.88rem;margin:.3rem 0 .6rem\">Enter your ZIP code to rank the stations on " + f + " kHz you are most likely hearing.</p>"
@@ -2628,9 +2656,17 @@ if (AMDB) (function () {
     var strongest = near.filter(function (x) { return x[0][8] > 0; }).sort(function (a, b) { return b[0][8] - a[0][8]; }).slice(0, 3);
     var dx = S.filter(function (r) { return r[9] === "A" && r[8] > 0; }).map(function (r) { return [r, miles(lat, lon, r[5], r[6])]; }).filter(function (x) { return x[1] > 150 && x[1] <= 1200; }).sort(function (a, b) { return a[1] - b[1]; }).slice(0, 10);
     var nm = name + ", " + st;
+    var dayOnlyN = near.filter(function (x) { return !(x[0][8] > 0); }).length;
+    var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var monRows = MON.map(function (m, i) { var s = sunT(lat, lon, 2027, i, 15); return [m, s ? utcHM(s[1]) : "none", s ? utcHM(s[0]) : "none"]; });
+    var sunBox = "<div id=\"amsun\" data-lat=\"" + lat + "\" data-lon=\"" + lon + "\" style=\"background:#181c22;border:1px solid #3a4252;border-left:4px solid #FF9900;border-radius:6px;padding:.9rem 1rem;margin:.6rem 0 1rem\"><strong>Tonight's AM DX window in " + esc(name) + "</strong><div id=\"amsunout\"><p style=\"font-size:.88rem\">Today's sunset and sunrise times for " + esc(nm) + " appear here when JavaScript is on. Monthly times in UTC are in the table below.</p></div></div>"
+      + "<h2>Sunset and sunrise in " + esc(nm) + " (UTC)</h2><p>AM reception changes most around sunset and sunrise. " + (dayOnlyN ? dayOnlyN + " of the " + near.length + " stations within 50 miles are daytime-only and leave the air around local sunset, which opens their frequencies for distant stations. " : "") + "Times below are for the 15th of each month, in UTC (the time DXers log in). <a href=\"/am/why-am-stations-change-at-night/\">Why AM changes at night</a>.</p>"
+      + "<div style=\"overflow-x:auto\"><table><thead><tr><th>Month</th><th>Sunset (UTC)</th><th>Sunrise (UTC)</th></tr></thead><tbody>"
+      + monRows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("") + "</tbody></table></div>";
     var qa = near.length + " licensed AM radio stations are within 50 miles of " + nm + " in FCC data; " + nightN + " are licensed to broadcast at night." + (strongest.length ? " The strongest at night: " + strongest.map(function (x) { return x[0][1] + " " + x[0][2] + " (" + kwT(x[0][8]) + ")"; }).join(", ") + "." : "");
     var b = "<p style=\"" + AM_QA + "\"><strong>Quick answer:</strong> " + esc(qa) + "</p>"
       + "<p>Want the list from your exact location? <a href=\"/am/stations/?lat=" + lat + "&lon=" + lon + "&label=" + encodeURIComponent(nm) + "&mi=100\">Search around " + esc(nm) + "</a> or by ZIP code in the <a href=\"/am/stations/\">AM station finder</a>.</p>"
+      + sunBox + AM_SUN_JS
       + "<h2>AM stations within 50 miles of " + esc(nm) + "</h2><div style=\"overflow-x:auto\"><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th><th>Distance</th><th>Day</th><th>Night</th></tr></thead><tbody>"
       + near.map(function (x) { var r = x[0]; return "<tr><td><a href=\"/am/frequency/" + r[2] + "-khz/\">" + r[2] + " kHz</a></td><td><strong>" + esc(r[1]) + "</strong></td><td>" + esc(r[3]) + ", " + r[4] + "</td><td>" + Math.round(x[1]) + " mi</td><td>" + kwT(r[7]) + "</td><td>" + kwT(r[8]) + "</td></tr>"; }).join("")
       + "</tbody></table></div>"
@@ -2640,7 +2676,8 @@ if (AMDB) (function () {
       + src + "<p style=\"font-size:.75rem\">City location: GeoNames (CC BY 4.0). Distances are measured from the city center.</p>";
     var fq = [
       ["What AM radio stations are in " + nm + "?", qa],
-      ["What AM stations can I hear at night in " + nm + "?", "Local stations licensed for night power, plus distant clear-channel stations" + (dx.length ? " such as " + dx.slice(0, 3).map(function (x) { return x[0][1] + " (" + x[0][2] + " kHz, " + x[0][3] + ")"; }).join(", ") : "") + ". Reception depends on conditions, your radio and antenna."]
+      ["What AM stations can I hear at night in " + nm + "?", "Local stations licensed for night power, plus distant clear-channel stations" + (dx.length ? " such as " + dx.slice(0, 3).map(function (x) { return x[0][1] + " (" + x[0][2] + " kHz, " + x[0][3] + ")"; }).join(", ") : "") + ". Reception depends on conditions, your radio and antenna."],
+      ["When is the best time to hear distant AM stations in " + nm + "?", "From about an hour after sunset until about an hour before sunrise. In " + name + ", sunset is around " + monRows[11][1] + " UTC in mid-December and " + monRows[5][1] + " UTC in mid-June. The half hour around sunset and sunrise is also good, as stations switch between day and night power."]
     ];
     b += seoFaqHtml(fq) + seoFaqLd(fq) + amTags;
     write(url.slice(1) + "index.html", shell({
@@ -2686,6 +2723,131 @@ if (AMDB) (function () {
   }));
   urls.push("/am/log/");
   console.log("AM extras: " + freqs.length + " frequency pages, " + cityPages.length + " city pages, logbook");
+})();
+
+// 6) AM how-to articles (Dec 2026): graveyard channels, identify a station, night changes, TA DX
+if (AMDB) (function () {
+  var S = AMDB.stations; // [fac,call,freq,city,st,lat,lon,day,night,cls,nce]
+  var n = function (x) { return x.toLocaleString("en-US"); };
+  var src = "<p style=\"font-size:.85rem\">Station counts: licensed US AM stations from the <a href=\"https://www.fcc.gov/media/radio/am-query\" target=\"_blank\" rel=\"noopener\">FCC AM Query</a>, retrieved " + esc(AMDB.retrieved) + ".</p>";
+  function art(o) {
+    var b = "<p style=\"" + AM_QA + "\"><strong>Quick answer:</strong> " + o.qa + "</p>" + o.body + src + seoFaqHtml(o.faq) + seoFaqLd(o.faq) + AM_TAGS;
+    write(o.url.slice(1) + "index.html", shell({ title: o.title, desc: o.desc, canonical: o.url, kicker: "AM DXing · " + o.kick, h1: o.h1, bodyHtml: b, breadcrumbs: amCrumbs(o.crumb, o.url) }));
+    urls.push(o.url);
+  }
+  var total = S.length, dayOnly = S.filter(function (r) { return !(r[8] > 0); }).length;
+  var lower = S.filter(function (r) { return r[8] > 0 && r[8] < r[7]; }).length;
+  var clsN = { A: 0, B: 0, C: 0, D: 0 }; S.forEach(function (r) { if (clsN[r[9]] != null) clsN[r[9]]++; });
+
+  // ── Graveyard channels ──
+  var GY = [1230, 1240, 1340, 1400, 1450, 1490];
+  var gy = GY.map(function (f) {
+    var L = S.filter(function (r) { return r[2] === f; }), st = {};
+    L.forEach(function (r) { st[r[4]] = 1; });
+    return { f: f, n: L.length, night: L.filter(function (r) { return r[8] > 0; }).length, st: Object.keys(st).length, kw1: L.filter(function (r) { return r[8] > 0 && r[8] <= 1; }).length };
+  });
+  var gyTot = gy.reduce(function (a, x) { return a + x.n; }, 0), gyKw1 = gy.reduce(function (a, x) { return a + x.kw1; }, 0);
+  var gyMax = gy.slice().sort(function (a, b) { return b.n - a.n; })[0];
+  art({
+    url: "/am/graveyard-channels/", crumb: "Graveyard Channels", kick: "Local Channels",
+    title: "AM Graveyard Channels: 1230, 1240, 1340, 1400, 1450, 1490 kHz",
+    desc: "The six AM graveyard channels share " + n(gyTot) + " low-power US stations. Why they turn into a jumble at night, and how DXers pull out distant stations.",
+    h1: "AM <span style=\"color:#c0392b\">Graveyard</span> Channels",
+    qa: "The graveyard channels are the six US AM local channels: 1230, 1240, 1340, 1400, 1450 and 1490 kHz. FCC data lists " + n(gyTot) + " licensed stations across them, most running 1,000 watts or less. At night their skywave signals pile up into a noisy jumble, which is why DXers call them the graveyard. The best time to pull out a distant one is around sunset or sunrise, with a loop antenna to null the local station.",
+    body: "<h2>The six channels by the numbers</h2><div style=\"overflow-x:auto\"><table><thead><tr><th>Channel</th><th>Stations</th><th>On at night</th><th>States and territories</th></tr></thead><tbody>"
+      + gy.map(function (x) { return "<tr><td><a href=\"/am/frequency/" + x.f + "-khz/\">" + x.f + " kHz</a></td><td>" + x.n + "</td><td>" + x.night + "</td><td>" + x.st + "</td></tr>"; }).join("")
+      + "</tbody></table></div><p>" + gyMax.f + " kHz is the most crowded, with " + gyMax.n + " stations. Of the " + n(gyTot) + " graveyard stations, " + n(gyKw1) + " run 1 kW or less at night. Click a channel to see every station on it and rank the ones you are most likely hearing from your ZIP code.</p>"
+      + "<h2>Why they are called the graveyard</h2><p>The FCC set these channels aside for local (Class C) stations, so hundreds of small-town stations share each one. In daytime you hear only the nearest station by ground wave. After dark, dozens of skywave signals arrive at once, and their slightly different carrier frequencies mix into a growl of overlapping audio. Picking one station out of that mess is a classic AM DX challenge.</p>"
+      + "<h2>How to DX the graveyard channels</h2><ul>"
+      + "<li><strong>Go at sunset or sunrise.</strong> In the transition, only a few distant stations are in darkness at once, so one can briefly rise above the rest. Check your local times on your <a href=\"/am/stations/cities/\">city page</a>.</li>"
+      + "<li><strong>Null the local.</strong> Turn a <a href=\"/am/loop-antennas/\">loop antenna</a> or your radio's ferrite rod until your local station on the channel drops out, then listen underneath.</li>"
+      + "<li><strong>Wait for the top of the hour.</strong> US stations must identify hourly, so legal IDs cluster around :00. See <a href=\"/am/identify-am-station/\">how to identify an AM station</a>.</li>"
+      + "<li><strong>Use a narrow filter.</strong> A 2 to 3 kHz filter or SSB/sync AM helps separate one voice from the pile.</li>"
+      + "<li><strong>Record it.</strong> A short recording lets you replay a weak ID several times.</li></ul>"
+      + "<h2>A goal to try: one channel, many states</h2><p>Pick one graveyard channel and see how many states you can log on it. Each station you hear can go straight into <a href=\"/am/log/\">your AM DX log</a> from the frequency page.</p>"
+      + gearBox("Radios with narrow filters for AM DX", "Narrow bandwidth and sync AM make the graveyard channels far easier. Add an <a href=\"/am/loop-antennas/\">indoor loop</a> for nulling.", 0, true),
+    faq: [
+      ["What are the AM graveyard channels?", "The six US AM local channels: 1230, 1240, 1340, 1400, 1450 and 1490 kHz. They are shared by " + n(gyTot) + " licensed low-power stations in FCC data."],
+      ["Why are they called graveyard channels?", "At night so many low-power stations are heard on each channel at once that they blend into a noisy jumble. DXers nicknamed the channels the graveyard because individual stations are buried in it."],
+      ["When is the best time to DX the graveyard channels?", "Around local sunset and sunrise, when only a few distant stations are in darkness and one can briefly dominate. Use a loop antenna to null the local station and listen for IDs at the top of the hour."]
+    ]
+  });
+
+  // ── Identify an AM station ──
+  art({
+    url: "/am/identify-am-station/", crumb: "Identify a Station", kick: "How-To",
+    title: "How to Identify an AM Radio Station You're Hearing",
+    desc: "How to work out which AM station you're hearing: top-of-hour IDs, program clues, antenna direction and a ZIP-code tool that ranks every station on the frequency.",
+    h1: "How to <span style=\"color:#c0392b\">Identify</span> an AM Station",
+    qa: "Note the frequency, then listen at the top of the hour: FCC rules require US stations to give their call letters and city of license hourly, as close to the hour as practical. In between, use program clues (local ads, weather, sports teams), turn your radio to find the signal's direction, and enter your ZIP code on the <a href=\"/am/frequency/\">frequency page</a> to rank the stations you are most likely hearing.",
+    body: "<h2>Step 1: Get the exact frequency</h2><p>US AM stations sit on 10 kHz channels from 530 to 1700 kHz. A digital radio shows the channel directly. If you hear a whistle under the audio, two stations on the same channel are beating against each other. A signal between US channels (for example 693 kHz) is probably not from the Americas: see <a href=\"/am/transatlantic-dx/\">trans-Atlantic DX</a>.</p>"
+      + "<h2>Step 2: Narrow it down with the frequency page</h2><p>Open the <a href=\"/am/frequency/\">AM frequency list</a>, pick your channel, and enter your ZIP code. The tool ranks every US station on that channel by licensed power and distance, day or night. It is an estimate, but it usually puts the right station in the top few.</p>"
+      + "<h2>Step 3: Listen for the legal ID</h2><p>Under FCC rules (47 CFR 73.1201), US stations must identify at sign-on, at sign-off, and hourly, as close to the top of the hour as feasible at a natural break. The ID is the call letters followed by the city of license, sometimes with the frequency or station name in between. Start listening a minute or two before :00.</p>"
+      + "<h2>Step 4: Use program clues</h2><ul><li><strong>Local ads and phone numbers</strong> name towns and businesses you can search.</li><li><strong>Weather and traffic</strong> name the area the station serves.</li><li><strong>Sports</strong>: play-by-play usually comes from the team's flagship or network affiliate.</li><li><strong>Network news</strong> at the top of the hour is carried by many stations, so it alone does not identify one.</li><li><strong>Language and format</strong> (Spanish, religious, talk, sports) narrows the list on the frequency page.</li></ul>"
+      + "<h2>Step 5: Find the direction</h2><p>A ferrite rod antenna (inside most portables) picks up the most signal when the rod is side-on to the station and drops to a null when the rod points at it. A <a href=\"/am/loop-antennas/\">loop antenna</a> works the other way round: strongest when its edge points at the station, weakest when its face does. The null is sharper than the peak, so use it to find the bearing, then compare with the cities on the frequency page.</p>"
+      + "<h2>Step 6: Confirm and log it</h2><p>Compare what you hear with the station's online stream if it has one (streams run a few seconds to a minute behind the air signal). Once you are sure, tap <strong>+ Log</strong> on the frequency page to add it to <a href=\"/am/log/\">your AM DX log</a>. Many stations' engineers will confirm a detailed reception report: include the date, UTC time, frequency and what you heard.</p>"
+      + gearBox("Radios that make IDs easier", "A digital display, narrow filters and sync AM help with weak IDs. For direction finding, add an <a href=\"/am/loop-antennas/\">indoor loop</a>.", 0, true),
+    faq: [
+      ["How do I find out what AM station I'm listening to?", "Note the frequency, then use the ZIP code tool on that frequency's page to rank the likely stations. Confirm by listening for the call letters and city at the top of the hour."],
+      ["When do AM stations say their call letters?", "FCC rules require US stations to identify at sign-on, at sign-off and hourly, as close to the top of the hour as feasible at a natural break in programming."],
+      ["How can I tell which direction an AM station is coming from?", "Turn the radio. With a built-in ferrite rod, the signal is weakest when the rod points toward the station. A loop antenna is weakest when its face points toward the station. The null gives a sharper bearing than the peak."]
+    ]
+  });
+
+  // ── Why AM changes at night ──
+  art({
+    url: "/am/why-am-stations-change-at-night/", crumb: "Why AM Changes at Night", kick: "How It Works",
+    title: "Why AM Stations Change Power or Go Off the Air at Night",
+    desc: "Why AM radio travels farther at night, and why many stations cut power, change antenna pattern or sign off at sunset, with counts from FCC data.",
+    h1: "Why AM Stations <span style=\"color:#c0392b\">Change at Night</span>",
+    qa: "After sunset, AM signals bounce off the ionosphere and travel hundreds of miles, so they would interfere with stations on the same channel in other cities. To prevent this, the FCC requires many stations to cut power, switch to a directional antenna or leave the air at night. In FCC data, " + n(dayOnly) + " of " + n(total) + " US AM stations have no night authorization at all, and " + n(lower) + " more run lower power at night than in the day.",
+    body: "<h2>Ground wave by day, skywave by night</h2><p>In daytime, the ionosphere's lowest region (the D layer) absorbs medium wave signals, so you hear AM stations only by ground wave, typically out to about 100 miles. After sunset the D layer fades away, and AM signals reflect off higher layers and come back to earth hundreds of miles away. That skywave is what makes AM DXing possible, and it is also why stations have to protect one another at night.</p>"
+      + "<h2>What stations do at sunset</h2><ul><li><strong>Sign off.</strong> " + n(dayOnly) + " US AM stations are licensed for daytime only. Their sign-on and sign-off times are set month by month on their license, based on local sunrise and sunset.</li>"
+      + "<li><strong>Cut power.</strong> " + n(lower) + " stations run lower power at night than in the day, some only a few watts.</li>"
+      + "<li><strong>Change antenna pattern.</strong> Many stations switch to a directional array at night that sends less signal toward protected stations on the same or nearby channels. This is why a station can be strong in one direction and weak in another.</li>"
+      + "<li><strong>Pre-sunrise and post-sunset power.</strong> Many daytime stations also hold FCC authority to run reduced power (no more than 500 watts) for a period before local sunrise or after local sunset.</li></ul>"
+      + "<h2>The four AM station classes</h2><div style=\"overflow-x:auto\"><table><thead><tr><th>Class</th><th>What it means</th><th>US stations</th></tr></thead><tbody>"
+      + "<tr><td>A</td><td>Clear channel: up to 50 kW, protected over a wide area by skywave at night</td><td>" + clsN.A + "</td></tr>"
+      + "<tr><td>B</td><td>Regional: protected within its primary service area</td><td>" + n(clsN.B) + "</td></tr>"
+      + "<tr><td>C</td><td>Local: up to 1 kW on the six <a href=\"/am/graveyard-channels/\">local channels</a></td><td>" + n(clsN.C) + "</td></tr>"
+      + "<tr><td>D</td><td>Secondary: daytime or low night power, must not interfere with others</td><td>" + n(clsN.D) + "</td></tr>"
+      + "</tbody></table></div><p>See the full <a href=\"/am/clear-channel-stations/\">list of Class A clear-channel stations</a>, the easiest distant catches at night.</p>"
+      + "<h2>What this means for listeners</h2><p>Your favorite daytime station may fade or vanish after dark, even if you are close to it. In exchange, frequencies cleared by daytime-only stations open up for distant signals. The <a href=\"/am/stations/\">AM station finder</a> has a Night setting that shows only the stations licensed to broadcast after dark, and each <a href=\"/am/stations/cities/\">city page</a> shows tonight's sunset and sunrise times.</p>",
+    faq: [
+      ["Why does my AM station go off the air at night?", "It is probably a daytime-only station or one that must cut power at night. " + n(dayOnly) + " US AM stations have no night authorization in FCC data, and " + n(lower) + " more run lower power at night."],
+      ["Why can I hear AM stations farther away at night?", "At night the ionosphere's D layer, which absorbs AM signals in daytime, disappears. Signals then reflect off higher layers and return to earth hundreds of miles away (skywave)."],
+      ["What is a directional AM station?", "A station that uses two or more towers to shape its signal, sending less toward protected stations. Many switch to a different, often tighter, pattern at night."]
+    ]
+  });
+
+  // ── Trans-Atlantic DX ──
+  var splits = [];
+  for (var f = 531; f <= 1602; f += 9) if (f % 10) splits.push(f);
+  var usF = {}; S.forEach(function (r) { usF[r[2]] = 1; });
+  art({
+    url: "/am/transatlantic-dx/", crumb: "Trans-Atlantic DX", kick: "Advanced",
+    title: "Trans-Atlantic AM DX: Hearing Europe and Africa on Medium Wave",
+    desc: "How to hear European and African medium wave stations from North America: the 9 kHz split channels, the best times and seasons, and the gear that helps.",
+    h1: "Trans-Atlantic <span style=\"color:#c0392b\">AM DX</span>",
+    qa: "Europe, Africa and the Middle East space AM stations 9 kHz apart (531 to 1602 kHz), while the Americas use 10 kHz. Most of their channels land between US channels, so a trans-Atlantic (TA) station shows up as a carrier a few kHz off a US frequency, such as 693 or 1053 kHz. The best chances are from the US Northeast and Atlantic Canada, with darkness over the whole path, mainly from fall through early spring.",
+    body: "<h2>Why the split channels matter</h2><p>Because the 9 kHz and 10 kHz channel plans only line up every 90 kHz, " + splits.length + " of the 120 channels from 531 to 1602 kHz fall between US channels. A TA station there is not buried under a US station on the same frequency; you only need to get it out from beside one. On a radio with SSB or a narrow filter, the off-channel carrier also makes a steady whistle against the US station next door, a quick sign that something is there.</p>"
+      + "<h2>When to listen</h2><ul><li><strong>Darkness over the whole path.</strong> The window runs from your evening until European sunrise, which in winter is roughly 06:00 to 07:00 UTC (about 1 to 2 a.m. Eastern).</li>"
+      + "<li><strong>Season.</strong> Fall through early spring, when nights are long on both sides of the Atlantic. Summer nights are short and noisier.</li>"
+      + "<li><strong>Quiet geomagnetic conditions.</strong> High-latitude paths suffer most from geomagnetic storms; check <a href=\"/?page=propagation\">current propagation</a>.</li>"
+      + "<li><strong>Location.</strong> The Atlantic coast, especially New England and Newfoundland, has the shortest path. Inland and western listeners can try a <a href=\"/listen-online/\">remote SDR</a> near the coast.</li></ul>"
+      + "<h2>What you might hear</h2><p>Fewer European stations are on medium wave than a decade ago: public broadcasters in Germany and France, among others, closed their AM transmitters in the 2010s. Spain, parts of North Africa and the Middle East still run many powerful medium wave stations, so those regions are common catches. Station lists change often, so check a current schedule such as the <a href=\"https://www.mwlist.org/\" target=\"_blank\" rel=\"noopener\">MWList</a> database before you chase a frequency.</p>"
+      + "<h2>Gear that helps</h2><ul><li>A radio that tunes in 1 kHz steps (or can switch to 9 kHz steps), with SSB or sync AM and narrow filters.</li><li>A <a href=\"/am/loop-antennas/\">loop antenna</a> to null the US station next door, or a long outdoor wire aimed northeast.</li><li>An SDR, which shows the TA carriers as spikes between US channels. See the <a href=\"/best-sdr-for-shortwave/\">best SDRs for shortwave</a>.</li></ul>"
+      + "<h2>All 9 kHz split channels</h2><p>The " + splits.length + " channels between US channels, with the nearest US channel linked:</p><div class=\"tags\">"
+      + splits.map(function (s) { var u = Math.round(s / 10) * 10; return usF[u] ? "<a href=\"/am/frequency/" + u + "-khz/\">" + s + " kHz (near " + u + ")</a>" : "<span>" + s + " kHz</span>"; }).join("") + "</div>"
+      + "<p>West Coast listeners can try the same idea across the Pacific: Asia and Oceania also use 9 kHz channels.</p>"
+      + gearBox("Radios with 1 kHz tuning and narrow filters", "Fine tuning and sync AM or SSB are what TA DX needs. An SDR shows the split carriers at a glance.", 0, true),
+    faq: [
+      ["What is trans-Atlantic DX?", "Hearing medium wave (AM) stations from Europe, Africa or the Middle East from North America. Their 9 kHz channels mostly fall between the 10 kHz US channels, which makes them possible to separate."],
+      ["When is the best time to hear European AM stations in the US?", "From fall through early spring, when the whole path is dark: from your evening until European sunrise, roughly 06:00 to 07:00 UTC in winter. The US Northeast and Atlantic Canada have the best chances."],
+      ["What is a split frequency in AM DX?", "A 9 kHz channel used outside the Americas, such as 693 or 1053 kHz, that falls between two 10 kHz US channels. " + splits.length + " of the 120 channels from 531 to 1602 kHz are splits."]
+    ]
+  });
+  console.log("AM articles: 4");
 })();
 
 // ── Handheld radios with shortwave (/handheld-radios-with-shortwave/) ──
