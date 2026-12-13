@@ -1989,6 +1989,25 @@ urls.push("/site-tour/");
   urls.push("/best-shortwave-radios-for-beginners/");
 })();
 
+// ── Add to Home Screen guide ──
+(function () {
+  var LI = "<ol style=\"margin:0 0 1rem 1.2rem;line-height:1.8\">";
+  var b = "<p style=\"font-size:.95rem;background:#181c22;border:1px solid #3a4252;border-left:4px solid #c0392b;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1rem\"><strong>Quick answer:</strong> On iPhone or iPad, open ShortwaveHQ in Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. On Android, open it in Chrome, tap the <strong>\u22ee menu</strong>, then <strong>Add to Home screen</strong> or <strong>Install app</strong>. ShortwaveHQ then opens from its own icon, like an app, with no app store download.</p>"
+    + "<h2>iPhone and iPad (Safari)</h2>" + LI + "<li>Open <a href=\"/\">hqshortwaveradio.com</a> in <strong>Safari</strong>.</li><li>Tap the <strong>Share</strong> button (the square with an arrow). In newer versions of iOS, tap the <strong>\u22ef</strong> button first, then <strong>Share</strong>.</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>. The ShortwaveHQ icon appears on your home screen.</li></ol>"
+    + "<h2>Android (Chrome)</h2>" + LI + "<li>Open <a href=\"/\">hqshortwaveradio.com</a> in <strong>Chrome</strong>.</li><li>Tap the <strong>\u22ee</strong> menu in the top corner.</li><li>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong> (the wording depends on your Chrome version).</li><li>Confirm, and the icon appears on your home screen.</li></ol>"
+    + "<h2>Computer (Chrome or Edge)</h2><p>Look for the <strong>install</strong> icon at the right end of the address bar, or open the browser menu and choose <strong>Install ShortwaveHQ</strong> (in Edge: <strong>Apps \u2192 Install this site as an app</strong>).</p>"
+    + "<h2>Pages worth saving</h2><p>You can add any page the same way. Listeners often save the <a href=\"/?page=tonight\">tonight guide</a>, the <a href=\"/listen-online/\">listen-online page</a>, the <a href=\"/am/stations/\">AM station finder</a> and their <a href=\"/am/log/\">AM DX log</a>.</p>";
+  var f = [["How do I add ShortwaveHQ to my iPhone home screen?", "Open hqshortwaveradio.com in Safari, tap Share (on newer iOS, tap the \u22ef button first), then Add to Home Screen, and tap Add."], ["Is there a ShortwaveHQ app?", "There is no app store app. ShortwaveHQ works in your browser, and adding it to your home screen gives you an app-style icon that opens it directly."]];
+  b += seoFaqHtml(f) + seoFaqLd(f);
+  write("add-to-home-screen/index.html", shell({
+    title: "Add ShortwaveHQ to Your Home Screen (iPhone, iPad, Android)",
+    desc: "Use ShortwaveHQ like an app: how to add it to your iPhone, iPad or Android home screen, or install it on your computer, in a few taps. No app store needed.",
+    canonical: "/add-to-home-screen/", kicker: "How to", h1: "Use ShortwaveHQ <span style=\"color:#c0392b\">Like an App</span>", bodyHtml: b,
+    breadcrumbs: [["Home", "/"], ["Add to Home Screen", "/add-to-home-screen/"]]
+  }));
+  urls.push("/add-to-home-screen/");
+})();
+
 // ── "Best radio for..." buyer's guides (Dec 2026) ────────────────
 // Specs come only from data/radios.json (GEAR) or our own reviews. No prices
 // (Amazon Associates rules), no Amazon star ratings, no invented test results.
