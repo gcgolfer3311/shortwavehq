@@ -1404,7 +1404,7 @@ a,button,input,select,textarea{touch-action:manipulation}
         <div class="card">
           <div class="ch"><div class="clbl"><div class="cdot c-teal"></div>Gray Line</div><div style="font-family:var(--mono);font-size:.68rem;color:var(--muted)">Best DX window now</div></div>
           <div class="glwrap"><canvas id="gl-sm" height="124"></canvas></div>
-          <div style="padding:.65rem .9rem;font-family:var(--serif);font-style:italic;font-size:.7rem;color:var(--muted);line-height:1.58;border-top:1px solid var(--bdr2)">The day/night terminator. Signals on 31M and 41M travel extraordinary distances during the 30–60 min window at sunrise/sunset.</div>
+          <div style="padding:.65rem .9rem;font-family:var(--serif);font-style:italic;font-size:.7rem;color:var(--muted);line-height:1.58;border-top:1px solid var(--bdr2)">World map, live: the shaded half is night, the glowing curve is the gray line (sunrise/sunset) and the yellow dot is where the sun is overhead. Signals on 31M and 41M travel extraordinary distances during the 30–60 min window at sunrise/sunset.</div>
         </div>
         <div class="card">
           <div class="ch"><div class="clbl"><div class="cdot c-amber"></div>Quick Shack Log</div></div>
@@ -1489,7 +1489,7 @@ a,button,input,select,textarea{touch-action:manipulation}
         <div class="card">
           <div class="ch"><div class="clbl"><div class="cdot c-teal"></div>Gray Line — Now</div></div>
           <div class="glwrap"><canvas id="gl-now" height="142"></canvas></div>
-          <div style="padding:.7rem 1rem;font-family:var(--serif);font-style:italic;font-size:.7rem;color:var(--muted);line-height:1.6;border-top:1px solid var(--bdr2)">31M and 41M signals travel thousands of miles further during the 30–60 min gray line window.</div>
+          <div style="padding:.7rem 1rem;font-family:var(--serif);font-style:italic;font-size:.7rem;color:var(--muted);line-height:1.6;border-top:1px solid var(--bdr2)">Live world map: shaded = night, glowing curve = gray line, yellow dot = sun. 31M and 41M signals travel thousands of miles further during the 30–60 min gray line window.</div>
         </div>
         <div id="now-prop" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"></div>
         <div id="now-bands" class="bbars"></div>
@@ -5310,21 +5310,20 @@ function drawSparkline(id){
 
 function drawGL(id,W,H){
   var c=document.getElementById(id);if(!c)return;
+  // Real equirectangular world map (2:1) with the live day/night terminator from drawDayNight()
+  var cw=(c.parentElement&&c.parentElement.offsetWidth)||W;W=Math.max(200,Math.round(cw));H=Math.round(W/2);
   c.width=W*2;c.height=H*2;c.style.width="100%";c.style.height=H+"px";
-  var ctx=c.getContext("2d");ctx.scale(2,2);
-  ctx.fillStyle="#0a121e";ctx.fillRect(0,0,W,H);
-  var pts=[[[.03,.18],[.09,.12],[.18,.09],[.24,.13],[.26,.22],[.23,.33],[.18,.43],[.12,.52],[.08,.50],[.06,.40]],
-    [[.13,.53],[.22,.49],[.27,.56],[.29,.67],[.25,.82],[.19,.88],[.13,.83],[.12,.70]],
-    [[.38,.12],[.48,.09],[.53,.12],[.54,.20],[.49,.26],[.40,.26],[.36,.20]],
-    [[.38,.28],[.51,.25],[.57,.32],[.58,.49],[.53,.68],[.45,.73],[.38,.67],[.35,.50]],
-    [[.52,.08],[.72,.05],[.86,.11],[.89,.22],[.83,.36],[.73,.41],[.62,.38],[.55,.28]],
-    [[.74,.52],[.88,.49],[.93,.58],[.89,.68],[.79,.70],[.72,.62]]];
-  ctx.fillStyle="#152536";ctx.strokeStyle="#1e3448";ctx.lineWidth=0.5;
-  for(var ci=0;ci<pts.length;ci++){var p=pts[ci];ctx.beginPath();for(var pi=0;pi<p.length;pi++){if(pi===0)ctx.moveTo(p[pi][0]*W,p[pi][1]*H);else ctx.lineTo(p[pi][0]*W,p[pi][1]*H);}ctx.closePath();ctx.fill();ctx.stroke();}
-  var n=new Date();var dayF=(n.getUTCHours()*3600+n.getUTCMinutes()*60+n.getUTCSeconds())/86400;var tx=((dayF+0.5)%1)*W;
-  var tg=ctx.createLinearGradient(tx-30,0,tx+30,0);tg.addColorStop(0,"rgba(192,57,43,0)");tg.addColorStop(0.5,"rgba(192,57,43,0.42)");tg.addColorStop(1,"rgba(192,57,43,0)");
-  ctx.fillStyle=tg;ctx.fillRect(tx-30,0,60,H);
-  ctx.font="bold 8px monospace";ctx.fillStyle="rgba(192,57,43,0.9)";ctx.fillText("GRAY LINE",Math.max(4,Math.min(W-70,tx-32)),11);
+  var ctx=c.getContext("2d");ctx.setTransform(2,0,0,2,0,0);
+  ctx.fillStyle="#0a1825";ctx.fillRect(0,0,W,H);
+  var L=(typeof GEO_LAND!=="undefined"&&GEO_LAND)?GEO_LAND:[];
+  ctx.fillStyle="#1b3149";ctx.strokeStyle="#27435e";ctx.lineWidth=0.5;
+  for(var gi=0;gi<L.length;gi++){var pts=L[gi].p;ctx.beginPath();for(var pi=0;pi<pts.length;pi++){var x=((pts[pi][0]+180)/360)*W,y=((90-pts[pi][1])/180)*H;if(pi===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.closePath();ctx.fill();ctx.stroke();}
+  ctx.strokeStyle="rgba(255,255,255,0.05)";ctx.lineWidth=0.5;
+  for(var lon=-180;lon<=180;lon+=60){var gx=((lon+180)/360)*W;ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();}
+  var eq=H/2;ctx.beginPath();ctx.moveTo(0,eq);ctx.lineTo(W,eq);ctx.stroke();
+  drawDayNight(ctx,W,H);
+  ctx.font="8px monospace";ctx.fillStyle="rgba(200,215,235,0.55)";
+  var t=new Date();ctx.fillText(("0"+t.getUTCHours()).slice(-2)+":"+("0"+t.getUTCMinutes()).slice(-2)+" UTC",W-58,H-6);
 }
 
 function renderPropGuide(){
