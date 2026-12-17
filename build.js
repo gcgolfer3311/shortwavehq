@@ -2250,6 +2250,12 @@ var amBody = "<p style=\"font-size:.95rem;background:#181c22;border:1px solid #3
   + "<li><strong>Use the right channel steps.</strong> 10 kHz in North America, 9 kHz in most other regions.</li>"
   + "<li><strong>Log it.</strong> Write down the station, frequency, time and distance. You will improve fast.</li></ul>"
   + "<h2>Radios That Work Well for AM</h2><p>You do not need an expensive radio, but a rotatable ferrite antenna and narrow filters help a lot. See our reviews of the <a href=\"/reviews/zhiwhis-zws-a330/\">ZHIWHIS ZWS-A330</a> (pocket radio with a plug-in ferrite rod) and the <a href=\"/reviews/choyong-lc100/\">ChoYong LC100</a> (competitive MW sensitivity plus internet radio), and our <a href=\"/best-shortwave-radios-for-beginners/\">best beginner radios</a>.</p>"
+  + "<h2>Start AM DXing Tonight: 5 Steps</h2><ol>"
+  + "<li><strong>Check your sunset time.</strong> Open your <a href=\"/am/stations/cities/\">city page</a> for tonight's sunset and the best hours for distant stations.</li>"
+  + "<li><strong>See what is in range.</strong> Set the <a href=\"/am/stations/\">AM station finder</a> to Night and 1,000 miles to list the stations that may reach you.</li>"
+  + "<li><strong>Start with the big signals.</strong> Tune the 50,000-watt <a href=\"/am/clear-channel-stations/\">clear-channel stations</a> first; they are the easiest distant catches.</li>"
+  + "<li><strong>Identify what you hear.</strong> Note the frequency, open its <a href=\"/am/frequency/\">frequency page</a> and listen for the ID at the top of the hour. More in <a href=\"/am/identify-am-station/\">how to identify an AM station</a>.</li>"
+  + "<li><strong>Log it.</strong> Tap + Log to add it to <a href=\"/am/log/\">your AM DX log</a> and track the states you have heard.</li></ol>"
   + "<h2>Next Steps for AM DXers</h2><p>See which AM stations are within range of you with the <a href=\"/am/stations/\">AM station finder by ZIP code</a>. Once you have heard a few distant stations, work through the <a href=\"/am/clear-channel-stations/\">clear-channel station list</a>, and add a <a href=\"/am/loop-antennas/\">loop antenna</a> to null interference. Everything for medium wave listeners is collected in our <a href=\"/am/\">AM DXing hub</a>.</p>"
   + "<h2>Listen to AM and Shortwave Without a Radio</h2><p>No radio? Use a WebSDR to tune the AM band and shortwave in your browser. Start on the <a href=\"/listen-online/\">Listen Online</a> page.</p>"
   + seoFaqHtml(amFaq) + seoFaqLd(amFaq)
@@ -2279,7 +2285,7 @@ var AM_CLASS_A = AMDB ? AMDB.stations.filter(function (r) { return r[9] === "A" 
 var AM_ALASKA = AMDB ? AMDB.stations.filter(function (r) { return r[9] === "A" && r[4] === "AK"; }).map(function (r) { return [r[2], r[1], r[3]]; }) : [];
 var AM_REGION = { West: ["AZ", "CA", "CO", "HI", "ID", "MT", "NM", "NV", "OR", "UT", "WA", "WY"], Midwest: ["IA", "IL", "IN", "KS", "MI", "MN", "MO", "ND", "NE", "OH", "SD", "WI"], South: ["AL", "AR", "DC", "DE", "FL", "GA", "KY", "LA", "MD", "MS", "NC", "OK", "SC", "TN", "TX", "VA", "WV"], Northeast: ["CT", "MA", "ME", "NH", "NJ", "NY", "PA", "RI", "VT"] };
 var AM_CC_SRC = "https://www.fcc.gov/media/radio/am-query";
-var AM_TAGS = "<h2>Browse More</h2><div class=\"tags\"><a href=\"/am/\">AM DXing Hub</a><a href=\"/am/stations/\">AM Stations Near Me</a><a href=\"/am/frequency/\">AM Frequencies</a><a href=\"/am/stations/cities/\">AM Stations by City</a><a href=\"/am/log/\">My AM Log</a><a href=\"/am/identify-am-station/\">Identify a Station</a><a href=\"/am-radio-dx-guide/\">AM DX Guide</a><a href=\"/am/clear-channel-stations/\">Clear-Channel Stations</a><a href=\"/am/loop-antennas/\">Loop Antennas for AM</a><a href=\"/listen-online/\">Listen Online</a><a href=\"/radios/\">Radio Database</a></div>";
+var AM_TAGS = "<h2>Browse More</h2><div class=\"tags\"><a href=\"/am/\">AM DXing Hub</a><a href=\"/am/stations/\">AM Stations Near Me</a><a href=\"/am/frequency/\">AM Frequencies</a><a href=\"/am/stations/cities/\">AM Stations by City</a><a href=\"/am/log/\">My AM Log</a><a href=\"/am/identify-am-station/\">Identify a Station</a><a href=\"/am-radio-dx-guide/\">What Is AM Radio DXing?</a><a href=\"/am/clear-channel-stations/\">Clear-Channel Stations</a><a href=\"/am/loop-antennas/\">Loop Antennas for AM</a><a href=\"/listen-online/\">Listen Online</a><a href=\"/radios/\">Radio Database</a></div>";
 function amCrumbs(last, url) { return url ? [["Home", "/"], ["AM DXing", "/am/"], [last, url]] : [["Home", "/"], ["AM DXing", "/am/"]]; }
 
 // Radios in our spec database with a listed MW range (receivers only, not SDRs)
@@ -2374,14 +2380,14 @@ if (AMDB) (function () {
 // 3) Hub
 (function () {
   var b = "<p style=\"" + AM_QA + "\"><strong>Quick answer:</strong> AM DXing (also called medium wave or MW DXing) is the hobby of hearing distant AM radio stations on 530–1700 kHz, mostly at night when signals bounce off the ionosphere. It uses the same radios as shortwave listening, and the first targets are the 50,000-watt clear-channel stations. A rotatable loop antenna is the most useful upgrade.</p>"
-    + "<p class=\"lede\">ShortwaveHQ is a shortwave site, but almost every shortwave radio also has an AM band, and many listeners tune both on the same night. This section collects everything we have for medium wave DXers.</p>"
+    + "<p class=\"lede\">ShortwaveHQ is a shortwave site, but almost every shortwave radio also has an AM band, and many listeners tune both on the same night. This section collects everything we have for medium wave DXers. New to it? Start with <a href=\"/am-radio-dx-guide/\">what AM radio DXing is and how to begin</a>.</p>"
     + "<div class=\"grid\">"
     + "<a href=\"/am/frequency/\"><strong>What Station Is This?</strong><span>Every AM frequency, with a ZIP tool to ID what you hear</span></a>"
     + "<a href=\"/am/stations/cities/\"><strong>AM Stations by City</strong><span>Every station within 50 miles of 100+ US cities</span></a>"
     + "<a href=\"/am/log/\"><strong>My AM DX Log</strong><span>Log catches, count states heard, export CSV</span></a>"
     + "<a href=\"/am/best-radio-for-am-dx/\"><strong>Best Radios for AM DX</strong><span>Sync AM, narrow filters, tested picks</span></a>"
     + (AMDB ? "<a href=\"/am/stations/\"><strong>AM Stations Near Me</strong><span>Search " + AMDB.stations.length.toLocaleString("en-US") + " US AM stations by ZIP code and distance</span></a>" : "")
-    + "<a href=\"/am-radio-dx-guide/\"><strong>AM Radio DX Guide</strong><span>Why AM travels farther at night, with our real log</span></a>"
+    + "<a href=\"/am-radio-dx-guide/\"><strong>What Is AM Radio DXing?</strong><span>The beginner guide, with our real log</span></a>"
     + "<a href=\"/am/clear-channel-stations/\"><strong>Clear-Channel Stations</strong><span>All " + (AM_CLASS_A.length + AM_ALASKA.length) + " US Class A stations by region</span></a>"
     + "<a href=\"/am/loop-antennas/\"><strong>Loop Antennas for AM</strong><span>Peak, null and beat the noise indoors</span></a>"
     + "<a href=\"/am/identify-am-station/\"><strong>Identify an AM Station</strong><span>Top-of-hour IDs, clues and direction finding</span></a>"
@@ -2595,7 +2601,7 @@ if (AMDB) (function () {
   var stCnt = {}; S.forEach(function (r) { stCnt[r[4]] = (stCnt[r[4]] || 0) + 1; });
   function stLink(r) { var t = esc(r[3]) + ", " + r[4]; return AM_ST_NAMES[r[4]] && stCnt[r[4]] >= 5 ? "<a href=\"/am/stations/" + stSl(r[4]) + "/\">" + t + "</a>" : t; }
   var src = "<p style=\"font-size:.85rem\">Station data: licensed US AM stations from the <a href=\"https://www.fcc.gov/media/radio/am-query\" target=\"_blank\" rel=\"noopener\">FCC AM Query</a>, retrieved " + esc(AMDB.retrieved) + ". Power is licensed day and night power; many stations use directional antennas, so coverage is not a simple circle.</p>";
-  var amTags = "<h2>Browse More</h2><div class=\"tags\"><a href=\"/am/stations/\">AM Stations Near Me</a><a href=\"/am/frequency/\">AM Frequencies</a><a href=\"/am/stations/cities/\">AM Stations by City</a><a href=\"/am/log/\">My AM Log</a><a href=\"/am/clear-channel-stations/\">Clear-Channel Stations</a><a href=\"/am/best-radio-for-am-dx/\">Best AM DX Radios</a></div>";
+  var amTags = "<h2>Browse More</h2><div class=\"tags\"><a href=\"/am/stations/\">AM Stations Near Me</a><a href=\"/am/frequency/\">AM Frequencies</a><a href=\"/am/stations/cities/\">AM Stations by City</a><a href=\"/am/log/\">My AM Log</a><a href=\"/am-radio-dx-guide/\">What Is AM Radio DXing?</a><a href=\"/am/clear-channel-stations/\">Clear-Channel Stations</a><a href=\"/am/best-radio-for-am-dx/\">Best AM DX Radios</a></div>";
 
   // ── Frequency pages ──
   var byF = {};
@@ -5200,8 +5206,14 @@ urls.push("/bands/");
   var oa = onAirNowRows(10);
   var fs1 = "font-family:'IBM Plex Mono',monospace;color:rgba(255,255,255,.78);font-size:.67rem;line-height:1.9";
   var lk = "color:rgba(255,255,255,.9)";
+  var bandCnt = BANDS.map(function (bd) { return [bd.name.replace(" Meter Band", " m"), freqKeys.filter(function (k) { var m = k / 1000; return m >= bd.lo && m <= bd.hi; }).length]; }).sort(function (p, q) { return q[1] - p[1]; });
+  var h2s = "font-family:'Syne',sans-serif;color:#fff;font-size:1rem;font-weight:800;margin-bottom:.6rem";
   var x = "<section style=\"max-width:820px;margin:0 0 1.8rem\">"
-    + "<h2 style=\"font-family:'Syne',sans-serif;color:#fff;font-size:1rem;font-weight:800;margin-bottom:.6rem\">What is ShortwaveHQ?</h2>"
+    + "<h2 style=\"" + h2s + "\">Shortwave radio: the basics</h2>"
+    + "<p style=\"" + fs1 + ";margin-bottom:.8rem\"><strong>Shortwave radio</strong> is broadcasting on frequencies of roughly 2.3 to 26 MHz. These signals bounce off the ionosphere, so one transmitter can be heard on another continent with no internet or satellite. In the current " + esc(SEASON.label) + " season schedule, " + allStn.length + " shortwave radio stations use " + allFreq.length + " frequencies" + (SEG.langList.length ? " in " + SEG.langList.length + " languages" : "") + ". The busiest band is " + bandCnt[0][0] + " (" + bandCnt[0][1] + " frequencies), followed by " + bandCnt[1][0] + " and " + bandCnt[2][0] + ".</p>"
+    + "<p style=\"" + fs1 + ";margin-bottom:.8rem\"><strong>What you need:</strong> any radio with a shortwave (SW) band and its telescopic antenna is enough to start; a few meters of wire out a window helps a lot. No license is needed to listen. No radio? <a style=\"" + lk + "\" href=\"/listen-online/\">Listen to shortwave radio online</a> through a free web receiver.</p>"
+    + "<p style=\"" + fs1 + ";margin-bottom:.8rem\"><strong>When to listen:</strong> the lower <a style=\"" + lk + "\" href=\"/bands/\">shortwave bands</a> (49 m, 41 m, 31 m) are best after dark; the higher bands (25 m, 19 m, 16 m) in daylight. Schedules are in UTC. Start with the <a style=\"" + lk + "\" href=\"/shortwave-listening-guide/\">beginner's guide</a>, browse all <a style=\"" + lk + "\" href=\"/stations/\">shortwave radio stations</a>, or pick a radio from our <a style=\"" + lk + "\" href=\"/best-shortwave-radios-for-beginners/\">best shortwave radios for beginners</a>.</p>"
+    + "<h2 style=\"" + h2s + "\">What is ShortwaveHQ?</h2>"
     + "<p style=\"" + fs1 + ";margin-bottom:.8rem\">ShortwaveHQ is a free, independent shortwave radio schedule search and directory. It lists <strong>" + allStn.length + " stations</strong> broadcasting on <strong>" + allFreq.length + " frequencies</strong> in the <strong>" + esc(SEASON.label) + "</strong> season (" + esc(String(SEASON.valid).replace(/^Valid /, "valid ")) + "), built from the public EIBI broadcast schedule and refreshed daily. Every schedule time is in UTC. Search by frequency, station, language or target region, check who is on the air right now, and open any broadcast on a free online receiver (WebSDR or KiwiSDR) without owning a radio.</p>"
     + "<p style=\"" + fs1 + ";margin-bottom:.8rem\">Schedules show what stations plan to transmit. Actual reception depends on your location, the time of day and current propagation, and stations can change plans without notice, so treat the data as a guide and verify against each station’s own announcements.</p>";
   if (oa.rows.length) {
