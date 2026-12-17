@@ -403,9 +403,21 @@ function fitTitle(t) {
   if (t.length > 70 && / \| ShortwaveHQ$/.test(t)) t = t.replace(/ \| ShortwaveHQ$/, "");
   return t;
 }
+// Keep meta descriptions within ~160 characters: drop trailing sentences first,
+// then cut at a word boundary only if one sentence is still too long.
+function fitDesc(d) {
+  d = String(d || "").replace(/\s+/g, " ").trim();
+  if (d.length <= 160) return d;
+  var parts = d.split(/(?<=[.!?])\s+(?=[A-Z0-9\u201c"])/), out = "";
+  for (var i = 0; i < parts.length; i++) { var t = out ? out + " " + parts[i] : parts[i]; if (t.length > 160) break; out = t; }
+  if (out.length >= 70) return out;
+  var cut = d.slice(0, 158); cut = cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:\u2014-]+$/, "");
+  return cut + "\u2026";
+}
 function shell(opts) {
   // opts: title, desc, canonical, h1, kicker, bodyHtml, breadcrumbs [[name,url],...]
   opts.title = fitTitle(opts.title);
+  opts.desc = fitDesc(opts.desc);
   var bc = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [] };
   for (var i = 0; i < opts.breadcrumbs.length; i++) {
     bc.itemListElement.push({ "@type": "ListItem", "position": i + 1, "name": opts.breadcrumbs[i][0], "item": SITE + opts.breadcrumbs[i][1] });
@@ -1511,7 +1523,7 @@ try {
     var titleName = C.slug === "uk" ? "the UK" : C.name;
     write(C.slug + "/index.html", shell({
       title: "Shortwave Radio in " + (C.slug === "uk" ? "the UK" : C.name) + ": Stations You Can Hear Tonight (" + BUILD_NOW.getUTCFullYear() + ") | ShortwaveHQ",
-      desc: "Shortwave radio stations you can hear in " + titleName + " tonight, in " + (C.slug === "india" ? "IST" : C.tz.replace(/ \(.*\)/, "")) + " local time: " + topEv + " and more. English broadcasts, frequencies and transmitters. Updated daily.",
+      desc: (function () { var tz = C.slug === "india" ? "IST" : C.tz.replace(/ \(.*\)/, ""); for (var k = 3; k >= 1; k--) { var t = "Shortwave stations to hear in " + titleName + " tonight (" + tz + "): " + evPicks.slice(0, k).map(function (x) { return x.stn + " on " + x.khz + " kHz"; }).join(", ") + " and more. Updated daily."; if (t.length <= 160 || k === 1) return t; } })(),
       canonical: "/" + C.slug + "/", kicker: "Listening Guide · " + C.short + " · Updated daily",
       h1: "Shortwave radio in <span style=\"color:#c0392b\">" + (C.slug === "uk" ? "the UK" : C.name) + "</span>: what you can hear tonight",
       bodyHtml: b,
