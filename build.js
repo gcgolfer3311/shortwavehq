@@ -2281,6 +2281,17 @@ var AM_LOGGED = { "KNBR": 673, "KSL": 525, "KOKC": 814 }; // from our own A330 t
 var AMDB = (function () {
   try { var d = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "am_stations.json"), "utf8")); return d && d.stations && d.stations.length > 3000 ? d : null; } catch (e) { return null; }
 })();
+// Newer station changes from IRCA's DX Monitor (data/am_changes.json): drop cancelled licenses, flag silent stations, apply moves
+var AM_CHG = (function () { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "data", "am_changes.json"), "utf8")); } catch (e) { return null; } })();
+var AM_SILENT = {}, AM_CHG_LOG = { removed: [], silent: [], moved: [] };
+if (AMDB && AM_CHG) {
+  var cx = {}; (AM_CHG.cancelled || []).forEach(function (c) { cx[c[0] + "|" + c[1]] = c[2]; });
+  AMDB.stations = AMDB.stations.filter(function (r) { var k = r[1] + "|" + r[2]; if (cx[k]) { AM_CHG_LOG.removed.push([r[1], r[2], r[3], r[4], cx[k]]); return false; } return true; });
+  (AM_CHG.moved || []).forEach(function (m) { AMDB.stations.forEach(function (r) { if (r[1] === m[0] && r[2] === m[1]) { r[2] = m[2]; AM_CHG_LOG.moved.push([r[1], m[1], m[2], r[3], r[4]]); } }); });
+  (AM_CHG.silent || []).forEach(function (q) { AMDB.stations.forEach(function (r) { if (r[1] === q[0] && r[2] === q[1]) { AM_SILENT[r[1] + "|" + r[2]] = q[2]; AM_CHG_LOG.silent.push([r[1], r[2], r[3], r[4], q[2]]); } }); });
+}
+var AM_CHG_SRC = AM_CHG ? "<p style=\"font-size:.8rem\">* Station changes newer than the FCC data (cancelled licenses, silent stations, moves) come from the <a href=\"https://www.ircaonline.org\" target=\"_blank\" rel=\"noopener\">International Radio Club of America</a>'s DX Monitor. See <a href=\"/am/station-changes/\">AM station changes</a>.</p>" : "";
+function amNote(r) { var n = AM_SILENT[r[1] + "|" + r[2]]; return n ? " <span title=\"Reported in IRCA DX Monitor\" style=\"font-size:.72rem;color:#f0a35e;white-space:nowrap\">" + esc(n) + "*</span>" : ""; }
 // Canadian AM stations (ISED Broadcasting Database, operational records only); see tools/import_ised_am.py
 var AMCA = (function () {
   try { var d = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "am_stations_ca.json"), "utf8")); return d && d.stations && d.stations.length > 100 ? d : null; } catch (e) { return null; }
@@ -2330,7 +2341,7 @@ if (AMDB) (function () {
   });
   b += "<h2>Alaska Class A stations</h2><p>Alaska's Class A stations run lower power on many of the same channels. For DXers in the western US and Canada they are a real challenge on winter nights.</p><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th></tr></thead><tbody>"
     + AM_ALASKA.map(function (r) { return "<tr><td>" + r[0] + " kHz</td><td><strong>" + r[1] + "</strong></td><td>" + esc(r[2]) + ", AK</td></tr>"; }).join("") + "</tbody></table>"
-    + (AMCA ? (function () { var CA = AMCA.stations.filter(function (r) { return r[9] === "A"; }).sort(function (a, b) { return a[2] - b[2]; }); return "<h2>Canadian Class A stations (" + CA.length + ")</h2><p>Canada has its own clear-channel stations, many of them easy catches in the northern US after dark. From ISED Canada's operational records; see all <a href=\"/am/canada/\">AM stations in Canada</a>.</p><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th></tr></thead><tbody>" + CA.map(function (r) { return "<tr><td>" + r[2] + " kHz</td><td><strong>" + esc(r[1]) + "</strong></td><td>" + esc(r[3]) + ", " + r[4] + "</td></tr>"; }).join("") + "</tbody></table>"; })() : "")
+    + (AMCA ? (function () { var CA = AMCA.stations.filter(function (r) { return r[9] === "A"; }).sort(function (a, b) { return a[2] - b[2]; }); return "<h2>Canadian Class A stations (" + CA.length + ")</h2><p>Canada has its own clear-channel stations, many of them easy catches in the northern US after dark. From ISED Canada's operational records; see all <a href=\"/am/canada/\">AM stations in Canada</a>.</p><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th></tr></thead><tbody>" + CA.map(function (r) { return "<tr><td>" + r[2] + " kHz</td><td><strong>" + esc(r[1]) + "</strong>" + amNote(r) + "</td><td>" + esc(r[3]) + ", " + r[4] + "</td></tr>"; }).join("") + "</tbody></table>"; })() : "")
     + "<h2>How to log clear-channel stations</h2><ul style=\"margin:0 0 1rem 1.2rem;line-height:1.75\">"
     + "<li><strong>Start after sunset at your location</strong> and keep going after midnight. Winter nights give the longest range.</li>"
     + "<li><strong>Listen for the ID at the top of the hour.</strong> US stations must identify near the top of each hour, which is the easiest time to confirm a catch.</li>"
@@ -2407,6 +2418,7 @@ if (AMDB) (function () {
     + "<a href=\"/am/best-radio-for-am-dx/\"><strong>Best Radios for AM DX</strong><span>Sync AM, narrow filters, tested picks</span></a>"
     + (AMDB ? "<a href=\"/am/stations/\"><strong>AM Stations Near Me</strong><span>Search " + AMDB.stations.length.toLocaleString("en-US") + " US AM stations by ZIP code and distance</span></a>" : "")
     + "<a href=\"/am-radio-dx-guide/\"><strong>What Is AM Radio DXing?</strong><span>The beginner guide, with our real log</span></a>"
+    + "<a href=\"/am/station-changes/\"><strong>AM Station Changes</strong><span>Cancelled, silent and moved stations</span></a>"
     + "<a href=\"#clubs\"><strong>AM DX Clubs</strong><span>Learn from experienced DXers, starting with IRCA</span></a>"
     + "<a href=\"/listening-guides/\"><strong>Regional Listening Guides</strong><span>When and what to hear from your part of the US</span></a>"
     + (AMCA ? "<a href=\"/am/canada/\"><strong>AM Stations in Canada</strong><span>" + AMCA.stations.length + " Canadian stations by province</span></a>" : "")
@@ -2436,6 +2448,12 @@ if (AMDB) (function () {
     + gearBox("Our AM DX radio picks", "Each of these covers the full AM band. For distant stations at night, add an <a href=\"/am/loop-antennas/\">indoor loop antenna</a>.", 0, true)
     + "<h2 id=\"clubs\">Clubs for AM DXers</h2><p>The fastest way to get better at AM DX is to learn from people who have been doing it for decades. Clubs share bulletins, logs, station lists and tips from experienced listeners.</p>"
     + ircaCard(false)
+    + "<h3>Free IRCA resources for every AM DXer</h3><p>IRCA makes these available to everyone, members or not:</p><ul style=\"margin:0 0 1rem 1.2rem;line-height:1.75\">"
+    + "<li><a href=\"https://www.ircaonline.org/editor_upload/File/reprints/irca-reprint-index.pdf\" target=\"_blank\" rel=\"noopener\">IRCA Reprints archive</a>: decades of DX Monitor articles on antennas, receivers, propagation and DX technique.</li>"
+    + "<li><a href=\"https://www.ircaonline.org/editor_upload/File/2025-26_IRCA_Mexican_Log.pdf\" target=\"_blank\" rel=\"noopener\">IRCA Mexican Log (2025-26)</a>: every AM station in Mexico by frequency, with power, schedules and transmitter sites.</li>"
+    + "<li><a href=\"http://www.ircaonline.org/editor_upload/File/TIS_2024.pdf\" target=\"_blank\" rel=\"noopener\">IRCA TIS/HAR List</a>: US and Canadian travelers' information stations.</li>"
+    + "<li><a href=\"https://misc.kg4lac.com/irca/\" target=\"_blank\" rel=\"noopener\">IRCA Slogans List</a>: over 4,600 US and Canadian station slogans, a big help when an ID is unclear.</li></ul>"
+    + "<p>IRCA also publishes the DX Monitor bulletin for members (weekly October through March), which is where our <a href=\"/am/station-changes/\">AM station changes</a> come from.</p>"
     + "<p>The <a href=\"https://nationalradioclub.org\" target=\"_blank\" rel=\"noopener\">National Radio Club (NRC)</a> is another long-running North American club for AM DXers.</p>";
   var f = [
     ["What is MW DXing?", "MW (medium wave) DXing is the same as AM DXing: tuning the AM broadcast band, 530–1700 kHz, for distant stations, mostly at night when skywave lets signals travel hundreds or thousands of miles."],
@@ -2484,7 +2502,7 @@ var AM_CITY_LIST = (function () {
 if (AMDB) (function () {
   var S = AMDB.stations;
   // compact client data: [call,freq,city,st,lat,lon,dayKW,nightKW,cls]
-  write("am/data/stations.json", JSON.stringify(AM_ALL.map(function (r) { return [r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]]; })));
+  write("am/data/stations.json", JSON.stringify(AM_ALL.map(function (r) { var n = AM_SILENT[r[1] + "|" + r[2]]; return n ? [r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], n] : [r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]]; })));
   var Z = {};
   try { Z = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us_zips.json"), "utf8")).zips || {}; } catch (e) { Z = {}; }
   var shards = {};
@@ -2498,7 +2516,7 @@ if (AMDB) (function () {
     .sort(function (a, b) { return AM_ST_NAMES[a] < AM_ST_NAMES[b] ? -1 : 1; });
   var stSlug = {}; states.forEach(function (st) { stSlug[st] = slug(AM_ST_NAMES[st]); });
   var total = S.length, nightOn = S.filter(function (r) { return r[8] > 0; }).length;
-  var src = "<p style=\"font-size:.85rem\">Station data: licensed US AM stations from the <a href=\"https://www.fcc.gov/media/radio/am-query\" target=\"_blank\" rel=\"noopener\">FCC AM Query</a>, retrieved " + esc(AMDB.retrieved) + ". Power is the licensed day and night power; many stations also use directional antennas, so coverage is not a simple circle.</p>";
+  var src = "<p style=\"font-size:.85rem\">Station data: licensed US AM stations from the <a href=\"https://www.fcc.gov/media/radio/am-query\" target=\"_blank\" rel=\"noopener\">FCC AM Query</a>, retrieved " + esc(AMDB.retrieved) + ". Power is the licensed day and night power; many stations also use directional antennas, so coverage is not a simple circle.</p>" + AM_CHG_SRC;
 
   // Finder page
   var stLinks = "<div class=\"grid\">" + states.map(function (st) { return "<a href=\"/am/stations/" + stSlug[st] + "/\">" + esc(AM_ST_NAMES[st]) + "<span>" + byState[st].length + " AM stations</span></a>"; }).join("") + "</div>";
@@ -2523,7 +2541,7 @@ if (AMDB) (function () {
     + "if(!out.length){msg('No AM stations '+(M==='night'?'on the air at night ':'')+'within '+R+' miles of '+e(label)+'. Try a larger distance.');return}"
     + "var h='<p style=\"font-size:.92rem\"><strong>'+out.length+' AM station'+(out.length===1?'':'s')+'</strong> within '+R.toLocaleString()+' miles of '+e(label)+(M==='night'?' licensed to broadcast at night':' licensed to broadcast in the daytime')+'. Sort by: <a href=\"#\" data-s=\"dist\">distance</a> · <a href=\"#\" data-s=\"freq\">frequency</a></p>';"
     + "h+='<div style=\"overflow-x:auto\"><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th><th>Distance</th><th>'+(M==='night'?'Night':'Day')+' power</th><th>Class</th><th></th></tr></thead><tbody>';"
-    + "var n=Math.min(out.length,1500);for(var j=0;j<n;j++){var s=out[j][0];h+='<tr><td><a href=\"/am/frequency/'+s[1]+'-khz/\">'+s[1]+' kHz</a></td><td><strong>'+e(s[0])+'</strong></td><td>'+e(s[2])+', '+s[3]+'</td><td>'+Math.round(out[j][1])+' mi</td><td>'+kw(out[j][2])+'</td><td>'+(s[8]==='A'?'<a href=\"/am/clear-channel-stations/\">A (clear channel)</a>':e(s[8]))+'</td><td><button type=\"button\" data-lg=\"'+e([s[0],s[1],s[2],s[3],Math.round(out[j][1])].join('|'))+'\" style=\"font:600 .62rem IBM Plex Mono,monospace;background:transparent;color:#66d98f;border:1px solid #2f6b3f;border-radius:4px;padding:4px 8px;cursor:pointer;white-space:nowrap\">+ Log</button></td></tr>'}"
+    + "var n=Math.min(out.length,1500);for(var j=0;j<n;j++){var s=out[j][0];h+='<tr><td><a href=\"/am/frequency/'+s[1]+'-khz/\">'+s[1]+' kHz</a></td><td><strong>'+e(s[0])+'</strong>'+(s[9]?' <span style=\"font-size:.72rem;color:#f0a35e\">'+e(s[9])+'*</span>':'')+'</td><td>'+e(s[2])+', '+s[3]+'</td><td>'+Math.round(out[j][1])+' mi</td><td>'+kw(out[j][2])+'</td><td>'+(s[8]==='A'?'<a href=\"/am/clear-channel-stations/\">A (clear channel)</a>':e(s[8]))+'</td><td><button type=\"button\" data-lg=\"'+e([s[0],s[1],s[2],s[3],Math.round(out[j][1])].join('|'))+'\" style=\"font:600 .62rem IBM Plex Mono,monospace;background:transparent;color:#66d98f;border:1px solid #2f6b3f;border-radius:4px;padding:4px 8px;cursor:pointer;white-space:nowrap\">+ Log</button></td></tr>'}"
     + "h+='</tbody></table></div>'+(out.length>n?'<p style=\"font-size:.85rem\">Showing the first '+n+'. Choose a smaller distance to see all of them.</p>':'');$('amout').innerHTML=h;"
     + "var as=$('amout').querySelectorAll('a[data-s]');for(var q=0;q<as.length;q++)as[q].onclick=function(ev){ev.preventDefault();sortBy=this.getAttribute('data-s');run(last[0],last[1],last[2])}"
     + "}).catch(function(){msg('Could not load the station list. Please reload the page and try again.')})}"
@@ -2569,7 +2587,7 @@ if (AMDB) (function () {
       + "<p>To find the AM stations closest to you, including stations in neighboring states, search by ZIP code in the <a href=\"/am/stations/\">AM station finder</a>." + (LISTEN_GUIDE_BY_ST[st] ? " For when to listen and what else you can hear from " + esc(nm) + ", see the <a href=\"" + LISTEN_GUIDE_BY_ST[st].url + "\">" + esc(LISTEN_GUIDE_BY_ST[st].name) + " listening guide</a>." : "") + "</p>"
       + (function () { var cs = AM_CITY_LIST.filter(function (c) { return c.st === st; }); return cs.length ? "<h2>AM stations by city in " + esc(nm) + "</h2><div class=\"tags\">" + cs.map(function (c) { return "<a href=\"" + c.url + "\">" + esc(c.name) + " (" + c.near.length + ")</a>"; }).join("") + "</div>" : ""; })()
       + "<h2>All AM stations in " + esc(nm) + "</h2><div style=\"overflow-x:auto\"><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th><th>Day power</th><th>Night power</th><th>Class</th></tr></thead><tbody>"
-      + L.map(function (r) { return "<tr><td><a href=\"/am/frequency/" + r[2] + "-khz/\">" + r[2] + " kHz</a></td><td><strong>" + esc(r[1]) + "</strong></td><td>" + esc(r[3]) + "</td><td>" + kwTxt(r[7]) + "</td><td>" + kwTxt(r[8]) + "</td><td>" + (r[9] === "A" ? "<a href=\"/am/clear-channel-stations/\">A</a>" : esc(r[9])) + "</td></tr>"; }).join("")
+      + L.map(function (r) { return "<tr><td><a href=\"/am/frequency/" + r[2] + "-khz/\">" + r[2] + " kHz</a></td><td><strong>" + esc(r[1]) + "</strong>" + amNote(r) + "</td><td>" + esc(r[3]) + "</td><td>" + kwTxt(r[7]) + "</td><td>" + kwTxt(r[8]) + "</td><td>" + (r[9] === "A" ? "<a href=\"/am/clear-channel-stations/\">A</a>" : esc(r[9])) + "</td></tr>"; }).join("")
       + "</tbody></table></div><p style=\"font-size:.85rem\">“Off” means the station is not licensed to broadcast at that time. Class A stations are clear-channel stations; Class B are regional, Class C local and Class D mostly daytime or low-power at night.</p>" + gearBox("Hear distant AM stations at night", "Each of these covers the full AM band. For distant stations at night, add an <a href=\"/am/loop-antennas/\">indoor loop antenna</a>.", 0, true) + src;
     var f = [
       ["How many AM radio stations are in " + nm + "?", nm + " has " + L.length + " licensed AM stations in FCC data: " + night + " licensed to broadcast at night" + (dayOnly ? " and " + dayOnly + " daytime-only" : "") + "."],
@@ -2623,7 +2641,7 @@ if (AMDB) (function () {
   var LOCAL_CH = [1230, 1240, 1340, 1400, 1450, 1490];
   var stCnt = {}; S.forEach(function (r) { stCnt[r[4]] = (stCnt[r[4]] || 0) + 1; });
   function stLink(r) { var t = esc(r[3]) + ", " + r[4]; return AM_ST_NAMES[r[4]] && stCnt[r[4]] >= 5 ? "<a href=\"/am/stations/" + stSl(r[4]) + "/\">" + t + "</a>" : t; }
-  var src = "<p style=\"font-size:.85rem\">Station data: licensed US AM stations from the <a href=\"https://www.fcc.gov/media/radio/am-query\" target=\"_blank\" rel=\"noopener\">FCC AM Query</a>, retrieved " + esc(AMDB.retrieved) + ". Power is licensed day and night power; many stations use directional antennas, so coverage is not a simple circle.</p>";
+  var src = "<p style=\"font-size:.85rem\">Station data: licensed US AM stations from the <a href=\"https://www.fcc.gov/media/radio/am-query\" target=\"_blank\" rel=\"noopener\">FCC AM Query</a>, retrieved " + esc(AMDB.retrieved) + ". Power is licensed day and night power; many stations use directional antennas, so coverage is not a simple circle.</p>" + AM_CHG_SRC;
   var amTags = "<h2>Browse More</h2><div class=\"tags\"><a href=\"/am/stations/\">AM Stations Near Me</a><a href=\"/am/frequency/\">AM Frequencies</a><a href=\"/am/stations/cities/\">AM Stations by City</a><a href=\"/am/log/\">My AM Log</a><a href=\"/am-radio-dx-guide/\">What Is AM Radio DXing?</a><a href=\"/am/clear-channel-stations/\">Clear-Channel Stations</a><a href=\"/am/best-radio-for-am-dx/\">Best AM DX Radios</a></div>";
 
   // ── Frequency pages ──
@@ -2640,7 +2658,7 @@ if (AMDB) (function () {
     + "var night=$('amgt').value==='night',L=[];for(var i=0;i<D.length;i++){var s=D[i];if(s[1]!==F)continue;var p=night?s[7]:s[6];if(!(p>0))continue;var m=Math.max(mi(c[0],c[1],s[4],s[5]),5);L.push([s,m,p,p/(m*m)])}"
     + "L.sort(function(a,b){return b[3]-a[3]});if(!L.length){msg('No stations on '+F+' kHz are licensed to broadcast '+(night?'at night':'in the daytime')+'.');return}"
     + "var h='<p style=\"font-size:.9rem\">Most likely first, ranked by licensed '+(night?'night':'day')+' power and distance from ZIP '+e(z)+'. This is a rough guess: antenna patterns and conditions change everything, so confirm with the station ID at the top of the hour.</p><div style=\"overflow-x:auto\"><table><thead><tr><th>#</th><th>Call sign</th><th>City</th><th>Distance</th><th>Power</th><th></th></tr></thead><tbody>';"
-    + "for(var j=0;j<Math.min(L.length,10);j++){var s=L[j][0];h+='<tr><td>'+(j+1)+'</td><td><strong>'+e(s[0])+'</strong></td><td>'+e(s[2])+', '+s[3]+'</td><td>'+Math.round(L[j][1])+' mi</td><td>'+(L[j][2]>=1?+L[j][2].toFixed(1):+L[j][2].toFixed(3))+' kW</td><td><button type=\"button\" data-lg=\"'+e([s[0],s[1],s[2],s[3],Math.round(L[j][1])].join('|'))+'\" style=\"font:600 .62rem IBM Plex Mono,monospace;background:transparent;color:#66d98f;border:1px solid #2f6b3f;border-radius:4px;padding:4px 8px;cursor:pointer\">+ Log</button></td></tr>'}"
+    + "for(var j=0;j<Math.min(L.length,10);j++){var s=L[j][0];h+='<tr><td>'+(j+1)+'</td><td><strong>'+e(s[0])+'</strong>'+(s[9]?' <span style=\"font-size:.72rem;color:#f0a35e\">'+e(s[9])+'*</span>':'')+'</td><td>'+e(s[2])+', '+s[3]+'</td><td>'+Math.round(L[j][1])+' mi</td><td>'+(L[j][2]>=1?+L[j][2].toFixed(1):+L[j][2].toFixed(3))+' kW</td><td><button type=\"button\" data-lg=\"'+e([s[0],s[1],s[2],s[3],Math.round(L[j][1])].join('|'))+'\" style=\"font:600 .62rem IBM Plex Mono,monospace;background:transparent;color:#66d98f;border:1px solid #2f6b3f;border-radius:4px;padding:4px 8px;cursor:pointer\">+ Log</button></td></tr>'}"
     + "$('amgout').innerHTML=h+'</tbody></table></div>'}).catch(function(){msg('Could not load station data. Please try again.')})}"
     + "$('amgf').onsubmit=function(){run(($('amgz').value||'').replace(/\\D/g,''));return false};"
     + "try{var z=localStorage.getItem('swhq_amzip');if(z)$('amgz').value=z}catch(x){}"
@@ -2663,10 +2681,10 @@ if (AMDB) (function () {
       + "<form id=\"amgf\" style=\"display:flex;flex-wrap:wrap;gap:.5rem\"><input id=\"amgz\" inputmode=\"numeric\" maxlength=\"5\" placeholder=\"ZIP code\" aria-label=\"ZIP code\" style=\"font-size:1rem;padding:9px;width:8rem;background:#111418;color:#ece6dc;border:1px solid #3a4252;border-radius:4px\"><select id=\"amgt\" aria-label=\"Time of day\" style=\"font-size:1rem;padding:9px;background:#111418;color:#ece6dc;border:1px solid #3a4252;border-radius:4px\"><option value=\"night\">Night</option><option value=\"day\">Daytime</option></select><button class=\"cta\" type=\"submit\" style=\"border:0;cursor:pointer;margin:0\">Find likely stations</button></form><div id=\"amgout\"></div></div>"
       + note
       + "<h2>All stations on " + f + " kHz</h2><div style=\"overflow-x:auto\"><table><thead><tr><th>Call sign</th><th>City</th><th>Day</th><th>Night</th><th>Class</th></tr></thead><tbody>"
-      + L.map(function (r) { return "<tr><td><strong>" + esc(r[1]) + "</strong></td><td>" + stLink(r) + "</td><td>" + kwT(r[7]) + "</td><td>" + kwT(r[8]) + "</td><td>" + (r[9] === "A" ? "<a href=\"/am/clear-channel-stations/\">A</a>" : esc(r[9])) + "</td></tr>"; }).join("")
+      + L.map(function (r) { return "<tr><td><strong>" + esc(r[1]) + "</strong>" + amNote(r) + "</td><td>" + stLink(r) + "</td><td>" + kwT(r[7]) + "</td><td>" + kwT(r[8]) + "</td><td>" + (r[9] === "A" ? "<a href=\"/am/clear-channel-stations/\">A</a>" : esc(r[9])) + "</td></tr>"; }).join("")
       + "</tbody></table></div>"
       + (CAf.length ? "<h2>Canadian stations on " + f + " kHz</h2><p>" + CAf.length + " Canadian AM station" + (CAf.length === 1 ? " is" : "s are") + " listed as operational on this channel. They are included in the ZIP tool above.</p><div style=\"overflow-x:auto\"><table><thead><tr><th>Call sign</th><th>City</th><th>Day</th><th>Night</th><th>Class</th></tr></thead><tbody>"
-        + CAf.map(function (r) { return "<tr><td><strong>" + esc(r[1]) + "</strong></td><td>" + esc(r[3]) + ", " + r[4] + "</td><td>" + kwT(r[7]) + "</td><td>" + kwT(r[8]) + "</td><td>" + (r[9] ? esc(r[9]) : "\u2014") + "</td></tr>"; }).join("") + "</tbody></table></div>" : "")
+        + CAf.map(function (r) { return "<tr><td><strong>" + esc(r[1]) + "</strong>" + amNote(r) + "</td><td>" + esc(r[3]) + ", " + r[4] + "</td><td>" + kwT(r[7]) + "</td><td>" + kwT(r[8]) + "</td><td>" + (r[9] ? esc(r[9]) : "\u2014") + "</td></tr>"; }).join("") + "</tbody></table></div>" : "")
       + "<p style=\"font-size:.85rem\">Nearby channels: " + (freqs.indexOf(f) > 0 ? "<a href=\"/am/frequency/" + freqs[freqs.indexOf(f) - 1] + "-khz/\">\u2190 " + freqs[freqs.indexOf(f) - 1] + " kHz</a>" : "") + (freqs.indexOf(f) < freqs.length - 1 ? " \u00b7 <a href=\"/am/frequency/" + freqs[freqs.indexOf(f) + 1] + "-khz/\">" + freqs[freqs.indexOf(f) + 1] + " kHz \u2192</a>" : "") + " \u00b7 <a href=\"/am/frequency/\">All AM frequencies</a></p>" + src + (CAf.length ? CA_SRC : "");
     var fq = [
       ["What station is " + f + " AM?", qa],
@@ -2715,10 +2733,10 @@ if (AMDB) (function () {
       + "<p>Want the list from your exact location? <a href=\"/am/stations/?lat=" + lat + "&lon=" + lon + "&label=" + encodeURIComponent(nm) + "&mi=100\">Search around " + esc(nm) + "</a> or by ZIP code in the <a href=\"/am/stations/\">AM station finder</a>.</p>"
       + sunBox + AM_SUN_JS
       + "<h2>AM stations within 50 miles of " + esc(nm) + "</h2><div style=\"overflow-x:auto\"><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th><th>Distance</th><th>Day</th><th>Night</th></tr></thead><tbody>"
-      + near.map(function (x) { var r = x[0]; return "<tr><td><a href=\"/am/frequency/" + r[2] + "-khz/\">" + r[2] + " kHz</a></td><td><strong>" + esc(r[1]) + "</strong></td><td>" + esc(r[3]) + ", " + r[4] + "</td><td>" + Math.round(x[1]) + " mi</td><td>" + kwT(r[7]) + "</td><td>" + kwT(r[8]) + "</td></tr>"; }).join("")
+      + near.map(function (x) { var r = x[0]; return "<tr><td><a href=\"/am/frequency/" + r[2] + "-khz/\">" + r[2] + " kHz</a></td><td><strong>" + esc(r[1]) + "</strong>" + amNote(r) + "</td><td>" + esc(r[3]) + ", " + r[4] + "</td><td>" + Math.round(x[1]) + " mi</td><td>" + kwT(r[7]) + "</td><td>" + kwT(r[8]) + "</td></tr>"; }).join("")
       + "</tbody></table></div>"
       + (dx.length ? "<h2>Distant clear-channel stations to try at night</h2><p>After dark, these clear-channel (Class A) stations, the most protected AM signals, can often be heard from " + esc(name) + ". Try them on a radio with a good ferrite antenna or an <a href=\"/am/loop-antennas/\">indoor loop</a>.</p><div style=\"overflow-x:auto\"><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th><th>Distance</th></tr></thead><tbody>"
-        + dx.map(function (x) { var r = x[0]; return "<tr><td><a href=\"/am/frequency/" + r[2] + "-khz/\">" + r[2] + " kHz</a></td><td><strong>" + esc(r[1]) + "</strong></td><td>" + esc(r[3]) + ", " + r[4] + "</td><td>" + Math.round(x[1]) + " mi</td></tr>"; }).join("") + "</tbody></table></div>" : "")
+        + dx.map(function (x) { var r = x[0]; return "<tr><td><a href=\"/am/frequency/" + r[2] + "-khz/\">" + r[2] + " kHz</a></td><td><strong>" + esc(r[1]) + "</strong>" + amNote(r) + "</td><td>" + esc(r[3]) + ", " + r[4] + "</td><td>" + Math.round(x[1]) + " mi</td></tr>"; }).join("") + "</tbody></table></div>" : "")
       + gearBox("Radios for AM listening", "Each of these covers the full AM band. For distant stations at night, add an <a href=\"/am/loop-antennas/\">indoor loop antenna</a>.", 0, true)
       + src + (hasCA || dx.some(function (x) { return CA_PROV[x[0][4]]; }) ? CA_SRC : "") + "<p style=\"font-size:.75rem\">City location: GeoNames (CC BY 4.0). Distances are measured from the city center.</p>";
     var fq = [
@@ -2776,7 +2794,7 @@ if (AMDB) (function () {
 if (AMDB) (function () {
   var S = AMDB.stations; // [fac,call,freq,city,st,lat,lon,day,night,cls,nce]
   var n = function (x) { return x.toLocaleString("en-US"); };
-  var src = "<p style=\"font-size:.85rem\">Station counts: licensed US AM stations from the <a href=\"https://www.fcc.gov/media/radio/am-query\" target=\"_blank\" rel=\"noopener\">FCC AM Query</a>, retrieved " + esc(AMDB.retrieved) + ".</p>";
+  var src = "<p style=\"font-size:.85rem\">Station counts: licensed US AM stations from the <a href=\"https://www.fcc.gov/media/radio/am-query\" target=\"_blank\" rel=\"noopener\">FCC AM Query</a>, retrieved " + esc(AMDB.retrieved) + ".</p>" + AM_CHG_SRC;
   function art(o) {
     var b = "<p style=\"" + AM_QA + "\"><strong>Quick answer:</strong> " + o.qa + "</p>" + o.body + src + seoFaqHtml(o.faq) + seoFaqLd(o.faq) + AM_TAGS;
     write(o.url.slice(1) + "index.html", shell({ title: o.title, desc: o.desc, canonical: o.url, kicker: "AM DXing · " + o.kick, h1: o.h1, bodyHtml: b, breadcrumbs: amCrumbs(o.crumb, o.url) }));
@@ -2911,7 +2929,7 @@ if (AMDB && AMCA) (function () {
   var tags = "<h2>Browse More</h2><div class=\"tags\"><a href=\"/am/stations/\">AM Stations Near Me</a><a href=\"/am/frequency/\">AM Frequencies</a><a href=\"/am/clear-channel-stations/\">Clear-Channel Stations</a><a href=\"/am-radio-dx-guide/\">What Is AM Radio DXing?</a><a href=\"/am/log/\">My AM Log</a><a href=\"/canada/\">Shortwave in Canada</a></div>";
   function table(L, showProv) {
     return "<div style=\"overflow-x:auto\"><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th><th>Day</th><th>Night</th><th>Class</th></tr></thead><tbody>"
-      + L.map(function (r) { return "<tr><td>" + (usF[r[2]] ? "<a href=\"/am/frequency/" + r[2] + "-khz/\">" + r[2] + " kHz</a>" : r[2] + " kHz") + "</td><td><strong>" + esc(r[1]) + "</strong></td><td>" + esc(r[3]) + (showProv ? ", " + r[4] : "") + "</td><td>" + kwT(r[7]) + "</td><td>" + kwT(r[8]) + "</td><td>" + clsT(r[9]) + "</td></tr>"; }).join("")
+      + L.map(function (r) { return "<tr><td>" + (usF[r[2]] ? "<a href=\"/am/frequency/" + r[2] + "-khz/\">" + r[2] + " kHz</a>" : r[2] + " kHz") + "</td><td><strong>" + esc(r[1]) + "</strong>" + amNote(r) + "</td><td>" + esc(r[3]) + (showProv ? ", " + r[4] : "") + "</td><td>" + kwT(r[7]) + "</td><td>" + kwT(r[8]) + "</td><td>" + clsT(r[9]) + "</td></tr>"; }).join("")
       + "</tbody></table></div>";
   }
   var note = "<p style=\"font-size:.85rem\">Class A stations are clear-channel stations; B regional; C local; LP low-power relay transmitters, mostly CBC/Radio-Canada in small and northern communities. Canada has moved many stations from AM to FM, so this list is much shorter than it once was. Government records can lag a recent closure or call-sign change, so confirm a catch by its on-air ID.</p>";
@@ -2952,6 +2970,29 @@ if (AMDB && AMCA) (function () {
     urls.push(url);
   });
   console.log("AM Canada: " + C.length + " stations, " + pageP.length + " province pages");
+})();
+
+// 7b) AM station changes page: what the build changed versus the FCC snapshot, credited to IRCA DX Monitor
+if (AMDB && AM_CHG) (function () {
+  function row(a) { return "<tr>" + a.map(function (x) { return "<td>" + x + "</td>"; }).join("") + "</tr>"; }
+  var L = AM_CHG_LOG;
+  var b = "<p style=\"" + AM_QA + "\"><strong>Quick answer:</strong> The FCC station list we use was retrieved " + esc(AMDB.retrieved) + ". Since then, " + L.removed.length + " AM licenses have been reported cancelled, " + L.silent.length + " stations reported silent and " + L.moved.length + " reported on a new frequency. We apply these changes across the AM section until the next FCC refresh catches up. Source: " + esc(AM_CHG.source) + ".</p>"
+    + "<h2>Cancelled licenses (removed from our lists)</h2><div style=\"overflow-x:auto\"><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th><th>Reported cancelled</th></tr></thead><tbody>"
+    + L.removed.sort(function (a, b) { return a[1] - b[1]; }).map(function (r) { return row([r[1] + " kHz", "<strong>" + esc(r[0]) + "</strong>", esc(r[2]) + ", " + r[3], esc(r[4])]); }).join("") + "</tbody></table></div>"
+    + "<h2>Silent stations (still licensed, reported off the air)</h2><div style=\"overflow-x:auto\"><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th><th>Status</th></tr></thead><tbody>"
+    + L.silent.sort(function (a, b) { return a[1] - b[1]; }).map(function (r) { return row(["<a href=\"/am/frequency/" + r[1] + "-khz/\">" + r[1] + " kHz</a>", "<strong>" + esc(r[0]) + "</strong>", esc(r[2]) + ", " + r[3], esc(r[4])]); }).join("") + "</tbody></table></div>"
+    + (L.moved.length ? "<h2>Frequency changes</h2><div style=\"overflow-x:auto\"><table><thead><tr><th>Call sign</th><th>City</th><th>Was</th><th>Now</th></tr></thead><tbody>" + L.moved.map(function (r) { return row(["<strong>" + esc(r[0]) + "</strong>", esc(r[3]) + ", " + r[4], r[1] + " kHz", "<a href=\"/am/frequency/" + r[2] + "-khz/\">" + r[2] + " kHz</a>"]); }).join("") + "</tbody></table></div>" : "")
+    + "<p>Silent stations stay in the finder and frequency pages with a note, because a silent station can return at any time. A silent frequency is also a chance to hear a distant station that is normally covered up.</p>"
+    + "<h2>Where this comes from</h2><p>These reports are from the <a href=\"" + AM_CHG.source_url + "\" target=\"_blank\" rel=\"noopener\">DX Monitor</a>, the weekly bulletin of the <a href=\"https://www.ircaonline.org\" target=\"_blank\" rel=\"noopener\">International Radio Club of America</a>, whose members track station changes as they happen. Spotted a change we missed? <a href=\"/corrections/\">Tell us</a>.</p>"
+    + ircaCard(true) + AM_TAGS;
+  write("am/station-changes/index.html", shell({
+    title: "AM Station Changes: Cancelled, Silent and Moved Stations",
+    desc: "Recent US AM station changes: cancelled licenses, stations reported silent and frequency moves, newer than the FCC data. From IRCA's DX Monitor.",
+    canonical: "/am/station-changes/", kicker: "AM DXing \u00b7 Station Changes", h1: "AM Station <span style=\"color:#c0392b\">Changes</span>", bodyHtml: b,
+    breadcrumbs: [["Home", "/"], ["AM DXing", "/am/"], ["Station Changes", "/am/station-changes/"]]
+  }));
+  urls.push("/am/station-changes/");
+  console.log("AM changes: removed " + L.removed.length + ", silent " + L.silent.length + ", moved " + L.moved.length);
 })();
 
 // 8) Regional US listening guides (/listening-guides/<region>/): rebuilt nightly from the live schedule + FCC/ISED AM data
@@ -3047,7 +3088,7 @@ if (AMDB) (function () {
       + "<p>For your exact spot, open the <a href=\"/?page=propagation\">Propagation page</a> and tap <strong>Use my exact location</strong>: the band conditions and the live gray line map will use your location.</p>"
       + "<h2>AM (medium wave) DX from " + esc(G.short) + "</h2><p>" + G.mw + "</p>"
       + "<p>Clear-channel (Class A) stations within 1,000 miles of " + esc(c[0]) + ", the easiest distant AM catches after dark:</p><div style=\"overflow-x:auto\"><table><thead><tr><th>Frequency</th><th>Station</th><th>City</th><th>Distance</th></tr></thead><tbody>"
-      + amA.map(function (x) { var r = x[0], us = AM_ST_NAMES[r[4]]; return "<tr><td><a href=\"/am/frequency/" + r[2] + "-khz/\">" + r[2] + " kHz</a></td><td><strong>" + esc(r[1]) + "</strong></td><td>" + esc(r[3]) + ", " + r[4] + "</td><td>" + Math.round(x[1]) + " mi</td></tr>"; }).join("") + "</tbody></table></div>"
+      + amA.map(function (x) { var r = x[0], us = AM_ST_NAMES[r[4]]; return "<tr><td><a href=\"/am/frequency/" + r[2] + "-khz/\">" + r[2] + " kHz</a></td><td><strong>" + esc(r[1]) + "</strong>" + amNote(r) + "</td><td>" + esc(r[3]) + ", " + r[4] + "</td><td>" + Math.round(x[1]) + " mi</td></tr>"; }).join("") + "</tbody></table></div>"
       + (cities.length ? "<p>Local AM station lists with tonight's sunset times: " + cities.map(function (x) { return "<a href=\"" + x.url + "\">" + esc(x.name) + ", " + x.st + "</a>"; }).join(" \u00b7 ") + ".</p>" : "")
       + "<h2>Noise, weather and season</h2><p>" + G.noise + "</p><ul>"
       + "<li><strong>Find household noise first:</strong> with a battery radio on a quiet frequency, switch breakers off one at a time until the noise drops.</li>"

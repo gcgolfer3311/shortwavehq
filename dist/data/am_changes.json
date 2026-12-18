@@ -1,0 +1,15 @@
+{
+  "_note": "Station changes reported in IRCA's DX Monitor that are newer than the FCC/ISED snapshot. Applied at build time: cancelled licenses are removed, silent stations are flagged, moves change frequency. Remove entries once the official data catches up (check at each FCC refresh).",
+  "source": "IRCA DX Monitor, Vol. 64 No. 17 (Dec 19 2026)",
+  "source_url": "https://www.ircaonline.org/editor_upload/File/webby/Vol_64_No_17.pdf",
+  "cancelled": [
+    ["KRLW", 1320, "2026-12-03"], ["WESR", 1330, "2026-12-03"], ["WJSM", 1110, "2026-12-03"], ["WQKR", 1270, "2026-12-03"],
+    ["WDMG", 860, "2026-12-04"], ["WLLL", 930, "2026-12-07"], ["KNBY", 1280, "2026-12-09"], ["KOSE", 860, "2026-12-09"], ["WNAM", 1280, "2026-12-09"]
+  ],
+  "silent": [
+    ["KQBU", 920, "Silent (site loss)"], ["KWYS", 920, "Silent (transmitter failure)"], ["KLXR", 1230, "Silent (transmitter failure)"],
+    ["WITO", 1230, "Silent (financial)"], ["KRAL", 1240, "Silent (financial)"], ["WSKI", 1240, "Silent (equipment failure)"],
+    ["KZNB", 1490, "Silent (site loss)"], ["KXNT", 840, "Reported silent"], ["KKGK", 1340, "Reported silent"]
+  ],
+  "moved": [["KLAV", 1230, 1240]]
+}
