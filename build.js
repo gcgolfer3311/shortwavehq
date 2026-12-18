@@ -2285,6 +2285,8 @@ var AMCA = (function () {
   try { var d = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "am_stations_ca.json"), "utf8")); return d && d.stations && d.stations.length > 100 ? d : null; } catch (e) { return null; }
 })();
 var CA_PROV = { AB: "Alberta", BC: "British Columbia", MB: "Manitoba", NB: "New Brunswick", NL: "Newfoundland and Labrador", NS: "Nova Scotia", NT: "Northwest Territories", NU: "Nunavut", ON: "Ontario", PE: "Prince Edward Island", QC: "Quebec", SK: "Saskatchewan", YT: "Yukon" };
+var LISTEN_GUIDE_BY_ST = (function () { var m = {}, G = { "pacific-northwest": ["Pacific Northwest", "WA OR ID MT"], "southwest-and-california": ["Southwest and California", "CA NV AZ NM UT CO WY"], "texas-and-south-central": ["Texas and South Central", "TX OK LA AR"], "midwest": ["Midwest", "ND SD NE KS MN IA MO WI IL MI IN OH"], "southeast": ["Southeast", "KY TN MS AL GA FL SC NC VA WV"], "northeast": ["Northeast", "PA NY NJ DE MD DC CT RI MA VT NH ME"] };
+  Object.keys(G).forEach(function (k) { G[k][1].split(" ").forEach(function (st) { m[st] = { url: "/listening-guides/" + k + "/", name: G[k][0] }; }); }); return m; })();
 var AM_ALL = AMDB ? AMDB.stations.concat(AMCA ? AMCA.stations : []) : [];
 var CA_SRC = AMCA ? "<p style=\"font-size:.85rem\">Canadian stations: operational AM records from the <a href=\"" + AMCA.source + "\" target=\"_blank\" rel=\"noopener\">ISED Canada Broadcasting Database</a>, retrieved " + esc(AMCA.retrieved) + ". Contains information licensed under the Open Government Licence \u2013 Canada.</p>" : "";
 var AM_ST_NAMES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "Washington, DC", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", PR: "Puerto Rico", VI: "US Virgin Islands", GU: "Guam", MP: "Northern Mariana Islands", AS: "American Samoa" };
@@ -2396,6 +2398,7 @@ if (AMDB) (function () {
     + "<a href=\"/am/best-radio-for-am-dx/\"><strong>Best Radios for AM DX</strong><span>Sync AM, narrow filters, tested picks</span></a>"
     + (AMDB ? "<a href=\"/am/stations/\"><strong>AM Stations Near Me</strong><span>Search " + AMDB.stations.length.toLocaleString("en-US") + " US AM stations by ZIP code and distance</span></a>" : "")
     + "<a href=\"/am-radio-dx-guide/\"><strong>What Is AM Radio DXing?</strong><span>The beginner guide, with our real log</span></a>"
+    + "<a href=\"/listening-guides/\"><strong>Regional Listening Guides</strong><span>When and what to hear from your part of the US</span></a>"
     + (AMCA ? "<a href=\"/am/canada/\"><strong>AM Stations in Canada</strong><span>" + AMCA.stations.length + " Canadian stations by province</span></a>" : "")
     + "<a href=\"/am/clear-channel-stations/\"><strong>Clear-Channel Stations</strong><span>All " + (AM_CLASS_A.length + AM_ALASKA.length) + " US Class A stations by region</span></a>"
     + "<a href=\"/am/loop-antennas/\"><strong>Loop Antennas for AM</strong><span>Peak, null and beat the noise indoors</span></a>"
@@ -2553,7 +2556,7 @@ if (AMDB) (function () {
     var topCities = Object.keys(cityN).sort(function (a, b) { return cityN[b] - cityN[a] || (a < b ? -1 : 1); }).slice(0, 5);
     var bigTxt = big.length ? big.slice(0, 8).map(function (r) { return r[1] + " (" + r[2] + " kHz, " + r[3] + ")"; }).join(", ") + (big.length > 8 ? " and " + (big.length - 8) + " more" : "") : "";
     var b = "<p style=\"" + AM_QA + "\"><strong>Quick answer:</strong> " + esc(nm) + " has " + L.length + " licensed AM radio stations in FCC data. " + night + " are licensed to broadcast at night" + (dayOnly ? " and " + dayOnly + " are daytime-only" : "") + "." + (big.length ? " The most powerful, at 50,000 watts, " + (big.length === 1 ? "is " : "are ") + esc(bigTxt) + "." : "") + " The cities with the most AM stations are " + esc(topCities.join(", ")) + ".</p>"
-      + "<p>To find the AM stations closest to you, including stations in neighboring states, search by ZIP code in the <a href=\"/am/stations/\">AM station finder</a>.</p>"
+      + "<p>To find the AM stations closest to you, including stations in neighboring states, search by ZIP code in the <a href=\"/am/stations/\">AM station finder</a>." + (LISTEN_GUIDE_BY_ST[st] ? " For when to listen and what else you can hear from " + esc(nm) + ", see the <a href=\"" + LISTEN_GUIDE_BY_ST[st].url + "\">" + esc(LISTEN_GUIDE_BY_ST[st].name) + " listening guide</a>." : "") + "</p>"
       + (function () { var cs = AM_CITY_LIST.filter(function (c) { return c.st === st; }); return cs.length ? "<h2>AM stations by city in " + esc(nm) + "</h2><div class=\"tags\">" + cs.map(function (c) { return "<a href=\"" + c.url + "\">" + esc(c.name) + " (" + c.near.length + ")</a>"; }).join("") + "</div>" : ""; })()
       + "<h2>All AM stations in " + esc(nm) + "</h2><div style=\"overflow-x:auto\"><table><thead><tr><th>Frequency</th><th>Call sign</th><th>City</th><th>Day power</th><th>Night power</th><th>Class</th></tr></thead><tbody>"
       + L.map(function (r) { return "<tr><td><a href=\"/am/frequency/" + r[2] + "-khz/\">" + r[2] + " kHz</a></td><td><strong>" + esc(r[1]) + "</strong></td><td>" + esc(r[3]) + "</td><td>" + kwTxt(r[7]) + "</td><td>" + kwTxt(r[8]) + "</td><td>" + (r[9] === "A" ? "<a href=\"/am/clear-channel-stations/\">A</a>" : esc(r[9])) + "</td></tr>"; }).join("")
@@ -2941,6 +2944,137 @@ if (AMDB && AMCA) (function () {
   console.log("AM Canada: " + C.length + " stations, " + pageP.length + " province pages");
 })();
 
+// 8) Regional US listening guides (/listening-guides/<region>/): rebuilt nightly from the live schedule + FCC/ISED AM data
+if (AMDB) (function () {
+  var R0 = Math.PI / 180;
+  function mi(a, b, c, d) { var x = (c - a) * R0, y = (d - b) * R0, h = Math.sin(x / 2) * Math.sin(x / 2) + Math.cos(a * R0) * Math.cos(c * R0) * Math.sin(y / 2) * Math.sin(y / 2); return 2 * 3958.8 * Math.asin(Math.min(1, Math.sqrt(h))); }
+  function lt(m, off) { var t = ((m + off * 60) % 1440 + 1440) % 1440, h = Math.floor(t / 60), mm = t % 60; return (h % 12 || 12) + ":" + ("0" + mm).slice(-2) + (h < 12 ? " AM" : " PM"); }
+  function ut(m) { m = ((m % 1440) + 1440) % 1440; return ("0" + Math.floor(m / 60)).slice(-2) + ("0" + (m % 60)).slice(-2); }
+  function khz(f) { return Math.round(parseFloat(f) * 1000); }
+  function stnA(n) { var sl = slug(n); return fs.existsSync(path.join(OUT, "stations", sl, "index.html")) ? "<a href=\"/stations/" + sl + "/\">" + esc(n) + "</a>" : esc(n); }
+  function overlap(r, a, b) { // UTC minutes; window [a,b) may wrap past midnight
+    var segs = b > a ? [[a, b]] : [[a, 1440], [0, b]], rs = r.e > r.s ? [[r.s, r.e]] : [[r.s, 1440], [0, r.e]];
+    return segs.some(function (w) { return rs.some(function (q) { return q[0] < w[1] && q[1] > w[0]; }); });
+  }
+  var NA_T = { "North America": 1, "E. North America": 1, "W. North America": 1, "C. North America": 1, "USA": 1, "Americas": 1, "Am": 1, "Worldwide": 1 };
+  // Listener broadcasts only: drop aeronautical/maritime utility channels, the North American pirate range and numbers/trading traffic
+  var UTIL = [[2850, 3025], [3400, 3500], [4063, 4438], [4650, 4700], [5450, 5730], [6200, 6525], [6525, 6765], [6850, 7000], [8195, 9040], [10005, 10100], [11175, 11400], [12230, 13360], [15010, 15100], [16360, 17410], [17900, 18030], [21924, 22000]];
+  function isUtil(r) { var k = khz(r.freq); return UTIL.some(function (u) { return k >= u[0] && k <= u[1]; }) || /pirate|numbers|spy|trading|iqaluit|volmet|time signal/i.test(r.stn); }
+  var INTL = SCH.filter(function (r) { return r.type === "International" && !isUtil(r); });
+  var ORIGIN = { Asia: ["China", "Taiwan", "North Korea", "Japan", "Vietnam", "Philippines", "South Korea", "Indonesia", "India", "Myanmar", "MLA", "MNG", "Hong Kong", "Sri Lanka", "KGZ", "UZB"],
+    Pacific: ["Australia", "New Zealand", "Vanuatu", "Solomon Is.", "FJI", "OCE", "GUM"],
+    "Latin America": ["Cuba", "Brazil", "Ecuador", "Peru", "Colombia", "Bolivia", "ARG", "CHL", "MEX", "TRD"],
+    Europe: ["UK", "Romania", "CVA", "France", "Spain", "Netherlands", "Germany", "Russia", "Poland", "Czechia", "Slovakia", "Finland", "I", "Denmark", "NOR", "AZR", "Ukraine", "SUI", "BEL", "IRL", "Turkey"],
+    Africa: ["Eswatini", "Madagascar", "EGY", "Algeria", "Ethiopia", "Mali", "TCD", "Liberia", "COG", "KEN", "CTI"],
+    "Middle East": ["Iran", "Kuwait"] };
+  var SITE_NM = { I: "Italy", IRL: "Ireland", MLA: "Malaysia", MNG: "Mongolia", KGZ: "Kyrgyzstan", UZB: "Uzbekistan", EGY: "Egypt", TCD: "Chad", COG: "Congo", KEN: "Kenya", CTI: "C\u00f4te d'Ivoire", ARG: "Argentina", CHL: "Chile", MEX: "Mexico", TRD: "Trinidad", FJI: "Fiji", OCE: "French Polynesia", GUM: "Guam", NOR: "Norway", AZR: "Azores", SUI: "Switzerland", BEL: "Belgium", CVA: "Vatican" };
+  function originOf(site) { for (var k in ORIGIN) if (ORIGIN[k].indexOf(site) >= 0) return k; return null; }
+  var GUIDES = [
+    { slug: "pacific-northwest", name: "the Pacific Northwest", short: "Pacific Northwest", states: ["WA", "OR", "ID", "MT"], city: ["Seattle", 47.6062, -122.3321], off: -8, tzn: "Pacific Standard Time",
+      dxReg: ["Asia", "Pacific"], dxName: "Asia and the Pacific",
+      geo: "The Northwest is the closest part of the lower 48 to Asia and the Pacific, so Japan, Korea, China, Taiwan, Australia and New Zealand are your natural long-distance targets. Signals from Europe reach you on a path that runs close to the Arctic, which suffers first when the geomagnetic field is disturbed, so Europe is harder here than on the East Coast.",
+      mw: "Along the coast you are well placed for trans-Pacific medium wave DX: stations in Asia and Oceania use 9 kHz channels, which fall between US channels. See <a href=\"/am/transatlantic-dx/\">the 9 kHz split channels</a>; the same idea works across the Pacific. Canadian stations in <a href=\"/am/canada/british-columbia/\">British Columbia</a> are strong locals for many of you.",
+      noise: "Long winter nights make December to February the best season. Power-line noise is a common complaint in older neighborhoods; it often comes from faulty hardware on the line, and utilities generally have to fix interference from their own equipment." },
+    { slug: "southwest-and-california", name: "the Southwest and California", short: "Southwest and California", states: ["CA", "NV", "AZ", "NM", "UT", "CO", "WY"], city: ["Phoenix", 33.4484, -112.074], off: -7, tzn: "Mountain Standard Time (subtract 1 hour for Pacific time)",
+      dxReg: ["Pacific", "Asia", "Latin America"], dxName: "the Pacific, Asia and Latin America",
+      geo: "From the Southwest you have open paths across the Pacific to Asia and Oceania, and south to Mexico and Latin America. Dry desert locations away from cities can be some of the quietest listening spots in the country.",
+      mw: "At night, Mexican AM stations are a big part of the medium wave band here, alongside the US clear channels. The <a href=\"/am/stations/\">AM station finder</a> covers US and Canadian stations from your ZIP code.",
+      noise: "Summer monsoon thunderstorms (roughly July to September in Arizona and New Mexico) bring heavy static crashes on the lower bands; winter nights are quieter and longer. In dry weather, arcing on power-line hardware is a common noise source." },
+    { slug: "texas-and-south-central", name: "Texas and the South Central US", short: "Texas and South Central", states: ["TX", "OK", "LA", "AR"], city: ["Dallas", 32.7767, -96.797], off: -6, tzn: "Central Standard Time",
+      dxReg: ["Latin America"], dxName: "Latin America and the Caribbean",
+      geo: "Your closest neighbors on the dial are Mexico, Central America and the Caribbean, and South America comes in well across the Gulf. You are also central enough to hear broadcasts aimed at both coasts of North America.",
+      mw: "Mexican and Cuban stations are common nighttime catches on medium wave here, along with the big US clear channels from the Midwest and Southeast.",
+      noise: "Spring and summer thunderstorms bring static on the lower shortwave and AM bands; October to March is the best season. Run your radio on batteries when hunting for weak signals to rule out noisy power supplies." },
+    { slug: "midwest", name: "the Midwest", short: "Midwest", states: ["ND", "SD", "NE", "KS", "MN", "IA", "MO", "WI", "IL", "MI", "IN", "OH"], city: ["Chicago", 41.8781, -87.6298], off: -6, tzn: "Central Standard Time (add 1 hour for Eastern time)",
+      dxReg: ["Europe", "Latin America"], dxName: "Europe and Latin America",
+      geo: "The Midwest sits in the middle of the continent, so broadcasts aimed at both eastern and western North America reach you. Europe comes in across the Atlantic in your evening, and Latin America from the south.",
+      mw: "The Midwest is classic AM DX country: flat terrain and dozens of 50,000-watt clear-channel stations within range at night. Canadian stations in <a href=\"/am/canada/ontario/\">Ontario</a> and <a href=\"/am/canada/manitoba/\">Manitoba</a> are common catches in the northern states.",
+      noise: "Summer thunderstorms bring static; winter nights are the quietest and longest. In the northern tier, geomagnetic storms can weaken signals from Europe that arrive on high-latitude paths." },
+    { slug: "southeast", name: "the Southeast", short: "Southeast", states: ["KY", "TN", "MS", "AL", "GA", "FL", "SC", "NC", "VA", "WV"], city: ["Atlanta", 33.749, -84.388], off: -5, tzn: "Eastern Standard Time (subtract 1 hour for Central time)",
+      dxReg: ["Latin America", "Africa", "Europe"], dxName: "the Caribbean, Latin America, Africa and Europe",
+      geo: "The Southeast faces the Caribbean, Latin America and, across the Atlantic, Africa and Europe. Southern locations have shorter, lower-latitude paths to Africa and South America that hold up well when geomagnetic storms hurt northern paths.",
+      mw: "Cuban and Caribbean stations are regular nighttime catches on medium wave, especially in Florida. Many US clear-channel stations are within range after dark.",
+      noise: "The Southeast has some of the highest lightning activity in the country, especially Florida in summer, so static crashes are a real limit from late spring to early fall. Winter is the best season." },
+    { slug: "northeast", name: "the Northeast", short: "Northeast", states: ["PA", "NY", "NJ", "DE", "MD", "DC", "CT", "RI", "MA", "VT", "NH", "ME"], city: ["New York", 40.7128, -74.006], off: -5, tzn: "Eastern Standard Time",
+      dxReg: ["Europe", "Africa", "Middle East"], dxName: "Europe, Africa and the Middle East",
+      geo: "The Northeast has the shortest path in the US to Europe, Africa and the Middle East, so it is the best place in the lower 48 for European shortwave and trans-Atlantic medium wave DX. Paths to Europe run at fairly high latitude and weaken during geomagnetic storms.",
+      mw: "This is prime territory for <a href=\"/am/transatlantic-dx/\">trans-Atlantic DX</a>: European and African stations on 9 kHz split channels, best from the coast on long winter nights. Canadian stations in <a href=\"/am/canada/ontario/\">Ontario</a>, <a href=\"/am/canada/quebec/\">Quebec</a> and the Maritimes are strong neighbors.",
+      noise: "Winter brings the longest dark paths to Europe and the least static. Dense suburbs mean lots of household electrical noise, so an outdoor wire or loop away from the house makes a big difference." }
+  ];
+  var built = [];
+  GUIDES.forEach(function (G) {
+    var off = G.off, url = "/listening-guides/" + G.slug + "/";
+    // evening window 5 PM to 1 AM local, in UTC minutes
+    var a = ((17 - off) * 60) % 1440, b = ((25 - off) * 60) % 1440;
+    var eve = INTL.filter(function (r) { return NA_T[r.tgt] && overlap(r, a, b); });
+    function eff(r) { var d = ((r.s - a) + 1440) % 1440; return d < 480 ? d : 0; } // minutes after 5 PM when it is first on in the window
+    eve.sort(function (p, q) { var pe = p.lang === "English" ? 0 : 1, qe = q.lang === "English" ? 0 : 1; if (pe !== qe) return pe - qe; return eff(p) - eff(q) || khz(p.freq) - khz(q.freq); });
+    var seen = {}, eveRows = eve.filter(function (r) { var k = r.stn + "|" + r.freq; if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 28);
+    var eveStn = {}; eve.forEach(function (r) { eveStn[r.stn] = 1; });
+    var eveEn = eve.filter(function (r) { return r.lang === "English"; });
+    var enStn = {}; eveEn.forEach(function (r) { enStn[r.stn] = 1; });
+    // night window 7 PM to 7 AM local for DX targets
+    var na = ((19 - off) * 60) % 1440, nb = ((31 - off) * 60) % 1440;
+    var dxRows = INTL.filter(function (r) { return r.lang === "English" && G.dxReg.indexOf(originOf(r.site)) >= 0 && !NA_T[r.tgt] && overlap(r, na, nb); });
+    var dxBy = {}; dxRows.forEach(function (r) { (dxBy[r.stn] = dxBy[r.stn] || []).push(r); });
+    var dxList = Object.keys(dxBy).sort().slice(0, 14).map(function (n) { var L = dxBy[n].sort(function (p, q) { return p.s - q.s; }); return [n, L.slice(0, 3)]; });
+    // AM: Class A clear channels within 1,000 miles of the reference city, after dark
+    var c = G.city, amA = AM_ALL.filter(function (r) { return r[9] === "A" && r[8] > 0; }).map(function (r) { return [r, mi(c[1], c[2], r[5], r[6])]; })
+      .filter(function (x) { return x[1] <= 1000; }).sort(function (p, q) { return q[0][8] - p[0][8] || p[1] - q[1]; }).slice(0, 12);
+    var cities = AM_CITY_LIST.filter(function (x) { return G.states.indexOf(x.st) >= 0; }).sort(function (p, q) { return p.name < q.name ? -1 : 1; });
+    var mons = ["Jan", "Mar", "Jun", "Sep", "Dec"].map(function (m) { var i = { Jan: 0, Mar: 2, Jun: 5, Sep: 8, Dec: 11 }[m], t = sunT(c[1], c[2], 2027, i, 15); return [m, t ? lt(Math.round(t[1] * 60), off) : "\u2014", t ? lt(Math.round(t[0] * 60), off) : "\u2014"]; });
+    var qa = "From " + G.name + ", the best shortwave listening is in the evening and overnight, roughly 5 PM to 1 AM local time on the 49, 41 and 31 meter bands. In the current " + esc(SEASON.label) + " schedule, " + Object.keys(eveStn).length + " stations broadcast to North America in that window" + (Object.keys(enStn).length ? ", " + Object.keys(enStn).length + " of them in English" : "") + ". Your best long-distance targets are " + G.dxName + ". On AM, " + amA.length + " clear-channel stations are within 1,000 miles of " + c[0] + " after dark.";
+    var b0 = "<p style=\"" + AM_QA + "\"><strong>Quick answer:</strong> " + qa + "</p>"
+      + "<p>" + G.geo + "</p>"
+      + "<h2>Your evening listening plan</h2><p>Broadcasts aimed at North America between 5 PM and 1 AM local time (" + esc(G.tzn) + "), from the current schedule. English first. Rebuilt every night from the <a href=\"/how-it-works/\">EiBi schedule</a>.</p>"
+      + "<div style=\"overflow-x:auto\"><table><thead><tr><th>Local time</th><th>UTC</th><th>Station</th><th>Frequency</th><th>Language</th></tr></thead><tbody>"
+      + eveRows.map(function (r) { var all = ((r.e - r.s) + 1440) % 1440 === 0; return "<tr><td>" + (all ? "24 hours" : lt(r.s, off) + "\u2013" + lt(r.e, off)) + "</td><td>" + (all ? "24 h" : ut(r.s) + "\u2013" + ut(r.e)) + "</td><td>" + stnA(r.stn) + "</td><td><a href=\"/frequency/" + khz(r.freq) + "-khz/\">" + khz(r.freq) + " kHz</a></td><td>" + esc(r.lang) + "</td></tr>"; }).join("")
+      + "</tbody></table></div><p style=\"font-size:.85rem\">See every broadcast aimed at North America on the <a href=\"/regions/north-america/\">North America schedule</a>, or what is on right now with the <a href=\"/?page=now\">live tracker</a>.</p>"
+      + "<h2>Long-distance targets: " + esc(G.dxName) + "</h2><p>English broadcasts from transmitters in " + esc(G.dxName) + " on the air during your night (7 PM to 7 AM local). They are aimed at other parts of the world, so reception depends on conditions and your antenna; treat these as targets to try, not sure things.</p>"
+      + (dxList.length ? "<div style=\"overflow-x:auto\"><table><thead><tr><th>Station</th><th>Transmitter</th><th>Frequency and time (UTC)</th></tr></thead><tbody>" + dxList.map(function (x) { return "<tr><td>" + stnA(x[0]) + "</td><td>" + esc(SITE_NM[x[1][0].site] || x[1][0].site) + "</td><td>" + x[1].map(function (r) { return "<a href=\"/frequency/" + khz(r.freq) + "-khz/\">" + khz(r.freq) + " kHz</a> " + (((r.e - r.s) + 1440) % 1440 === 0 ? "24 h" : ut(r.s) + "\u2013" + ut(r.e)); }).join("<br>") + "</td></tr>"; }).join("") + "</tbody></table></div>" : "<p>No English broadcasts from these regions fall in your night hours in the current schedule.</p>")
+      + "<h2>Sunset, sunrise and the gray line in " + esc(c[0]) + "</h2><p>Signals change fastest around sunset and sunrise, when the <a href=\"/?page=propagation\">gray line</a> crosses you. Local standard times on the 15th:</p>"
+      + "<div style=\"overflow-x:auto\"><table><thead><tr><th>Month</th><th>Sunset</th><th>Sunrise</th></tr></thead><tbody>" + mons.map(function (m) { return "<tr><td>" + m[0] + "</td><td>" + m[1] + "</td><td>" + m[2] + "</td></tr>"; }).join("") + "</tbody></table></div>"
+      + "<p>For your exact spot, open the <a href=\"/?page=propagation\">Propagation page</a> and tap <strong>Use my exact location</strong>: the band conditions and the live gray line map will use your location.</p>"
+      + "<h2>AM (medium wave) DX from " + esc(G.short) + "</h2><p>" + G.mw + "</p>"
+      + "<p>Clear-channel (Class A) stations within 1,000 miles of " + esc(c[0]) + ", the easiest distant AM catches after dark:</p><div style=\"overflow-x:auto\"><table><thead><tr><th>Frequency</th><th>Station</th><th>City</th><th>Distance</th></tr></thead><tbody>"
+      + amA.map(function (x) { var r = x[0], us = AM_ST_NAMES[r[4]]; return "<tr><td><a href=\"/am/frequency/" + r[2] + "-khz/\">" + r[2] + " kHz</a></td><td><strong>" + esc(r[1]) + "</strong></td><td>" + esc(r[3]) + ", " + r[4] + "</td><td>" + Math.round(x[1]) + " mi</td></tr>"; }).join("") + "</tbody></table></div>"
+      + (cities.length ? "<p>Local AM station lists with tonight's sunset times: " + cities.map(function (x) { return "<a href=\"" + x.url + "\">" + esc(x.name) + ", " + x.st + "</a>"; }).join(" \u00b7 ") + ".</p>" : "")
+      + "<h2>Noise, weather and season</h2><p>" + G.noise + "</p><ul>"
+      + "<li><strong>Find household noise first:</strong> with a battery radio on a quiet frequency, switch breakers off one at a time until the noise drops.</li>"
+      + "<li><strong>Get the antenna outside:</strong> even 20 to 30 feet of wire away from the house usually beats any indoor antenna.</li>"
+      + "<li><strong>Try a loop:</strong> a <a href=\"/glossary/loop-antenna/\">loop antenna</a> picks up less local electrical noise and can be turned to null a noise source.</li>"
+      + "<li><strong>Too noisy at home?</strong> Tune a remote receiver in a quiet spot through your browser: <a href=\"/listen-online/\">listen to shortwave online</a>.</li></ul>"
+      + gearBox("Radios that suit " + G.short + " listeners", "Good sensitivity and filters matter more than features. Pair any of these with an outdoor wire or a loop.", 0, false)
+      + src0();
+    var f = [
+      ["What can I hear on shortwave in " + G.short + "?", "In the evening (5 PM to 1 AM local) the current schedule has " + Object.keys(eveStn).length + " stations broadcasting to North America" + (Object.keys(enStn).length ? ", including " + Object.keys(enStn).slice(0, 4).join(", ") : "") + ". Long-distance targets from " + G.name + " are mainly " + G.dxName + "."],
+      ["What is the best time for shortwave listening in " + G.short + "?", "Evening and overnight on the 49, 41 and 31 meter bands, plus the hour around sunset and sunrise. In " + c[0] + ", sunset is around " + mons[4][1] + " in mid-December and " + mons[2][1] + " in mid-June (local standard time). Winter nights are the longest and quietest."],
+      ["Which AM stations can I hear at night in " + G.short + "?", "The easiest are the 50,000-watt clear-channel stations, such as " + amA.slice(0, 3).map(function (x) { return x[0][1] + " " + x[0][2] + " (" + x[0][3] + ")"; }).join(", ") + ". Use the AM station finder with your ZIP code for a full list."]
+    ];
+    b0 += seoFaqHtml(f) + seoFaqLd(f) + "<h2>Other regions</h2><div class=\"tags\">" + GUIDES.filter(function (g) { return g !== G; }).map(function (g) { return "<a href=\"/listening-guides/" + g.slug + "/\">" + esc(g.short) + "</a>"; }).join("") + "<a href=\"/listening-guides/\">All regional guides</a></div>";
+    write(url.slice(1) + "index.html", shell({
+      title: "Shortwave and AM DX in " + G.short + ": Listening Guide",
+      desc: "When and what to listen for on shortwave and AM from " + G.name + ": an evening schedule in local time, long-distance targets, clear-channel AM and noise tips.",
+      canonical: url, kicker: "Listening Guide \u00b7 " + G.short, h1: "Listening from " + (/^the /.test(G.name) ? "the " : "") + "<span style=\"color:#c0392b\">" + esc(G.name.replace(/^the /, "")) + "</span>", bodyHtml: b0,
+      breadcrumbs: [["Home", "/"], ["Listening Guides", "/listening-guides/"], [G.short, url]]
+    }));
+    urls.push(url);
+    built.push({ G: G, url: url, n: Object.keys(eveStn).length });
+  });
+  function src0() { return "<p style=\"font-size:.85rem\">Shortwave times from the EiBi schedule (" + esc(SEASON.label) + "), rebuilt nightly. AM data from the FCC and ISED Canada. Times shown in local standard time.</p>"; }
+  var hb = "<p style=\"" + AM_QA + "\"><strong>Quick answer:</strong> Where you live changes what you hear. Each guide gives an evening listening plan in your local time, the long-distance targets your location favors, clear-channel AM stations in range, sunset times and local noise tips. Pick your region:</p>"
+    + "<div class=\"grid\">" + built.map(function (x) { return "<a href=\"" + x.url + "\"><strong>" + esc(x.G.short) + "</strong><span>" + x.G.states.join(", ") + "</span></a>"; }).join("") + "</div>"
+    + "<p>Outside the lower 48? See schedules by target region on the <a href=\"/regions/\">regions page</a>, or <a href=\"/am/canada/\">AM stations in Canada</a>.</p>";
+  write("listening-guides/index.html", shell({
+    title: "Shortwave and AM Listening Guides by US Region",
+    desc: "Regional listening guides for US shortwave and AM DXers: evening schedules in local time, best DX targets, clear-channel AM and noise tips.",
+    canonical: "/listening-guides/", kicker: "Listening Guides", h1: "Listening Guides <span style=\"color:#c0392b\">by Region</span>", bodyHtml: hb,
+    breadcrumbs: [["Home", "/"], ["Listening Guides", "/listening-guides/"]]
+  }));
+  urls.push("/listening-guides/");
+  console.log("Listening guides: " + built.length + " regions");
+})();
+
 // ── Handheld radios with shortwave (/handheld-radios-with-shortwave/) ──
 var hhFaq = [
   ["Can a handheld radio receive shortwave?", "Some can. The Radioddity GS-10B Pro is a ham handheld transceiver that also receives AM, FM, shortwave, air band, weather and CB. Pocket receivers like the ZHIWHIS ZWS-A330 and Elecevolve MLite-880 cover shortwave but do not transmit."],
@@ -3200,7 +3334,7 @@ function segPage(kind, name, rows) {
     ["What frequencies are used for shortwave broadcasts " + what + "?", "The most-used frequencies are " + freqsSorted.slice(0, 5).join(", ") + " kHz. Which one is best depends on the time of day, the season and your location."],
     ["How can I listen without a shortwave radio?", "Use a free WebSDR or KiwiSDR receiver in your browser. Our Listen Online page links to receivers and explains how to tune. Schedules are in UTC, so convert to your local time first."]
   ];
-  var body = lede + onair
+  var body = lede + (/north-america/.test(String(typeof regSlug !== "undefined" ? regSlug : "")) || /North America/.test(what) ? "<p><strong>Listening from the US?</strong> The <a href=\"/listening-guides/\">regional listening guides</a> turn this schedule into an evening plan in your local time, with the long-distance targets and AM stations your region can hear.</p>" : "") + onair
     + "<h2>Most-Used Frequencies</h2>" + topFTags
     + "<h2>" + (isLang ? name + " Stations" : "Stations Aimed at " + name) + "</h2>" + grid
     + "<h2>Full Schedule (UTC)</h2>" + sched.html + schedNote
