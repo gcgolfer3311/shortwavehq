@@ -2256,6 +2256,7 @@ var amBody = "<p style=\"font-size:.95rem;background:#181c22;border:1px solid #3
   + "<li><strong>Start with the big signals.</strong> Tune the 50,000-watt <a href=\"/am/clear-channel-stations/\">clear-channel stations</a> first; they are the easiest distant catches.</li>"
   + "<li><strong>Identify what you hear.</strong> Note the frequency, open its <a href=\"/am/frequency/\">frequency page</a> and listen for the ID at the top of the hour. More in <a href=\"/am/identify-am-station/\">how to identify an AM station</a>.</li>"
   + "<li><strong>Log it.</strong> Tap + Log to add it to <a href=\"/am/log/\">your AM DX log</a> and track the states you have heard.</li></ol>"
+  + "<h2>Join an AM DX Club</h2><p>Experienced DXers are the best teachers. A club gives you logs to compare against, help identifying what you hear, and news on station changes.</p>" + ircaCard(true)
   + "<h2>Next Steps for AM DXers</h2><p>See which AM stations are within range of you with the <a href=\"/am/stations/\">AM station finder by ZIP code</a>. Once you have heard a few distant stations, work through the <a href=\"/am/clear-channel-stations/\">clear-channel station list</a>, and add a <a href=\"/am/loop-antennas/\">loop antenna</a> to null interference. Everything for medium wave listeners is collected in our <a href=\"/am/\">AM DXing hub</a>.</p>"
   + "<h2>Listen to AM and Shortwave Without a Radio</h2><p>No radio? Use a WebSDR to tune the AM band and shortwave in your browser. Start on the <a href=\"/listen-online/\">Listen Online</a> page.</p>"
   + seoFaqHtml(amFaq) + seoFaqLd(amFaq)
@@ -2285,6 +2286,14 @@ var AMCA = (function () {
   try { var d = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "am_stations_ca.json"), "utf8")); return d && d.stations && d.stations.length > 100 ? d : null; } catch (e) { return null; }
 })();
 var CA_PROV = { AB: "Alberta", BC: "British Columbia", MB: "Manitoba", NB: "New Brunswick", NL: "Newfoundland and Labrador", NS: "Nova Scotia", NT: "Northwest Territories", NU: "Nunavut", ON: "Ontario", PE: "Prince Edward Island", QC: "Quebec", SK: "Saskatchewan", YT: "Yukon" };
+// IRCA featured card. Description, logo and URL supplied by the IRCA (Lynn, Secretary/Treasurer), Dec 2026; keep the wording verbatim.
+var IRCA_DESC = "The International Radio Club of America (IRCA) is a group of radio hobbyists in the United States, Canada and overseas. Members of the IRCA tune the AM broadcast band (530 to 1710 kHz) in search of distant radio signals; membership in the IRCA is open to anyone interested in this fascinating hobby.";
+function ircaCard(compact) {
+  return "<div style=\"display:flex;flex-wrap:wrap;gap:1rem;align-items:center;background:#181c22;border:1px solid #3a4252;border-left:4px solid #1d3a8a;border-radius:8px;padding:1rem;margin:.6rem 0 1.2rem\">"
+    + "<a href=\"https://www.ircaonline.org\" target=\"_blank\" rel=\"noopener\" style=\"flex:0 0 auto;background:#fff;border-radius:6px;padding:8px;line-height:0\"><img src=\"/media/irca-logo.jpg\" alt=\"International Radio Club of America (IRCA) logo\" width=\"" + (compact ? 120 : 170) + "\" height=\"" + (compact ? 80 : 113) + "\" loading=\"lazy\" style=\"display:block;height:auto\"></a>"
+    + "<div style=\"flex:1 1 240px;min-width:0\"><strong style=\"color:#fff\">International Radio Club of America (IRCA)</strong>" + (compact ? "" : "<p style=\"margin:.4rem 0 .6rem\">" + esc(IRCA_DESC) + "</p>")
+    + "<p style=\"margin:" + (compact ? ".3rem" : "0") + " 0 0\"><a class=\"cta\" href=\"https://www.ircaonline.org\" target=\"_blank\" rel=\"noopener\">Visit IRCA</a></p></div></div>";
+}
 var LISTEN_GUIDE_BY_ST = (function () { var m = {}, G = { "pacific-northwest": ["Pacific Northwest", "WA OR ID MT"], "southwest-and-california": ["Southwest and California", "CA NV AZ NM UT CO WY"], "texas-and-south-central": ["Texas and South Central", "TX OK LA AR"], "midwest": ["Midwest", "ND SD NE KS MN IA MO WI IL MI IN OH"], "southeast": ["Southeast", "KY TN MS AL GA FL SC NC VA WV"], "northeast": ["Northeast", "PA NY NJ DE MD DC CT RI MA VT NH ME"] };
   Object.keys(G).forEach(function (k) { G[k][1].split(" ").forEach(function (st) { m[st] = { url: "/listening-guides/" + k + "/", name: G[k][0] }; }); }); return m; })();
 var AM_ALL = AMDB ? AMDB.stations.concat(AMCA ? AMCA.stations : []) : [];
@@ -2398,6 +2407,7 @@ if (AMDB) (function () {
     + "<a href=\"/am/best-radio-for-am-dx/\"><strong>Best Radios for AM DX</strong><span>Sync AM, narrow filters, tested picks</span></a>"
     + (AMDB ? "<a href=\"/am/stations/\"><strong>AM Stations Near Me</strong><span>Search " + AMDB.stations.length.toLocaleString("en-US") + " US AM stations by ZIP code and distance</span></a>" : "")
     + "<a href=\"/am-radio-dx-guide/\"><strong>What Is AM Radio DXing?</strong><span>The beginner guide, with our real log</span></a>"
+    + "<a href=\"#clubs\"><strong>AM DX Clubs</strong><span>Learn from experienced DXers, starting with IRCA</span></a>"
     + "<a href=\"/listening-guides/\"><strong>Regional Listening Guides</strong><span>When and what to hear from your part of the US</span></a>"
     + (AMCA ? "<a href=\"/am/canada/\"><strong>AM Stations in Canada</strong><span>" + AMCA.stations.length + " Canadian stations by province</span></a>" : "")
     + "<a href=\"/am/clear-channel-stations/\"><strong>Clear-Channel Stations</strong><span>All " + (AM_CLASS_A.length + AM_ALASKA.length) + " US Class A stations by region</span></a>"
@@ -2424,9 +2434,9 @@ if (AMDB) (function () {
     + AM_RADIOS.map(function (r) { return "<tr><td><a href=\"" + (r.review || "/radios/" + r.slug + "/") + "\">" + esc(r.name) + "</a></td><td>" + esc(r.mw) + "</td><td>" + (r.sync === true ? "Yes" : "Not listed") + "</td><td>" + esc(r.bandwidth || "Not listed") + "</td></tr>"; }).join("")
     + "</tbody></table></div><p style=\"font-size:.85rem\">Specs come from each maker's published listing. “Not listed” means the source does not say, not that the radio lacks the feature. Our hands-on AM results so far: the <a href=\"/reviews/zhiwhis-zws-a330/\">ZHIWHIS ZWS-A330</a> pulled in a probable KOKC, Oklahoma City, 814 miles from Arizona, with its plug-in ferrite rod.</p>"
     + gearBox("Our AM DX radio picks", "Each of these covers the full AM band. For distant stations at night, add an <a href=\"/am/loop-antennas/\">indoor loop antenna</a>.", 0, true)
-    + "<h2>Clubs for AM DXers</h2><p>Two long-running North American clubs focus on AM (medium wave) DX, with bulletins, logs and station lists from experienced listeners:</p><ul style=\"margin:0 0 1rem 1.2rem;line-height:1.75\">"
-    + "<li><a href=\"https://ircaonline.org/\" target=\"_blank\" rel=\"noopener\">International Radio Club of America (IRCA)</a></li>"
-    + "<li><a href=\"https://nationalradioclub.org\" target=\"_blank\" rel=\"noopener\">National Radio Club (NRC)</a></li></ul>";
+    + "<h2 id=\"clubs\">Clubs for AM DXers</h2><p>The fastest way to get better at AM DX is to learn from people who have been doing it for decades. Clubs share bulletins, logs, station lists and tips from experienced listeners.</p>"
+    + ircaCard(false)
+    + "<p>The <a href=\"https://nationalradioclub.org\" target=\"_blank\" rel=\"noopener\">National Radio Club (NRC)</a> is another long-running North American club for AM DXers.</p>";
   var f = [
     ["What is MW DXing?", "MW (medium wave) DXing is the same as AM DXing: tuning the AM broadcast band, 530–1700 kHz, for distant stations, mostly at night when skywave lets signals travel hundreds or thousands of miles."],
     ["Can I use a shortwave radio for AM DXing?", "Yes. Almost every shortwave portable also covers AM (medium wave), and features that help on shortwave, such as narrow filters and synchronous AM, help on AM too."],
@@ -2740,7 +2750,7 @@ if (AMDB) (function () {
   // ── Logbook ──
   var stList = Object.keys(AM_ST_NAMES).filter(function (s) { return s.length === 2 && !/^(PR|VI|GU|MP|AS)$/.test(s); });
   var lb = "<p style=\"" + AM_QA + "\"><strong>Your AM DX log:</strong> tap <strong>+ Log</strong> next to any station in the <a href=\"/am/stations/\">AM station finder</a> or on an <a href=\"/am/frequency/\">AM frequency page</a>, and it lands here with the date and distance. Your log is saved in this browser only, so export it to keep a copy.</p>"
-    + "<div id=\"lgstats\" class=\"grid\"></div><h2>States heard</h2><div id=\"lgstates\" style=\"display:flex;flex-wrap:wrap;gap:5px;margin:.4rem 0 1rem\"></div>"
+    + "<div id=\"lgstats\" class=\"grid\"></div><p style=\"font-size:.9rem\">Want to compare your catches with other DXers? Clubs like the <a href=\"https://www.ircaonline.org\" target=\"_blank\" rel=\"noopener\">International Radio Club of America (IRCA)</a> share members' logs and tips. <a href=\"/am/#clubs\">More about AM DX clubs</a>.</p><h2>States heard</h2><div id=\"lgstates\" style=\"display:flex;flex-wrap:wrap;gap:5px;margin:.4rem 0 1rem\"></div>"
     + "<h2>Logged stations</h2><div id=\"lgtable\"></div><p style=\"display:flex;gap:.6rem;flex-wrap:wrap\"><button id=\"lgcsv\" class=\"cta\" type=\"button\" style=\"border:0;cursor:pointer\">Export CSV</button><button id=\"lgclr\" type=\"button\" style=\"background:transparent;color:#b4c0d0;border:1px solid #3a4252;border-radius:4px;padding:10px 14px;cursor:pointer\">Clear log</button></p>"
     + "<script>(function(){var ST=" + JSON.stringify(stList) + ",CP=" + JSON.stringify(Object.keys(CA_PROV)) + ";function $(i){return document.getElementById(i)}function e(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})}"
     + "function draw(){var a=window.amLog.get(),seen={},far=null;a.forEach(function(x){seen[x.st]=1;if(x.mi!=null&&(!far||x.mi>far.mi))far=x});"
