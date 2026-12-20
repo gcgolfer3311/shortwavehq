@@ -564,10 +564,14 @@ module.exports = function (C) {
     rem = rem.filter(function (r) { return r.stn && !/DIGITAL$/.test(r.stn); });
     var remByDate = {}; rem.forEach(function (r) { (remByDate[r.d] = remByDate[r.d] || []).push(r.stn); });
     var remHtml = Object.keys(remByDate).sort().reverse().slice(0, 6).map(function (d) { return "<p><strong>" + esc(d) + ":</strong> " + remByDate[d].map(esc).join(", ") + "</p>"; }).join("");
-    var clYear = new Date().getUTCFullYear();
-    var closedNames = CE.filter(function (e) { return e.date.slice(0, 4) === String(clYear) && e.status === "closed"; }).map(function (e) { return e.station.replace(/ \(.*\)$/, ""); });
+    // Title year = the latest year that has a confirmed closure (so early in a new year the page
+    // keeps describing last year's closures instead of claiming they happened this year).
+    var clNow = new Date().getUTCFullYear();
+    var closedIn = function (y) { return CE.filter(function (e) { return e.date.slice(0, 4) === String(y) && e.status === "closed"; }).map(function (e) { return e.station.replace(/ \(.*\)$/, ""); }); };
+    var clYear = closedIn(clNow).length ? clNow : (closedIn(clNow - 1).length ? clNow - 1 : clNow);
+    var closedNames = closedIn(clYear);
     var clFaq = [
-      ["Which shortwave stations closed in " + clYear + "?", closedNames.length ? "Confirmed closures this year include " + closedNames.join(", ") + ". See the tracker for dates, reasons and sources." : "No confirmed closures are recorded for this year yet."],
+      ["Which shortwave stations closed in " + clYear + "?", closedNames.length ? "Confirmed closures in " + clYear + " include " + closedNames.join(", ") + ". See the tracker for dates, reasons and sources." : "No confirmed closures are recorded for " + clYear + " yet."],
       ["Is shortwave radio dying?", "Some big broadcasters have cut shortwave to save money, but the current " + SEASON.label + " schedule still lists " + stCount + " stations, and private and religious broadcasters, time stations and hobby stations keep starting up. Shortwave is shrinking at the top and staying busy in the niche."],
       ["How do you know a station has really closed?", "A station is listed as closed only when the broadcaster or a reliable news source says so, with the source linked. Stations that simply drop out of the EIBI database are listed separately, because that can also mean a temporary gap or a missing update."]
     ];
@@ -577,7 +581,7 @@ module.exports = function (C) {
       + "<p>Full daily log: <a href=\"/season-change/\">schedule change tracker</a>. Weekly news: <a href=\"/articles/\">This Week in Shortwave</a>.</p>"
       + faqHtml(clFaq) + faqLd(clFaq)
       + ld({ "@context": "https://schema.org", "@type": "ItemList", "name": "Shortwave station closures", "itemListElement": CE.map(function (e, i) { return { "@type": "ListItem", "position": i + 1, "name": e.station + " — " + (stLabel[e.status] || e.status) + " (" + dLabel(e) + ")" }; }) });
-    page("/shortwave-closures/", { title: "Shortwave Stations That Closed in " + clYear + ": Tracker | ShortwaveHQ", desc: "Which shortwave stations closed or went silent in " + clYear + ": WEWN, CHU and more, with dates, reasons and sources, plus stations that dropped out of EIBI.", canonical: "/shortwave-closures/", kicker: "Tracker · Updated Weekly", h1: "Shortwave Closures <span style=\"color:#c0392b\">Tracker</span>", bodyHtml: clBody, breadcrumbs: [["Home", "/"], ["Shortwave Closures", "/shortwave-closures/"]] });
+    page("/shortwave-closures/", { title: "Shortwave Stations That Closed in " + clYear + ": Tracker | ShortwaveHQ", desc: "Which shortwave stations closed or went silent in " + clYear + (closedNames.length ? ": " + closedNames.slice(0, 2).join(", ") + " and more," : ",") + " with dates, reasons and sources, plus stations that dropped out of EIBI.", canonical: "/shortwave-closures/", kicker: "Tracker · Updated Weekly", h1: "Shortwave Closures <span style=\"color:#c0392b\">Tracker</span>", bodyHtml: clBody, breadcrumbs: [["Home", "/"], ["Shortwave Closures", "/shortwave-closures/"]] });
     counts.closures = CE.length;
 
     // ═══ RSS FEED ═══
