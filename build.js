@@ -414,8 +414,28 @@ function fitDesc(d) {
   var cut = d.slice(0, 158); cut = cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:\u2014-]+$/, "");
   return cut + "\u2026";
 }
+// One-tap shortwave logging: + Log buttons write to the SPA's "My Shack Log" (localStorage "swlog")
+function swLogBtn(khz, stn, lang) {
+  if (!stn || isPlaceholder(stn)) return "";
+  return " <button type=\"button\" class=\"swlg\" data-swlg=\"" + esc([(khz / 1000).toFixed(3), stn, lang || ""].join("|")) + "\" aria-label=\"Log " + esc(stn) + " on " + khz + " kHz\">+ Log</button>";
+}
+var SWLOG_JS = "<style>.swlg{font:600 .62rem 'IBM Plex Mono',monospace;background:transparent;color:#66d98f;border:1px solid #2f6b3f;border-radius:4px;padding:4px 8px;margin-left:4px;cursor:pointer;white-space:nowrap;vertical-align:middle;line-height:1.2}.swlg:hover{background:#12301f}.swlg[disabled]{background:#12301f;cursor:default}</style>"
+  + "<script>(function(){var K='swlog';"
+  + "function get(){try{return JSON.parse(localStorage.getItem(K)||'[]')||[]}catch(x){return[]}}"
+  + "function put(a){try{localStorage.setItem(K,JSON.stringify(a));return true}catch(x){return false}}"
+  + "function p2(n){return(n<10?'0':'')+n}"
+  + "function toast(t){var o=document.getElementById('swlg-t');if(o)o.remove();var d=document.createElement('div');d.id='swlg-t';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1a1a1a;color:#fff;border-radius:6px;padding:10px 14px;font:600 .8rem \"IBM Plex Mono\",monospace;z-index:9999;max-width:92vw;box-shadow:0 4px 14px rgba(0,0,0,.25)';d.innerHTML=t;document.body.appendChild(d);setTimeout(function(){d.remove()},5000)}"
+  + "document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button[data-swlg]');if(!b||b.disabled)return;var p=b.getAttribute('data-swlg').split('|');var now=new Date();var a=get();"
+  + "var dup=a.some(function(e){return e&&String(e.f)===p[0]&&e.stn===p[1]&&e.date&&(now-new Date(e.date))<3600000});"
+  + "if(!dup){a.unshift({f:p[0],stn:p[1],sig:0,notes:p[2]||'',utc:p2(now.getUTCHours())+':'+p2(now.getUTCMinutes())+' UTC',date:now.toISOString()});if(!put(a)){toast('Your browser blocked saving. Try a normal (not private) window.');return}}"
+  + "var esc=function(t){return String(t).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})};"
+  + "toast((dup?'Already logged this hour: ':'Logged ')+esc(p[1])+' on '+Math.round(parseFloat(p[0])*1000)+' kHz. <a href=\"/?page=log\" style=\"color:#7fe0a5\">Open My Shack Log</a>');"
+  + "b.textContent='\\u2713 Logged';b.disabled=true});"
+  + "})();</script>";
+
 function shell(opts) {
   // opts: title, desc, canonical, h1, kicker, bodyHtml, breadcrumbs [[name,url],...]
+  if (opts.bodyHtml && opts.bodyHtml.indexOf("data-swlg") >= 0) opts.bodyHtml += SWLOG_JS;
   opts.title = fitTitle(opts.title);
   opts.desc = fitDesc(opts.desc);
   var bc = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [] };
@@ -816,7 +836,7 @@ for (var sn = 0; sn < stationNames.length; sn++) {
   for (var ri = 0; ri < rows.length; ri++) {
     var r2 = rows[ri];
     var bd = bandFor(parseFloat(r2.freq));
-    tbl += "<tr><td><a href=\"/frequency/" + kHz(r2.freq) + "-khz/\">" + kHz(r2.freq) + " kHz</a>" + (bd ? " <span style=\"color:#9c8e81;font-size:.7rem\">(" + esc(bd.name.replace(" Band", "")) + ")</span>" : "") + "</td><td>" + fmtSched(r2) + "</td><td>" + esc(r2.lang || "") + "</td><td>" + esc(r2.tgt || "") + "</td><td>" + esc(r2.site || "\u2014") + "</td><td>" + (r2.kw ? r2.kw + " kW" : "\u2014") + "</td>" + FXS.cell(r2) + "</tr>";
+    tbl += "<tr><td><a href=\"/frequency/" + kHz(r2.freq) + "-khz/\">" + kHz(r2.freq) + " kHz</a>" + (bd ? " <span style=\"color:#9c8e81;font-size:.7rem\">(" + esc(bd.name.replace(" Band", "")) + ")</span>" : "") + swLogBtn(kHz(r2.freq), name, r2.lang) + "</td><td>" + fmtSched(r2) + "</td><td>" + esc(r2.lang || "") + "</td><td>" + esc(r2.tgt || "") + "</td><td>" + esc(r2.site || "\u2014") + "</td><td>" + (r2.kw ? r2.kw + " kW" : "\u2014") + "</td>" + FXS.cell(r2) + "</tr>";
   }
   tbl += "</tbody></table>";
   var liveStatus = liveStatusSentence(name, rows, function(r){ return kHz(r.freq) + " kHz"; });
@@ -1122,7 +1142,7 @@ for (var fk = 0; fk < freqKeys.length; fk++) {
   var tbl2 = "<table><thead><tr><th>Station</th><th>Time (UTC)</th><th>Language</th><th>Target</th><th>Site</th><th>Power</th></tr></thead><tbody>";
   for (var ri2 = 0; ri2 < rows2.length; ri2++) {
     var r3 = rows2[ri2];
-    tbl2 += "<tr><td>" + (isPlaceholder(r3.stn) ? esc(r3.stn) : "<a href=\"/stations/" + stationSlug[r3.stn] + "/\">" + esc(r3.stn) + "</a>") + "</td><td>" + fmtSched(r3) + "</td><td>" + esc(r3.lang || "") + "</td><td>" + esc(r3.tgt || "") + "</td><td>" + esc(r3.site || "\u2014") + "</td><td>" + (r3.kw ? r3.kw + " kW" : "\u2014") + "</td></tr>";
+    tbl2 += "<tr><td>" + (isPlaceholder(r3.stn) ? esc(r3.stn) : "<a href=\"/stations/" + stationSlug[r3.stn] + "/\">" + esc(r3.stn) + "</a>") + swLogBtn(kHz(r3.freq), r3.stn, r3.lang) + "</td><td>" + fmtSched(r3) + "</td><td>" + esc(r3.lang || "") + "</td><td>" + esc(r3.tgt || "") + "</td><td>" + esc(r3.site || "\u2014") + "</td><td>" + (r3.kw ? r3.kw + " kW" : "\u2014") + "</td></tr>";
   }
   tbl2 += "</tbody></table>";
   var prev = fk > 0 ? freqKeys[fk - 1] : null;
@@ -1213,7 +1233,7 @@ function onAirSection(max, heading, tune) {
     var r = oa.rows[i], kk = String(kHz(r.freq));
     var sc = (stationSlug[r.stn] && byStation[r.stn] && byStation[r.stn].length >= MIN_STATION_ENTRIES) ? "<a href=\"/stations/" + stationSlug[r.stn] + "/\">" + esc(r.stn) + "</a>" : esc(r.stn);
     var fc = (byFreq[kk] && byFreq[kk].length >= MIN_FREQ_ENTRIES) ? "<a href=\"/frequency/" + kk + "-khz/\">" + kk + " kHz</a>" : kk + " kHz";
-    t += "<tr><td>" + sc + "</td><td>" + fc + "</td><td>" + esc(r.lang || "\u2014") + "</td><td>" + esc(r.tgt || "\u2014") + "</td><td>" + onAirUntil(r) + "</td>" + (tune ? "<td><a href=\"http://websdr.ewi.utwente.nl:8901/?tune=" + kk + "am\" target=\"_blank\" rel=\"nofollow noopener\">Tune \u25B6</a></td>" : "") + "</tr>";
+    t += "<tr><td>" + sc + swLogBtn(+kk, r.stn, r.lang) + "</td><td>" + fc + "</td><td>" + esc(r.lang || "\u2014") + "</td><td>" + esc(r.tgt || "\u2014") + "</td><td>" + onAirUntil(r) + "</td>" + (tune ? "<td><a href=\"http://websdr.ewi.utwente.nl:8901/?tune=" + kk + "am\" target=\"_blank\" rel=\"nofollow noopener\">Tune \u25B6</a></td>" : "") + "</tr>";
   }
   t += "</table>";
   return { html: t, oa: oa };
@@ -1404,7 +1424,7 @@ try {
     return byFreq[String(x.khz)] ? "<a href=\"/frequency/" + x.khz + "-khz/\">" + x.khz + " kHz</a>" : x.khz + " kHz";
   };
   var tnRow = function (x) {
-    return "<tr><td>" + frqLink(x) + "</td><td>" + stnLink(x) + "</td><td>" + esc(x.utc) + "</td><td>" + esc(x.lang) + "</td><td>" + esc(x.why) + "</td></tr>";
+    return "<tr><td>" + frqLink(x) + "</td><td>" + stnLink(x) + swLogBtn(x.khz, x.stn, x.lang) + "</td><td>" + esc(x.utc) + "</td><td>" + esc(x.lang) + "</td><td>" + esc(x.why) + "</td></tr>";
   };
   var tnHead = "<table><tr><th>Frequency</th><th>Station</th><th>Time</th><th>Language</th><th>Why it's on the list</th></tr>";
   var tnBody = "<p class=\"lede\">Every day we work out which shortwave broadcasts listeners in each part of the world can realistically hear in the evening, using the EIBI schedule (where each broadcast is aimed and when) and " + (prop.live ? "NOAA space-weather data (" + propTxt(prop) + " at build time)" : "current NOAA space-weather data") + ", and we check day and night along the path from each transmitter to you, since the low bands don't carry over daylight paths and the highest bands close at night. Updated " + tnDate + ".</p>"
@@ -1474,7 +1494,7 @@ try {
   CTRY.forEach(function (C) {
     TN.TN_REGIONS.push({ id: "c-" + C.slug, name: C.name, short: C.aimedAt, off: C.off, tgt: C.tgt, reg: C.reg });
     var head = "<table><tr><th>Frequency</th><th>Station</th><th>Local time (" + esc(C.tz) + ")</th><th>Language</th><th>Why</th></tr>";
-    var row = function (x) { return "<tr><td>" + fLink(x.khz) + "</td><td>" + sLink(x.stn) + "</td><td>" + (x.allDay ? "24 hours" : lclock(x.s, C.off) + " – " + lclock(x.e, C.off)) + "</td><td>" + esc(x.lang) + "</td><td>" + esc(x.why) + "</td></tr>"; };
+    var row = function (x) { return "<tr><td>" + fLink(x.khz) + "</td><td>" + sLink(x.stn) + swLogBtn(x.khz, x.stn, x.lang) + "</td><td>" + (x.allDay ? "24 hours" : lclock(x.s, C.off) + " – " + lclock(x.e, C.off)) + "</td><td>" + esc(x.lang) + "</td><td>" + esc(x.why) + "</td></tr>"; };
     var ev = TN.tnPlan(SCH_LIVE, { region: "c-" + C.slug, off: C.off, slot: "evening", sfi: PROP.sfi, k: PROP.k, english: false });
     var lt = TN.tnPlan(SCH_LIVE, { region: "c-" + C.slug, off: C.off, slot: "late", sfi: PROP.sfi, k: PROP.k, english: false });
     var evPicks = ev.easy.slice(0, 10), dxPicks = ev.dx.slice(0, 5), ltPicks = lt.easy.slice(0, 6);
@@ -3201,7 +3221,7 @@ if (AMDB) (function () {
   });
   function stnA(n) { var sl = slug(n); return fs.existsSync(path.join(OUT, "stations", sl, "index.html")) ? "<a href=\"/stations/" + sl + "/\">" + esc(n) + "</a>" : esc(n); }
   var rows = [];
-  picks.forEach(function (x) { x[1].forEach(function (r, i) { rows.push("<tr><td>" + (i === 0 ? "<strong>" + stnA(x[0]) + "</strong>" : "") + "</td><td style=\"white-space:nowrap\"><a href=\"/frequency/" + khz(r.freq) + "-khz/\">" + khz(r.freq) + " kHz</a><br><span style=\"font-size:.75rem;color:#8a94a6\">" + (((r.e - r.s) + 1440) % 1440 === 0 ? "24 h" : ut(r.s) + "\u2013" + ut(r.e) + " UTC") + "</span></td><td style=\"white-space:nowrap\">" + (((r.e - r.s) + 1440) % 1440 === 0 ? "all evening" : lt(r.s, -5) + " ET<br>" + lt(r.s, -8) + " PT") + "</td></tr>"); }); });
+  picks.forEach(function (x) { x[1].forEach(function (r, i) { rows.push("<tr><td>" + (i === 0 ? "<strong>" + stnA(x[0]) + "</strong>" : "") + "</td><td style=\"white-space:nowrap\"><a href=\"/frequency/" + khz(r.freq) + "-khz/\">" + khz(r.freq) + " kHz</a>" + swLogBtn(khz(r.freq), x[0], r.lang || "English") + "<br><span style=\"font-size:.75rem;color:#8a94a6\">" + (((r.e - r.s) + 1440) % 1440 === 0 ? "24 h" : ut(r.s) + "\u2013" + ut(r.e) + " UTC") + "</span></td><td style=\"white-space:nowrap\">" + (((r.e - r.s) + 1440) % 1440 === 0 ? "all evening" : lt(r.s, -5) + " ET<br>" + lt(r.s, -8) + " PT") + "</td></tr>"); }); });
   var h2 = function (t, id) { return "<h2" + (id ? " id=\"" + id + "\"" : "") + ">" + t + "</h2>"; };
   var revs = [["zhiwhis-zws-a330", "ZHIWHIS ZWS-A330"], ["xhdata-d-219", "XHDATA D-219"], ["zhiwhis-zws-802", "ZHIWHIS ZWS-802"], ["choyong-lc100", "Choyong LC100"], ["choyong-wt2", "Choyong WT2"], ["elecevolve-mlite-880", "Elecevolve MLite 880"], ["elecevolve-rt-880x", "Elecevolve RT-880X"], ["radioddity-gs-10b-pro", "Radioddity GS-10B Pro"]].filter(function (x) { return fs.existsSync(path.join(OUT, "reviews", x[0], "index.html")); });
   var qa = "Fully extend the telescopic antenna, stand near a window, and after dark tune the 49 meter band (5900 to 6200 kHz) and the 31 meter band (9400 to 9900 kHz) slowly. Tonight, " + picks.length + " English-language stations are scheduled for North America in the evening, including " + picks.slice(0, 3).map(function (x) { return x[0] + " on " + khz(x[1][0].freq) + " kHz"; }).join(", ") + ". On AM, set the tuning step to 10 kHz and look for distant stations after sunset.";
