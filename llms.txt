@@ -36,6 +36,7 @@ Run by Michael Smith (KM7FMJ), based in Arizona, USA. All content is based on pe
 - [AM Graveyard Channels](https://hqshortwaveradio.com/am/graveyard-channels/): the six US local channels (1230-1490 kHz) and how to DX them
 - [Trans-Atlantic AM DX](https://hqshortwaveradio.com/am/transatlantic-dx/): hearing European and African medium wave on 9 kHz split channels
 - [AM Radio Stations in Canada](https://hqshortwaveradio.com/am/canada/): 165 operational Canadian AM stations by province from ISED Canada data, also included in the AM station finder and frequency pages
+- [Got a New Shortwave Radio?](https://hqshortwaveradio.com/new-shortwave-radio/): first-night setup (antenna, 10 kHz AM step, UTC), English stations aimed at North America tonight (rebuilt nightly), static fixes, buttons explained, first AM DX
 - [Regional Listening Guides](https://hqshortwaveradio.com/listening-guides/): shortwave and AM DX guides for six US regions (Pacific Northwest, Southwest and California, Texas and South Central, Midwest, Southeast, Northeast) with evening schedules in local time, long-distance targets by transmitter location, clear-channel AM in range and noise tips; rebuilt nightly
 - [AM Station Changes](https://hqshortwaveradio.com/am/station-changes/): US AM licenses reported cancelled, stations reported silent and frequency moves newer than the FCC data, from IRCA DX Monitor
 - [Clear-Channel AM Stations](https://hqshortwaveradio.com/am/clear-channel-stations/): every US Class A (clear-channel) AM station by region, from the FCC station class list

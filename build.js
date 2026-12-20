@@ -2184,6 +2184,7 @@ buildGuide({
     .sort(function (a, b) { return en[b] - en[a] || (a < b ? -1 : 1); }).slice(0, 12);
   var b = "<p style=\"font-size:.95rem;background:#181c22;border:1px solid #3a4252;border-left:4px solid #c0392b;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1rem\"><strong>Quick answer:</strong> Shortwave listening (SWL) means tuning a radio to international broadcasts on roughly 2.3–26 MHz, where signals bounce off the ionosphere and travel thousands of miles. To start, you need a radio that covers shortwave (or a free online receiver), a schedule in UTC, and the right band for the time of day: 49 m, 41 m and 31 m after dark, 25 m, 19 m and 16 m in daylight.</p>"
     + "<p class=\"lede\">Shortwave listening is one of the few ways left to hear the world directly: news from Romania, music from Taiwan, a religious station in Tennessee, a mystery numbers station, all on one small radio. This guide covers everything you need to get started tonight.</p>"
+    + "<p style=\"font-size:.95rem\"><strong>Already have a radio in hand?</strong> Jump to <a href=\"/new-shortwave-radio/\">your first night with a new shortwave radio</a>: setup in 10 minutes and the stations to try tonight.</p>"
     + "<h2>1. Get a radio, or use one online</h2><p>Any radio with a shortwave (SW) band works for the big international stations. A radio with digital tuning lets you type in a frequency straight from a schedule, and SSB lets you hear ham radio too. See our <a href=\"/best-shortwave-radios-for-beginners/\">best shortwave radios for beginners</a>.</p><p>No radio yet? You can <a href=\"/listen-online/\">listen to shortwave online free</a> using a WebSDR: a real receiver you tune in your browser.</p>"
     + "<h2>2. Learn to read UTC</h2><p>Shortwave schedules use UTC (Coordinated Universal Time), not your local time. Convert before you tune. For example, 0100 UTC is 8 pm the previous evening on the US East Coast (EST) and 6 pm in Arizona. Our <a href=\"/tools/utc-time-converter/\">UTC converter</a> does it for you, and every station page on this site shows times in UTC.</p>"
     + "<h2>3. Pick the right band for the time of day</h2><table><thead><tr><th>When</th><th>Try these bands</th></tr></thead><tbody>"
@@ -3179,6 +3180,82 @@ if (AMDB) (function () {
   }));
   urls.push("/listening-guides/");
   console.log("Listening guides: " + built.length + " regions");
+})();
+
+// 9) "Got a new shortwave radio?" first-night page, rebuilt nightly from the schedule
+(function () {
+  function khz(f) { return Math.round(parseFloat(f) * 1000); }
+  function ut(m) { m = ((m % 1440) + 1440) % 1440; return ("0" + Math.floor(m / 60)).slice(-2) + ("0" + (m % 60)).slice(-2); }
+  function lt(m, off) { var t = ((m + off * 60) % 1440 + 1440) % 1440, h = Math.floor(t / 60), mm = t % 60; return (h % 12 || 12) + ":" + ("0" + mm).slice(-2) + (h < 12 ? " am" : " pm"); }
+  function ov(r, a, b) { var rs = r.e > r.s ? [[r.s, r.e]] : [[r.s, 1440], [0, r.e]]; return rs.some(function (q) { return q[0] < b && q[1] > a; }); }
+  var UTIL = [[2850, 3025], [3400, 3500], [4063, 4438], [4650, 4700], [5450, 5730], [6200, 6525], [6525, 6765], [6850, 7000], [8195, 9040], [10005, 10100], [11175, 11400], [12230, 13360], [15010, 15100], [16360, 17410], [17900, 18030], [21924, 22000]];
+  function ok(r) { var k = khz(r.freq); return r.type === "International" && !UTIL.some(function (u) { return k >= u[0] && k <= u[1]; }) && !/pirate|numbers|spy|trading|iqaluit|volmet|time signal|mystery/i.test(r.stn); }
+  var NA = { "North America": 1, "E. North America": 1, "W. North America": 1, "C. North America": 1, "USA": 1, "Americas": 1, "Am": 1, "Worldwide": 1 };
+  // English, aimed at North America, on the air in the US evening (0000-0500 UTC = 7 pm-midnight Eastern, 4-9 pm Pacific)
+  var R = SCH.filter(function (r) { return ok(r) && r.lang === "English" && NA[r.tgt] && ov(r, 0, 300); });
+  var base = function (n) { return n.replace(/\s+\d+\s+Nashville, TN$/, " Nashville, TN").replace(/^WBCQ .*/, "WBCQ The Planet"); };
+  var by = {}; R.forEach(function (r) { var k = base(r.stn); (by[k] = by[k] || []).push(r); });
+  var picks = Object.keys(by).sort(function (a, b) { return by[b].length - by[a].length || (a < b ? -1 : 1); }).slice(0, 9).map(function (k) {
+    var seen = {}, L = by[k].filter(function (r) { var q = khz(r.freq); if (seen[q]) return false; seen[q] = 1; return true; }).sort(function (a, b) { return khz(a.freq) - khz(b.freq); }).slice(0, 2);
+    return [k, L];
+  });
+  function stnA(n) { var sl = slug(n); return fs.existsSync(path.join(OUT, "stations", sl, "index.html")) ? "<a href=\"/stations/" + sl + "/\">" + esc(n) + "</a>" : esc(n); }
+  var rows = [];
+  picks.forEach(function (x) { x[1].forEach(function (r, i) { rows.push("<tr><td>" + (i === 0 ? "<strong>" + stnA(x[0]) + "</strong>" : "") + "</td><td style=\"white-space:nowrap\"><a href=\"/frequency/" + khz(r.freq) + "-khz/\">" + khz(r.freq) + " kHz</a><br><span style=\"font-size:.75rem;color:#8a94a6\">" + (((r.e - r.s) + 1440) % 1440 === 0 ? "24 h" : ut(r.s) + "\u2013" + ut(r.e) + " UTC") + "</span></td><td style=\"white-space:nowrap\">" + (((r.e - r.s) + 1440) % 1440 === 0 ? "all evening" : lt(r.s, -5) + " ET<br>" + lt(r.s, -8) + " PT") + "</td></tr>"); }); });
+  var h2 = function (t, id) { return "<h2" + (id ? " id=\"" + id + "\"" : "") + ">" + t + "</h2>"; };
+  var revs = [["zhiwhis-zws-a330", "ZHIWHIS ZWS-A330"], ["xhdata-d-219", "XHDATA D-219"], ["zhiwhis-zws-802", "ZHIWHIS ZWS-802"], ["choyong-lc100", "Choyong LC100"], ["choyong-wt2", "Choyong WT2"], ["elecevolve-mlite-880", "Elecevolve MLite 880"], ["elecevolve-rt-880x", "Elecevolve RT-880X"], ["radioddity-gs-10b-pro", "Radioddity GS-10B Pro"]].filter(function (x) { return fs.existsSync(path.join(OUT, "reviews", x[0], "index.html")); });
+  var qa = "Fully extend the telescopic antenna, stand near a window, and after dark tune the 49 meter band (5900 to 6200 kHz) and the 31 meter band (9400 to 9900 kHz) slowly. Tonight, " + picks.length + " English-language stations are scheduled for North America in the evening, including " + picks.slice(0, 3).map(function (x) { return x[0] + " on " + khz(x[1][0].freq) + " kHz"; }).join(", ") + ". On AM, set the tuning step to 10 kHz and look for distant stations after sunset.";
+  var b = "<p style=\"" + AM_QA + "\"><strong>Quick answer:</strong> " + esc(qa) + "</p>"
+    + "<p>Just unwrapped a shortwave radio? Welcome to the hobby. This page gets you from the box to your first distant station tonight. It takes about 15 minutes, and the station list below updates every night from the live schedule.</p>"
+    + h2("1. The first 10 minutes", "setup") + "<ol style=\"line-height:1.75\">"
+    + "<li><strong>Charge it or put in fresh batteries.</strong> Then unplug the USB cable before you listen: many chargers make a buzz that covers weak stations.</li>"
+    + "<li><strong>Pull the telescopic antenna all the way out.</strong> Shortwave needs every inch of it. (For AM, the antenna is a ferrite rod inside the radio, so the whip doesn't matter there.)</li>"
+    + "<li><strong>Set the AM tuning step to 10 kHz.</strong> In North and South America, AM stations are 10 kHz apart. Some radios ship set to 9 kHz for other parts of the world and then miss most stations here. Your manual explains how to change it; on many models it is a long press on a step or band button with the radio off.</li>"
+    + "<li><strong>Set the clock.</strong> Shortwave schedules use UTC. Some radios show two clocks, so set one to UTC. Right now UTC is 5 hours ahead of Eastern time and 8 hours ahead of Pacific (one hour less during daylight time).</li>"
+    + "<li><strong>Move away from electronics.</strong> TVs, LED bulbs, routers and computers all make radio noise. A window, a porch or a back yard makes a big difference.</li></ol>"
+    + h2("2. Stations to try tonight", "tonight") + "<p>English broadcasts aimed at North America in the evening, from the current " + esc(SEASON.label) + " schedule. Times are when each broadcast starts, shown in UTC and in Eastern / Pacific time. Reception depends on conditions, so try several.</p>"
+    + "<div style=\"overflow-x:auto\"><table><thead><tr><th>Station</th><th>Frequency</th><th>Starts</th></tr></thead><tbody>" + rows.join("") + "</tbody></table></div>"
+    + "<p style=\"font-size:.9rem\">See everything on the air right now with the <a href=\"/?page=now\">live tracker</a>, or tonight's full list on the <a href=\"/tonight/\">tonight page</a>. For a plan in your own time zone, open your <a href=\"/listening-guides/\">regional listening guide</a>.</p>"
+    + h2("3. Where to tune, and when") + "<ul style=\"line-height:1.75\">"
+    + "<li><strong>After dark:</strong> the 49 m band (5900 to 6200 kHz), 41 m (7200 to 7450 kHz) and 31 m (9400 to 9900 kHz). This is where most beginners hear their first stations.</li>"
+    + "<li><strong>Daytime:</strong> the higher bands, 25 m (11600 to 12100 kHz), 19 m (15100 to 15800 kHz) and 16 m (17480 to 17900 kHz).</li>"
+    + "<li><strong>Tune slowly.</strong> Use 5 kHz steps on shortwave and pause on anything that sounds like a voice or music. Then check what you heard on the <a href=\"/frequency/\">frequency pages</a>.</li></ul>"
+    + "<p>Why the bands change with the time of day: <a href=\"/?page=propagation\">propagation and the gray line</a>.</p>"
+    + h2("4. \"I only hear static\": quick fixes", "static") + "<ul style=\"line-height:1.75\">"
+    + "<li><strong>Wrong band for the time of day.</strong> Higher bands go quiet at night; lower bands are weak in the middle of the day. Swap between 49 m and 19 m to test.</li>"
+    + "<li><strong>Indoors near electronics.</strong> Walk the radio to a window or outside. If the noise drops, it was coming from inside the house.</li>"
+    + "<li><strong>Charging while listening.</strong> Unplug the USB cable and run on battery.</li>"
+    + "<li><strong>Antenna not extended,</strong> or folded down. Pull it all the way out and try different angles.</li>"
+    + "<li><strong>Bad conditions.</strong> Geomagnetic storms can wipe out the bands for a day or two. Check <a href=\"/?page=propagation\">current conditions</a>, and try again tomorrow night.</li>"
+    + "<li><strong>Still nothing?</strong> Add a few meters of wire clipped to the whip and run it out a window. It is the cheapest big upgrade there is. More ideas: <a href=\"/best-antennas-for-apartments/\">antennas for small spaces</a>.</li></ul>"
+    + h2("5. What the buttons mean") + "<ul style=\"line-height:1.75\">"
+    + "<li><strong>ATS / ETM / auto scan:</strong> scans a band and stores what it finds. Run it after dark on shortwave so it catches the evening stations.</li>"
+    + "<li><strong>Bandwidth / filter:</strong> narrower cuts interference from a station next door; wider sounds better on a strong signal.</li>"
+    + "<li><strong>SSB (USB / LSB):</strong> for ham radio, aviation and marine voice. Broadcast stations use regular AM. See <a href=\"/best-ssb-shortwave-radio/\">SSB radios explained</a>.</li>"
+    + "<li><strong>Sync AM:</strong> reduces fading distortion on weak broadcast stations, if your radio has it.</li>"
+    + "<li><strong>Fine tune / 1 kHz step:</strong> centers a station exactly, useful for weak signals.</li>"
+    + "<li><strong>LW and MW:</strong> MW is the regular AM band; LW (longwave) is mostly used outside the Americas.</li></ul>"
+    + h2("6. Your first AM DX tonight", "am") + "<p>Your new radio is also an AM DX receiver. After sunset, AM signals travel hundreds of miles.</p><ol style=\"line-height:1.75\">"
+    + "<li>Find the stations that reach you: search your ZIP in the <a href=\"/am/stations/\">AM station finder</a> with <strong>Night</strong> selected.</li>"
+    + "<li>Hear something you don't recognize? Type the frequency in the finder with your ZIP code to see the most likely station.</li>"
+    + "<li>Turn the radio slowly: AM signals fade and peak as the built-in antenna points different ways. Log what you hear in your free <a href=\"/am/log/\">AM DX log</a>.</li></ol>"
+    + (revs.length ? h2("7. Got one of these radios?") + "<p>Our hands-on reviews include setup tips for each model:</p><div class=\"tags\">" + revs.map(function (x) { return "<a href=\"/reviews/" + x[0] + "/\">" + esc(x[1]) + "</a>"; }).join("") + "</div>" : "")
+    + h2("Where to go next") + "<ul style=\"line-height:1.75\"><li><a href=\"/shortwave-listening-guide/\">The complete beginner's guide</a></li><li><a href=\"/listening-guides/\">Listening guide for your region</a></li><li><a href=\"/how-to-listen-to-shortwave-radio-online/\">Listen online through remote receivers</a></li><li><a href=\"/am/\">AM DXing</a> and clubs like <a href=\"/am/#clubs\">IRCA</a></li></ul>";
+  var f = [
+    ["How do I use my new shortwave radio?", "Charge it, pull the telescopic antenna all the way out, stand near a window, and after dark tune the 49 and 31 meter bands slowly in 5 kHz steps. Set the AM step to 10 kHz if you are in the Americas."],
+    ["Why can't I hear anything on my new shortwave radio?", "The usual causes are listening on the wrong band for the time of day, being indoors near electronics, listening while it charges, or poor conditions. Try the 49 meter band after dark next to a window, on battery power."],
+    ["What shortwave stations can I hear tonight?", "In the current schedule, English broadcasts aimed at North America in the evening include " + picks.slice(0, 5).map(function (x) { return x[0] + " (" + khz(x[1][0].freq) + " kHz)"; }).join(", ") + "."],
+    ["Should I set my radio to 9 kHz or 10 kHz on AM?", "10 kHz in North, Central and South America, where AM stations are spaced 10 kHz apart. 9 kHz is used in Europe, Africa, Asia and Oceania."]
+  ];
+  b += seoFaqHtml(f) + seoFaqLd(f);
+  write("new-shortwave-radio/index.html", shell({
+    title: "Got a New Shortwave Radio? Your First Night (Start Here)",
+    desc: "Just got a shortwave radio? Set it up in 10 minutes, see which stations you can hear tonight, fix static, and try your first AM DX.",
+    canonical: "/new-shortwave-radio/", kicker: "Start Here \u00b7 New Radio", h1: "Got a New <span style=\"color:#c0392b\">Shortwave Radio?</span>", bodyHtml: b,
+    breadcrumbs: [["Home", "/"], ["Beginner's Guide", "/shortwave-listening-guide/"], ["New Radio", "/new-shortwave-radio/"]]
+  }));
+  urls.push("/new-shortwave-radio/");
+  console.log("New radio page: " + picks.length + " stations tonight");
 })();
 
 // ── Handheld radios with shortwave (/handheld-radios-with-shortwave/) ──
@@ -5525,7 +5602,7 @@ urls.push("/bands/");
     + "<h2 style=\"" + h2s + "\">Shortwave radio: the basics</h2>"
     + "<p style=\"" + fs1 + ";margin-bottom:.8rem\"><strong>Shortwave radio</strong> is broadcasting on frequencies of roughly 2.3 to 26 MHz. These signals bounce off the ionosphere, so one transmitter can be heard on another continent with no internet or satellite. In the current " + esc(SEASON.label) + " season schedule, " + allStn.length + " shortwave radio stations use " + allFreq.length + " frequencies" + (SEG.langList.length ? " in " + SEG.langList.length + " languages" : "") + ". The busiest band is " + bandCnt[0][0] + " (" + bandCnt[0][1] + " frequencies), followed by " + bandCnt[1][0] + " and " + bandCnt[2][0] + ".</p>"
     + "<p style=\"" + fs1 + ";margin-bottom:.8rem\"><strong>What you need:</strong> any radio with a shortwave (SW) band and its telescopic antenna is enough to start; a few meters of wire out a window helps a lot. No license is needed to listen. No radio? <a style=\"" + lk + "\" href=\"/listen-online/\">Listen to shortwave radio online</a> through a free web receiver.</p>"
-    + "<p style=\"" + fs1 + ";margin-bottom:.8rem\"><strong>When to listen:</strong> the lower <a style=\"" + lk + "\" href=\"/bands/\">shortwave bands</a> (49 m, 41 m, 31 m) are best after dark; the higher bands (25 m, 19 m, 16 m) in daylight. Schedules are in UTC. Start with the <a style=\"" + lk + "\" href=\"/shortwave-listening-guide/\">beginner's guide</a>, browse all <a style=\"" + lk + "\" href=\"/stations/\">shortwave radio stations</a>, or pick a radio from our <a style=\"" + lk + "\" href=\"/best-shortwave-radios-for-beginners/\">best shortwave radios for beginners</a>.</p>"
+    + "<p style=\"" + fs1 + ";margin-bottom:.8rem\"><strong>When to listen:</strong> the lower <a style=\"" + lk + "\" href=\"/bands/\">shortwave bands</a> (49 m, 41 m, 31 m) are best after dark; the higher bands (25 m, 19 m, 16 m) in daylight. Schedules are in UTC. Just got a radio? Start with <a style=\"" + lk + "\" href=\"/new-shortwave-radio/\">your first night with a new shortwave radio</a>, then the <a style=\"" + lk + "\" href=\"/shortwave-listening-guide/\">beginner's guide</a>, browse all <a style=\"" + lk + "\" href=\"/stations/\">shortwave radio stations</a>, or pick a radio from our <a style=\"" + lk + "\" href=\"/best-shortwave-radios-for-beginners/\">best shortwave radios for beginners</a>.</p>"
     + "<h2 style=\"" + h2s + "\">What is ShortwaveHQ?</h2>"
     + "<p style=\"" + fs1 + ";margin-bottom:.8rem\">ShortwaveHQ is a free, independent shortwave radio schedule search and directory. It lists <strong>" + allStn.length + " stations</strong> broadcasting on <strong>" + allFreq.length + " frequencies</strong> in the <strong>" + esc(SEASON.label) + "</strong> season (" + esc(String(SEASON.valid).replace(/^Valid /, "valid ")) + "), built from the public EIBI broadcast schedule and refreshed daily. Every schedule time is in UTC. Search by frequency, station, language or target region, check who is on the air right now, and open any broadcast on a free online receiver (WebSDR or KiwiSDR) without owning a radio.</p>"
     + "<p style=\"" + fs1 + ";margin-bottom:.8rem\">Schedules show what stations plan to transmit. Actual reception depends on your location, the time of day and current propagation, and stations can change plans without notice, so treat the data as a guide and verify against each station’s own announcements.</p>";
