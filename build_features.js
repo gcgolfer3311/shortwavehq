@@ -317,9 +317,12 @@ module.exports = function (C) {
     // ═══ GLOSSARY ═══
     var GL = JSON.parse(fs.readFileSync(path.join(C.ROOT, "data", "glossary.json"), "utf8"));
     var GBY = {}; GL.forEach(function (g) { GBY[g.slug] = g; });
+    var GL_ANT = { "longwire-antenna": 1, "dipole-antenna": 1, "loop-antenna": 1, "active-antenna": 1, "balun-unun": 1, "rfi": 1 };
+    var GL_RAD = { "ssb": 1, "bfo": 1, "synchronous-detection": 1, "bandwidth": 1, "sensitivity": 1, "selectivity": 1, "dynamic-range": 1, "dsp-radio": 1, "am": 1, "shortwave": 1, "swl": 1, "dx": 1, "meter-band": 1, "fading": 1, "utility-stations": 1, "cw": 1, "rtty": 1, "tropical-bands": 1, "pirate-radio": 1, "numbers-station": 1 };
     GL.forEach(function (g) {
       var rel = (g.rel || []).filter(function (s) { return GBY[s]; });
-      var body = "<p class=\"lede\"><strong>" + esc(g.t) + ":</strong> " + esc(g.s) + "</p>" + g.b
+      var gbx = !C.hearBetter ? "" : GL_ANT[g.slug] ? C.hearBetter("sw", "Put this to work: antennas that help") : GL_RAD[g.slug] ? C.hearBetter("radio", "Radios that have this covered") : "";
+      var body = "<p class=\"lede\"><strong>" + esc(g.t) + ":</strong> " + esc(g.s) + "</p>" + g.b + gbx
         + (g.links && g.links.length ? "<h2>Use it on ShortwaveHQ</h2><div class=\"tags\">" + g.links.map(function (l) { return "<a href=\"" + l[1] + "\">" + esc(l[0]) + "</a>"; }).join("") + "</div>" : "")
         + (rel.length ? "<h2>Related terms</h2><div class=\"tags\">" + rel.map(function (s) { return "<a href=\"/glossary/" + s + "/\">" + esc(GBY[s].t) + "</a>"; }).join("") + "</div>" : "")
         + (g.faq && g.faq.length && C.seoFaqHtml ? C.seoFaqHtml(g.faq) + C.seoFaqLd(g.faq) : "")

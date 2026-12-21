@@ -22,6 +22,30 @@ var GEAR_PICKS = [
 // Amazon.co.jp Associates tracking ID (ends in -22). Empty = plain
 // amazon.co.jp search links with no tag and no JP disclosure line.
 var JP_TAG = "shortwave1877-22";
+var AMZ_TAG = "shortwave1877-20";
+function amzSearch(q) { return "https://www.amazon.com/s?k=" + encodeURIComponent(q) + "&tag=" + AMZ_TAG; }
+var HB_ITEMS = {
+  sw: [
+    ["Outdoor wire antenna", "Longwire antenna kit", "Wire clipped to your radio\u2019s antenna and run outdoors or out a window is the biggest single upgrade for most portables.", "https://www.amazon.com/dp/B07PZ96BZZ?tag=" + AMZ_TAG],
+    ["Noisy house or apartment", "Shortwave loop antenna", "A loop antenna usually picks up less of the buzz from chargers, LED lights and TVs than a plain wire does.", amzSearch("shortwave loop antenna")],
+    ["Fading, weak signals", "Tecsun PL-330", "Synchronous AM steadies fading stations and SSB opens up ham and utility signals, in a pocket-size radio.", "https://www.amazon.com/dp/B0921HN6QM?tag=" + AMZ_TAG]
+  ],
+  am: [
+    ["Distant AM at night", "Tecsun AN-200 loop", "A tuned loop that sits next to your radio. Turn it to boost the station you want and null the one you don\u2019t.", amzSearch("Tecsun AN-200 AM loop antenna")],
+    ["Better AM filters", "Tecsun PL-330", "Narrow bandwidths and synchronous AM help split two stations on the same channel.", "https://www.amazon.com/dp/B0921HN6QM?tag=" + AMZ_TAG],
+    ["Electrical buzz", "Noise-cancelling loop", "Shielded loops reject nearby electrical noise better than a radio\u2019s built-in antenna.", amzSearch("AM loop antenna shielded")]
+  ],
+  radio: [
+    ["Tested by us", "ZHIWHIS ZWS-A330", "Shortwave with SSB plus VHF/UHF and recording, tested hands-on by ShortwaveHQ.", "https://www.amazon.com/dp/B0H8ZPQZTP?tag=" + AMZ_TAG],
+    ["Best all-round", "Tecsun PL-330", "Full shortwave, SSB and synchronous AM in a pocket-size radio.", "https://www.amazon.com/dp/B0921HN6QM?tag=" + AMZ_TAG],
+    ["Best value with SSB", "XHDATA D-808", "Full shortwave with SSB, plus the aircraft band, at a budget price.", "https://www.amazon.com/dp/B0DCFZYMHY?tag=" + AMZ_TAG]
+  ]
+};
+var JP_BOX_PICKS = [
+  ["初心者・持ち歩きに", "Tecsun PL-330", "手のひらサイズで短波の全域を受信。SSB と同期検波にも対応します。"],
+  ["SSB と航空無線も", "XHDATA D-808", "SSB に加えて航空無線のバンドも受信できる、手ごろな価格帯のラジオです。"],
+  ["室内のノイズ対策に", "短波用ループアンテナ", "ループアンテナは、家電などのノイズを拾いにくいのが特長です。"]
+];
 
 // Black Friday / Cyber Monday banner. Shown only on builds inside the
 // window (the nightly rebuild removes it automatically afterwards).
@@ -445,6 +469,12 @@ var SWLOG_JS = "<style>.swlg{font:600 .62rem 'IBM Plex Mono',monospace;backgroun
 function shell(opts) {
   // opts: title, desc, canonical, h1, kicker, bodyHtml, breadcrumbs [[name,url],...]
   if (opts.bodyHtml && opts.bodyHtml.indexOf("data-swlg") >= 0) opts.bodyHtml += SWLOG_JS;
+  // Japanese pages without an Amazon.co.jp link get the JP radio box right after their first table.
+  if (opts.lang === "ja" && JP_TAG && opts.bodyHtml && !/amazon\.co\.jp/.test(opts.bodyHtml)) {
+    var jb = opts.bodyHtml, ti = jb.indexOf("</table>");
+    if (ti >= 0) { ti += 8; if (jb.slice(ti, ti + 6) === "</div>") ti += 6; opts.bodyHtml = jb.slice(0, ti) + jpGearBox() + jb.slice(ti); }
+    else opts.bodyHtml = jb + jpGearBox();
+  }
   opts.title = fitTitle(opts.title);
   opts.desc = fitDesc(opts.desc);
   var bc = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [] };
@@ -812,7 +842,7 @@ function hubValidYt(id) { return /^[A-Za-z0-9_-]{6,20}$/.test(String(id || ""));
 console.log("Station hubs: " + HUB_ORDER.length + " stations" + (TNE ? "" : " (engine missing: best-frequency tables skipped)"));
 
 // ── 6. Station pages ─────────────────────────────────────────────
-var FX = require("./build_features.js")({ SITE: SITE, SEASON: SEASON, esc: esc, kHz: kHz, write: write, ROOT: __dirname, seoFaqHtml: seoFaqHtml, seoFaqLd: seoFaqLd });
+var FX = require("./build_features.js")({ SITE: SITE, SEASON: SEASON, esc: esc, kHz: kHz, write: write, ROOT: __dirname, seoFaqHtml: seoFaqHtml, seoFaqLd: seoFaqLd, hearBetter: hearBetter });
 for (var sn = 0; sn < stationNames.length; sn++) {
   var name = stationNames[sn];
   // Skip placeholder/junk station names entirely
@@ -1000,7 +1030,7 @@ for (var sn = 0; sn < stationNames.length; sn++) {
     + glanceHtml
     + hubHtml
     + scanMentions(SCANS_BY_STATION[name], esc(name))
-    + "<h2>" + esc(name) + " \u2014 Full " + YR + " Schedule</h2><p style=\"font-size:.85rem\">Tap <strong>.ics</strong> to add a broadcast to Apple, Outlook or another calendar app (with a 10-minute reminder), or <strong>Google</strong> for Google Calendar. Calendar times show in your own time zone.</p>" + tbl
+    + "<h2>" + esc(name) + " \u2014 Full " + YR + " Schedule</h2><p style=\"font-size:.85rem\">Tap <strong>.ics</strong> to add a broadcast to Apple, Outlook or another calendar app (with a 10-minute reminder), or <strong>Google</strong> for Google Calendar. Calendar times show in your own time zone.</p>" + tbl + hearBetter("sw")
     + (hub ? "" : seoFaqHtml([statusFaq].concat(glanceFaq ? [glanceFaq] : [])) + seoFaqLd([statusFaq].concat(glanceFaq ? [glanceFaq] : [])))
     + hubFaqHtml + hubLd
     + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/stations/\">All Stations</a><a href=\"/frequency/\">All Frequencies</a><a href=\"/bands/\">Shortwave Bands</a><a href=\"/\">Live Search &amp; Band Conditions</a></div>"
@@ -1166,7 +1196,7 @@ for (var fk = 0; fk < freqKeys.length; fk++) {
     + "<p><a class=\"cta o\" href=\"http://websdr.ewi.utwente.nl:8901/?tune=" + khz + "am\" target=\"_blank\" rel=\"nofollow noopener\">Tune it on Twente WebSDR</a><a class=\"cta o\" href=\"http://rx.linkfanel.net/\" target=\"_blank\" rel=\"nofollow noopener\">or pick a KiwiSDR and tune " + khz + " kHz</a></p>"
     + freqIdHtml(khz, rows2)
     + scanMentions(SCANS_BY_FREQ[String(khz)], khz + " kHz")
-    + "<h2>" + YR + " Schedule for " + khz + " kHz</h2>" + tbl2
+    + "<h2>" + YR + " Schedule for " + khz + " kHz</h2>" + tbl2 + hearBetter("sw")
     + "<h2>Nearby Frequencies</h2>" + nav
     + "<div class=\"tags\"><a href=\"/listen-online/\">Listen to shortwave radio online free</a><a href=\"/how-to-listen-to-shortwave-radio-online/\">How to listen online</a><a href=\"/stations/\">Shortwave stations on air now</a></div>"
     + gearBox("Radios that can tune " + khz + " kHz", "Every radio here covers " + khz + " kHz. A few metres of wire as an outdoor antenna makes a bigger difference than the radio.", +khz);
@@ -1303,6 +1333,34 @@ function gearCovers(r, khz) {
 function gearBuy(slug) {
   var r = GEAR[slug]; if (!r || !/amazon\.com\/dp\//.test(r.buy || "")) return "";
   return "<p><a class=\"cta amz\" href=\"" + esc(r.buy) + "\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Check " + esc(r.name) + " price on Amazon \u2192</a> <a class=\"cta o\" href=\"/radios/" + r.slug + "/\">" + esc(r.name) + " specs</a></p>";
+}
+// ── "Can't hear it well?" accessory box: placed right under schedule tables, where listeners
+// who already own a radio decide what to do next. Amazon search links carry the tag; no prices.
+function hearBetter(kind, title) {
+  var it = HB_ITEMS[kind] || HB_ITEMS.sw;
+  return "<div class=\"hb\" style=\"background:#181c22;border:1px solid #3a4252;border-left:4px solid #FF9900;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1.2rem\">"
+    + "<div style=\"font-family:'Syne',sans-serif;font-weight:800;color:#fff;font-size:.98rem;margin-bottom:.15rem\">" + esc(title || "Can\u2019t hear it well? What actually helps") + "</div>"
+    + "<div style=\"display:flex;flex-wrap:wrap;gap:.6rem;margin:.5rem 0 .3rem\">"
+    + it.map(function (x) {
+      return "<div style=\"flex:1 1 200px;min-width:0;background:#111418;border:1px solid #2c333f;border-radius:5px;padding:.6rem .7rem\">"
+        + "<div style=\"font-weight:700;color:#fff;font-size:.88rem\">" + esc(x[1]) + "</div>"
+        + "<p style=\"font-size:.78rem;margin:.25rem 0 .45rem;line-height:1.45\"><strong style=\"color:#ece6dc\">" + esc(x[0]) + ".</strong> " + esc(x[2]) + "</p>"
+        + "<a href=\"" + esc(x[3]) + "\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:700;color:#FF9900\">See it on Amazon \u2192</a></div>";
+    }).join("")
+    + "</div><p style=\"font-size:.68rem;color:#9c8e81;margin:.2rem 0 0\">Affiliate links: ShortwaveHQ earns from qualifying Amazon purchases at no extra cost to you." + (kind === "am" ? " More in our <a href=\"/am/loop-antennas/\">AM loop antenna guide</a>." : kind === "radio" ? " More in our <a href=\"/radios/\">radio database</a>." : " More in our <a href=\"/best-antennas-for-apartments/\">antenna guide</a>.") + "</p></div>";
+}
+// Japanese pages: Amazon.co.jp search links with the JP tag.
+function jpGearBox(title) {
+  return "<div style=\"background:#181c22;border:1px solid #3a4252;border-left:4px solid #FF9900;border-radius:6px;padding:.8rem 1rem;margin:.8rem 0 1.2rem\" lang=\"ja\">"
+    + "<div style=\"font-weight:800;color:#fff;font-size:.98rem\">" + esc(title || "この放送を聞くためのラジオ") + "</div>"
+    + "<div style=\"display:flex;flex-wrap:wrap;gap:.6rem;margin:.5rem 0 .3rem\">"
+    + JP_BOX_PICKS.map(function (x) {
+      return "<div style=\"flex:1 1 200px;min-width:0;background:#111418;border:1px solid #2c333f;border-radius:5px;padding:.6rem .7rem\">"
+        + "<div style=\"font-weight:700;color:#fff;font-size:.88rem\">" + esc(x[1]) + "</div>"
+        + "<p style=\"font-size:.78rem;margin:.25rem 0 .45rem;line-height:1.5\"><strong style=\"color:#ece6dc\">" + esc(x[0]) + "：</strong>" + esc(x[2]) + "</p>"
+        + "<a href=\"https://www.amazon.co.jp/s?k=" + encodeURIComponent(x[1] === "短波用ループアンテナ" ? "短波 ループアンテナ" : x[1]) + "&amp;tag=" + encodeURIComponent(JP_TAG) + "\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"font-size:.74rem;font-weight:700;color:#FF9900\">Amazon.co.jp で見る \u2192</a></div>";
+    }).join("")
+    + "</div><p style=\"font-size:.68rem;color:#9c8e81;margin:.2rem 0 0\">Amazonのアソシエイトとして、ShortwaveHQは適格販売により収入を得ています。<a href=\"/ja/best-radios/\">おすすめの短波ラジオ</a>もご覧ください。</p></div>";
 }
 function gearBox(headline, intro, khz, am) {
   var items = GEAR_PICKS.filter(function (p) { var r = GEAR[p[0]]; return r && /amazon\.com\/dp\//.test(r.buy || "") && (!khz || gearCovers(r, khz)) && (!am || /kHz/.test(r.mw || "")); });
@@ -2683,7 +2741,7 @@ if (AMDB) (function () {
       ["What are the most powerful AM stations in " + nm + "?", big.length ? "The 50,000-watt AM stations in " + nm + " are " + bigTxt + "." : "No AM station in " + nm + " runs 50,000 watts. The full list above shows each station's day and night power."],
       ["Which AM stations in " + nm + " are on at night?", night + " of " + nm + "'s AM stations are licensed to broadcast at night; the Night power column above shows their power. Daytime-only stations show “Off” at night."]
     ];
-    b += seoFaqHtml(f) + seoFaqLd(f)
+    b += hearBetter("am", "Want to hear more of these stations? What actually helps") + seoFaqHtml(f) + seoFaqLd(f)
       + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/am/stations/\">AM Stations Near Me</a><a href=\"/am/clear-channel-stations/\">Clear-Channel Stations</a><a href=\"/am/\">AM DXing Hub</a><a href=\"/am-radio-dx-guide/\">AM DX Guide</a><a href=\"/am/loop-antennas/\">Loop Antennas</a></div>";
     write("am/stations/" + stSlug[st] + "/index.html", shell({
       title: "AM Radio Stations in " + nm + ": Full List (" + L.length + " Stations)",
@@ -2771,7 +2829,7 @@ if (AMDB) (function () {
       + note
       + "<h2>All stations on " + f + " kHz</h2><div style=\"overflow-x:auto\"><table><thead><tr><th>Call sign</th><th>City</th><th>Day</th><th>Night</th><th>Class</th></tr></thead><tbody>"
       + L.map(function (r) { return "<tr><td><strong>" + esc(r[1]) + "</strong>" + amNote(r) + "</td><td>" + stLink(r) + "</td><td>" + kwT(r[7]) + "</td><td>" + kwT(r[8]) + "</td><td>" + (r[9] === "A" ? "<a href=\"/am/clear-channel-stations/\">A</a>" : esc(r[9])) + "</td></tr>"; }).join("")
-      + "</tbody></table></div>"
+      + "</tbody></table></div>" + hearBetter("am", "Hearing a jumble on " + f + " kHz? What actually helps")
       + (CAf.length ? "<h2>Canadian stations on " + f + " kHz</h2><p>" + CAf.length + " Canadian AM station" + (CAf.length === 1 ? " is" : "s are") + " listed as operational on this channel. They are included in the ZIP tool above.</p><div style=\"overflow-x:auto\"><table><thead><tr><th>Call sign</th><th>City</th><th>Day</th><th>Night</th><th>Class</th></tr></thead><tbody>"
         + CAf.map(function (r) { return "<tr><td><strong>" + esc(r[1]) + "</strong>" + amNote(r) + "</td><td>" + esc(r[3]) + ", " + r[4] + "</td><td>" + kwT(r[7]) + "</td><td>" + kwT(r[8]) + "</td><td>" + (r[9] ? esc(r[9]) : "\u2014") + "</td></tr>"; }).join("") + "</tbody></table></div>" : "")
       + "<p style=\"font-size:.85rem\">Nearby channels: " + (freqs.indexOf(f) > 0 ? "<a href=\"/am/frequency/" + freqs[freqs.indexOf(f) - 1] + "-khz/\">\u2190 " + freqs[freqs.indexOf(f) - 1] + " kHz</a>" : "") + (freqs.indexOf(f) < freqs.length - 1 ? " \u00b7 <a href=\"/am/frequency/" + freqs[freqs.indexOf(f) + 1] + "-khz/\">" + freqs[freqs.indexOf(f) + 1] + " kHz \u2192</a>" : "") + " \u00b7 <a href=\"/am/frequency/\">All AM frequencies</a></p>" + src + (CAf.length ? CA_SRC : "");
@@ -2779,7 +2837,7 @@ if (AMDB) (function () {
       ["What station is " + f + " AM?", qa],
       ["How do I know which " + f + " AM station I'm hearing?", "Listen at the top of the hour, when US stations must give their call sign. Use the tool on this page to rank the " + f + " kHz stations by power and distance from your ZIP code, and turn your radio or loop antenna: the direction of the strongest signal points to the station."]
     ];
-    b += seoFaqHtml(fq) + seoFaqLd(fq) + amTags + guessJs + AMLOG_JS;
+    b += seoFaqHtml(fq) + seoFaqLd(fq) + gearBox("Radios for AM DXing", "Each of these covers the full AM band. For distant stations at night, add an <a href=\"/am/loop-antennas/\">indoor loop antenna</a>.", 0, true) + amTags + guessJs + AMLOG_JS;
     write("am/frequency/" + f + "-khz/index.html", shell({
       title: f + " AM Radio Stations: Who's on " + f + " kHz?",
       desc: "Every US AM station on " + f + " kHz (" + L.length + "), with city and day and night power from FCC data, plus a ZIP tool to work out which " + f + " AM station you're hearing.",
@@ -5386,7 +5444,7 @@ for (var ai = 0; ai < ARTICLES.length; ai++) {
   aIndexList += "<a href=\"/articles/" + art.slug + "/\" style=\"display:block;padding:1rem;background:#fff;border:1px solid #c8c0b0;border-radius:6px;margin-bottom:.7rem;text-decoration:none;color:#0a0b0e\"><div style=\"font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:#9c8e81;margin-bottom:.3rem\">" + art.date + "</div><div style=\"font-family:Syne,sans-serif;font-weight:800;font-size:1.02rem;margin-bottom:.4rem\">" + esc(art.title) + "</div><div style=\"font-size:.85rem;color:#4a4238;line-height:1.6\">" + esc(art.summary) + "</div></a>";
   var aBy = art.author ? "<p style=\"font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.04em;color:#6b5f52;margin:-.2rem 0 1.1rem\">By " + (art.author === "Michael Smith" ? "<a href=\"/about/\">Michael Smith (KM7FMJ)</a>" : esc(art.author)) + " \u00b7 " + new Date(art.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }) + (art.updated ? " \u00b7 Updated " + new Date(art.updated + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }) : "") + (art.readMins ? " \u00b7 " + art.readMins + " min read" : "") + "</p>" : "";
   var aLd = "<script type=\"application/ld+json\">" + JSON.stringify({ "@context": "https://schema.org", "@type": "NewsArticle", "headline": art.title, "description": art.summary, "datePublished": art.date, "dateModified": art.updated || art.date, "image": [SITE + "/og-image.png"], "mainEntityOfPage": SITE + "/articles/" + art.slug + "/", "author": art.author ? (art.author === "Michael Smith" ? { "@type": "Person", "@id": SITE + "/about/#michael", "name": "Michael Smith (KM7FMJ)", "url": SITE + "/about/" } : { "@type": "Person", "name": art.author }) : { "@type": "Organization", "name": "ShortwaveHQ" }, "publisher": { "@type": "Organization", "name": "ShortwaveHQ", "url": SITE, "logo": { "@type": "ImageObject", "url": SITE + "/og-image.png" } } }).replace(/</g, "\\u003c") + "</script>";
-  var aBody = aBy + art.bodyHtml + aLd + "<p style=\"background:#fff;border:1px solid #c8c0b0;border-left:4px solid #FF4500;border-radius:4px;padding:.7rem 1rem\"><strong>Discuss this story</strong> on <a href=\"https://www.reddit.com/r/ShortwaveHQ/\" target=\"_blank\" rel=\"noopener\">r/ShortwaveHQ</a> or in the <a href=\"https://www.facebook.com/groups/836185586242956\" target=\"_blank\" rel=\"noopener\">Listeners group</a>.</p><h2>More Articles</h2><div class=\"tags\"><a href=\"/articles/\">All Articles</a><a href=\"/listen-online/\">Listen Online</a><a href=\"/schedules-by-country/\">Schedules by Country</a></div>";
+  var aBody = aBy + art.bodyHtml + hearBetter("radio", "Want to hear these stations yourself?") + aLd + "<p style=\"background:#fff;border:1px solid #c8c0b0;border-left:4px solid #FF4500;border-radius:4px;padding:.7rem 1rem\"><strong>Discuss this story</strong> on <a href=\"https://www.reddit.com/r/ShortwaveHQ/\" target=\"_blank\" rel=\"noopener\">r/ShortwaveHQ</a> or in the <a href=\"https://www.facebook.com/groups/836185586242956\" target=\"_blank\" rel=\"noopener\">Listeners group</a>.</p><h2>More Articles</h2><div class=\"tags\"><a href=\"/articles/\">All Articles</a><a href=\"/listen-online/\">Listen Online</a><a href=\"/schedules-by-country/\">Schedules by Country</a></div>";
   write("articles/" + art.slug + "/index.html", shell({
     title: (art.seoTitle || art.title) + " | ShortwaveHQ",
     desc: art.summary,
