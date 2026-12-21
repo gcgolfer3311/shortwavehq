@@ -226,6 +226,15 @@
      "China"
     ]
    ]
+  },
+  {
+   "station": "WBCQ World's Last Chance",
+   "season": "b26",
+   "source": "Bangor Daily News (WBCQ 500 kW Superstation fell silent when World's Last Chance Church ended its contract in January 2026)",
+   "sourceUrl": "https://www.bangordailynews.com/?p=3744879",
+   "sourceDate": "2026-11-10",
+   "note": "EIBI still lists World's Last Chance on 9330 kHz around the clock, but the 500 kW transmitter has been silent since January 2026. Removed until it returns; see the closures tracker.",
+   "rows": []
   }
  ]
 }

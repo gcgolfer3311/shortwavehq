@@ -25,3 +25,10 @@
 
 # Japanese station pages that drop out of the schedule
 /ja/stations/*  /ja/  301
+
+# Schedules by Country rebuilt from transmitter data (Dec 2026): countries with fewer than 3 broadcast stations no longer have a page
+/schedules-by-country/slovakia/  /schedules-by-country/  301
+/schedules-by-country/turkey/    /schedules-by-country/  301
+
+# WBCQ World's Last Chance (9330 kHz) silent since Jan 2026 — removed from the schedule by override
+/stations/wbcq-world-s-last-chance/  /shortwave-closures/  301

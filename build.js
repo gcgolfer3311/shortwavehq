@@ -235,6 +235,10 @@ function fmtSched(r) {
   return fmtTime(r.s) + "\u2013" + fmtTime(r.e) + " UTC";
 }
 function kHz(freq) { return Math.round(parseFloat(freq) * 1000); }
+// Transmitter country of a schedule row. EIBI's ITU column ("site") is the broadcaster's home
+// country; when the transmission is a relay, the real transmitter country is kept in "tx".
+var SITE_FULL = { USA: "United States", UK: "United Kingdom", CVA: "Vatican City", I: "Italy", S: "Sweden", IRL: "Ireland", MLA: "Malaysia", MNG: "Mongolia", KGZ: "Kyrgyzstan", UZB: "Uzbekistan", EGY: "Egypt", TCD: "Chad", COG: "Congo", KEN: "Kenya", CTI: "C\u00f4te d'Ivoire", ARG: "Argentina", CHL: "Chile", MEX: "Mexico", TRD: "Trinidad and Tobago", FJI: "Fiji", OCE: "French Polynesia", GUM: "Guam", NOR: "Norway", AZR: "Portugal (Azores)", SUI: "Switzerland", BEL: "Belgium", ALS: "United States (Alaska)", HWA: "United States (Hawaii)", ASC: "Ascension Island", PLW: "Palau", TJK: "Tajikistan", LUX: "Luxembourg", BOT: "Botswana", ARM: "Armenia", UAE: "United Arab Emirates" };
+function txOf(r) { return (r && (r.tx || r.site)) || ""; }
 function uniq(arr) {
   var seen = {}, out = [];
   for (var i = 0; i < arr.length; i++) { var v = arr[i]; if (v && !seen[v]) { seen[v] = 1; out.push(v); } }
@@ -259,6 +263,9 @@ var BANDS = [
   { name: "13 Meter Band", lo: 21.4, hi: 21.9 },
   { name: "11 Meter Band", lo: 25.6, hi: 26.2 }
 ];
+// ITU Radio Regulations broadcasting allocations for the shortwave meter bands (75 m and 120/90/60 m
+// tropical bands are regional). BANDS above is wider on purpose so out-of-band broadcasters are grouped.
+var ITU_ALLOC = { "120 Meter Band": "2300\u20132495 kHz (tropical band)", "90 Meter Band": "3200\u20133400 kHz (tropical band)", "75 Meter Band": "3950\u20134000 kHz in Europe, Africa and the Middle East and 3900\u20134000 kHz in Asia-Pacific, with none in the Americas", "60 Meter Band": "4750\u20134995 and 5005\u20135060 kHz (tropical band)", "49 Meter Band": "5900\u20136200 kHz", "41 Meter Band": "7200\u20137450 kHz, or 7300\u20137400 kHz in the Americas", "31 Meter Band": "9400\u20139900 kHz", "25 Meter Band": "11600\u201312100 kHz", "22 Meter Band": "13570\u201313870 kHz", "19 Meter Band": "15100\u201315800 kHz", "16 Meter Band": "17480\u201317900 kHz", "13 Meter Band": "21450\u201321850 kHz", "11 Meter Band": "25670\u201326100 kHz" };
 function bandFor(freqMHz) {
   for (var i = 0; i < BANDS.length; i++) { if (freqMHz >= BANDS[i].lo && freqMHz <= BANDS[i].hi) return BANDS[i]; }
   return null;
@@ -665,7 +672,7 @@ if (revStart >= 0) {
     // lift FAQPage Q&A pairs directly as citable answers. Built entirely from
     // fields already on the review object \u2014 no extra data entry needed.
     var faqItems = [];
-    if (rev.price && /\$\d/.test(rev.price)) faqItems.push({ q: "How much does the " + rev.n + " cost?", a: "When we reviewed it, the " + rev.n + " sold for " + rev.price.replace(/^~/, "about ") + ". Prices change often, so check the current price before you buy." });
+    if (rev.price && /\$\d/.test(rev.price) && !/amazon\./.test((rev.amazonUrl || "") + (rev.buyUrl || ""))) faqItems.push({ q: "How much does the " + rev.n + " cost?", a: "When we reviewed it, the " + rev.n + " sold for " + rev.price.replace(/^~/, "about ") + ". Prices change often, so check the current price before you buy." });
     if (rev.pros && rev.pros.length) faqItems.push({ q: "What are the main pros of the " + rev.n + "?", a: rev.pros.slice(0, 3).join(" ") });
     if (rev.cons && rev.cons.length) faqItems.push({ q: "What are the main cons of the " + rev.n + "?", a: rev.cons.slice(0, 3).join(" ") });
     if (ratingMatch) faqItems.push({ q: "Is the " + rev.n + " worth it? What's the rating?", a: ratingMatch[1] + "/" + ratingBest + " in hands-on testing by ShortwaveHQ. " + ((rev.verdict || "").split("\n\n")[0] || "").slice(0, 300) });
@@ -815,7 +822,7 @@ for (var sn = 0; sn < stationNames.length; sn++) {
   var thinStation = rows.length < MIN_STATION_ENTRIES;
   var langs = listWords(rows.map(function (r) { return r.lang; }), 5);
   var tgts = listWords(rows.map(function (r) { return r.tgt; }), 5);
-  var sites = listWords(rows.map(function (r) { return r.site; }), 4);
+  var sites = listWords(rows.map(function (r) { return SITE_FULL[txOf(r)] || txOf(r); }), 4);
   var freqs = uniq(rows.map(function (r) { return String(kHz(r.freq)); }));
   var tgtList = uniq(rows.map(function(r){ return r.tgt; }).filter(Boolean));
   var regionStr = tgtList.length ? ", beamed to " + tgtList.slice(0,4).join(", ") : "";
@@ -1193,7 +1200,7 @@ for (var bb = 0; bb < BANDS.length; bb++) {
   }
   g += "</div>";
   var hint = band.name.indexOf("49") === 0 || band.name.indexOf("41") === 0 || band.name.indexOf("31") === 0 ? "This band performs best in the evening and overnight hours." : (band.name.indexOf("19") === 0 || band.name.indexOf("16") === 0 || band.name.indexOf("13") === 0 ? "This band performs best in daylight, especially with solar flux above 130." : "Propagation on this band varies with time of day and solar conditions.");
-  var body3 = "<p class=\"lede\">The <strong>" + esc(band.name.toLowerCase()) + "</strong> covers " + band.lo + " to " + band.hi + " MHz. In the current EIBI " + SEASON.label + " season it carries <strong>" + bandFreqs.length + " active frequencies</strong> from " + bStns.length + " stations. " + hint + "</p>"
+  var body3 = "<p class=\"lede\">The <strong>" + esc(band.name.toLowerCase()) + "</strong> is the shortwave broadcast band around " + band.lo + " to " + band.hi + " MHz" + (ITU_ALLOC[band.name] ? " (the official ITU broadcast allocation is " + ITU_ALLOC[band.name] + "; this page also lists stations operating just outside it)" : "") + ". In the current EIBI " + SEASON.label + " season it carries <strong>" + bandFreqs.length + " active frequencies</strong> from " + bStns.length + " stations. " + hint + "</p>"
     + "<p><a class=\"cta\" href=\"/\">\u25cf Check live band conditions \u2192</a></p>"
     + "<h2>Active Frequencies on the " + esc(band.name) + "</h2>" + g
     + "<h2>Other Bands</h2><div class=\"tags\">" + BANDS.filter(function (x) { return x.name !== band.name; }).map(function (x) { return "<a href=\"/bands/" + bandSlug[x.name] + "/\">" + esc(x.name) + "</a>"; }).join("") + "</div>"
@@ -1515,7 +1522,7 @@ try {
     eng.sort(function (a, b) { return ((a.s + C.off * 60 + 1440) % 1440) - ((b.s + C.off * 60 + 1440) % 1440) || kHz(a.freq) - kHz(b.freq); });
     var engStations = uniq(eng.map(function (r) { return r.stn; }));
     // transmitters located in the country
-    var siteRows = SCH.filter(function (r) { return r && r.site === C.site; });
+    var siteRows = SCH.filter(function (r) { return r && txOf(r) === C.site; });
     var siteSt = {}; siteRows.forEach(function (r) { siteSt[r.stn] = (siteSt[r.stn] || 0) + 1; });
     var siteNames = Object.keys(siteSt).sort(function (a, b) { return siteSt[b] - siteSt[a]; });
     var tzNote = C.slug === "india" ? "India Standard Time (UTC+5:30)" : esc(C.tz) + " (UTC" + (C.off >= 0 ? "+" : "") + C.off + ")";
@@ -1595,9 +1602,9 @@ try {
   var ecDate = BUILD_NOW.toISOString().slice(0, 10);
 
   var timeSig = "<table><tr><th>Station</th><th>Frequencies (MHz)</th><th>What you hear</th></tr>"
-    + "<tr><td><strong>WWV</strong> \u2014 Fort Collins, Colorado</td><td>2.5 \u00b7 5 \u00b7 10 \u00b7 15 \u00b7 20</td><td>Voice time announcement (UTC), tones, geophysical (space-weather) alerts, Atlantic/Pacific storm information</td></tr>"
+    + "<tr><td><strong>WWV</strong> \u2014 Fort Collins, Colorado</td><td>2.5 \u00b7 5 \u00b7 10 \u00b7 15 \u00b7 20</td><td>Voice time announcement (UTC), tones and geophysical (space-weather) alerts</td></tr>"
     + "<tr><td><strong>WWVH</strong> \u2014 Kauai, Hawaii</td><td>2.5 \u00b7 5 \u00b7 10 \u00b7 15</td><td>Same services from the Pacific</td></tr>"
-    + "<tr><td><strong>CHU</strong> \u2014 Ottawa, Canada</td><td>3.330 \u00b7 7.850 \u00b7 14.670</td><td>Time signals in English and French</td></tr></table>";
+    + "</table><p style=\"font-size:.85rem\">Canada's CHU (3330, 7850 and 14670 kHz) closed in June 2026, so it is no longer a check signal.</p>";
 
   var css = "<style>.ecard{background:#181c22;border:2px solid #3a4252;border-radius:6px;padding:.9rem 1rem;margin:0 0 1rem}.ecard h3{font-family:Syne,sans-serif;font-size:1rem;margin:0 0 .5rem}.ecard table{margin:.3rem 0 .6rem}"
     + ".chk{list-style:none;padding:0;margin:0}.chk li{padding:.3rem 0 .3rem 1.7rem;position:relative;border-bottom:1px dotted #3a4252}.chk li:before{content:\"\";position:absolute;left:0;top:.45rem;width:.95rem;height:.95rem;border:2px solid #ece6dc;border-radius:2px}"
@@ -1608,7 +1615,7 @@ try {
   var faq = [
     ["Do I need a license to listen to shortwave radio?", "No. In the United States you don't need a license to listen to shortwave or any other radio broadcast. A license is only required to transmit, for example on the amateur (ham) bands."],
     ["Will shortwave work if the power, internet and cell service are down?", "Receiving does not depend on the internet or cell towers. A battery radio can keep receiving as long as stations are on the air, and the big international transmitters run on their own power systems. Nothing is guaranteed in a regional disaster, so also keep local AM/FM and NOAA Weather Radio (VHF, not shortwave) in your kit."],
-    ["Which shortwave stations are best in an emergency?", "Start with WWV/WWVH (time, space-weather alerts and storm information) to confirm your radio and antenna work, then try English-language international broadcasters aimed at North America. The tables on this page are rebuilt daily from the broadcast schedule."],
+    ["Which shortwave stations are best in an emergency?", "Start with WWV/WWVH (time and space-weather alerts) to confirm your radio and antenna work, then try English-language international broadcasters aimed at North America. The tables on this page are rebuilt daily from the broadcast schedule."],
     ["What time of day is best for shortwave?", "After dark the lower bands (about 3\u20137 MHz) carry the farthest. Mid-evening through the night 7\u201310 MHz is strong, and during the day the higher bands (about 13\u201321 MHz) work best. A geomagnetic storm can black out all of them."],
     ["Can I talk to people on shortwave in an emergency?", "Shortwave broadcast bands are receive-only for the public. Two-way HF communication needs an amateur radio license, apart from a few limited services. Many people get a ham license before they need it."],
     ["What kind of radio and antenna do I need?", "Any radio that covers shortwave in AM mode will work. Fresh batteries and about 20 feet (6 m) or more of wire clipped to the telescopic antenna improve reception a lot. See our beginner radio guide for options."]
@@ -1619,7 +1626,7 @@ try {
     + "<p class=\"noprint\"><button class=\"pbtn\" onclick=\"window.print()\">Print this page</button><button class=\"pbtn o\" onclick=\"document.body.classList.add('cardonly');window.print();setTimeout(function(){document.body.classList.remove('cardonly')},800)\">Print the one-page card only</button><a class=\"cta o\" href=\"/tonight/\">Tonight's full listening guide</a></p>"
     + "<div class=\"warn\"><strong>Be realistic.</strong> International shortwave broadcasters are not emergency services, and no station promises to report on your local emergency. Shortwave is a <em>backup</em> source: news from outside your area, accurate time, and space-weather alerts when other channels are down. Local AM/FM and NOAA Weather Radio come first for local warnings.</div>"
     + "<h2>Step 1: Test your radio now</h2><ol><li>Put in fresh batteries and set the radio to <strong>AM</strong> mode (shortwave broadcasts and WWV are AM).</li><li>Tune to <strong>10 MHz (10000 kHz)</strong> or <strong>5 MHz (5000 kHz)</strong> and listen for WWV: a steady tick and a voice announcing the time.</li><li>No signal? Try the other WWV frequencies below. Which one works depends on time of day.</li><li>Clip 20 feet (6 m) or more of wire to the telescopic antenna, run it outside or along a window, and compare the difference.</li></ol>"
-    + "<h2>Step 2: Know the time-signal stations</h2><p>These transmit around the clock and are the easiest way to prove your radio works. Frequencies per <a href=\"https://www.nist.gov/nist-time-and-frequency-services\" target=\"_blank\" rel=\"noopener\">NIST</a> (WWV/WWVH) and the National Research Council (CHU).</p>" + timeSig
+    + "<h2>Step 2: Know the time-signal stations</h2><p>These transmit around the clock and are the easiest way to prove your radio works. Frequencies per <a href=\"https://www.nist.gov/nist-time-and-frequency-services\" target=\"_blank\" rel=\"noopener\">NIST</a> (WWV/WWVH).</p>" + timeSig
     + "<h2>Step 3: Pick the band for the time of day</h2><table><tr><th>When</th><th>Try (MHz)</th><th>Why</th></tr><tr><td>Night</td><td>3 \u2013 7</td><td>Lower bands carry farthest after dark</td></tr><tr><td>Evening / overnight</td><td>7 \u2013 11</td><td>Strong at dusk and into the night</td></tr><tr><td>Daytime</td><td>13 \u2013 21</td><td>Higher bands need sunlight to work</td></tr></table>"
     + "<p>Conditions change daily with the sun. Our <a href=\"/?page=propagation\">propagation page</a> shows current space weather.</p></div>";
 
@@ -2179,13 +2186,13 @@ buildGuide({
 buildGuide({
   url: "/best-sdr-for-shortwave/", h1plain: "Best SDRs for Shortwave",
   title: "Best SDR for Shortwave Listening: RTL-SDR vs Airspy vs SDRplay",
-  desc: "The best SDR receivers for shortwave listening compared: RTL-SDR Blog V4, Airspy HF+ Discovery, SDRplay RSPdx-R2 and the MLite-880 portable, by coverage and use.",
+  desc: "The best SDR receivers for shortwave listening compared: RTL-SDR Blog V4L, Airspy HF+ Discovery, SDRplay RSPdx-R2 and the MLite-880 portable, by coverage and use.",
   h1: "Best SDRs <span style=\"color:#c0392b\">for Shortwave</span>",
-  quick: "To try SDR cheaply, start with the <strong>RTL-SDR Blog V4</strong>. For serious HF listening, the <strong>Airspy HF+ Discovery</strong> samples shortwave directly, and the <strong>SDRplay RSPdx-R2</strong> adds three antenna inputs and an HDR mode for LW and MW. Want SDR without a computer? The <strong>MLite-880</strong> is a portable we tested.",
+  quick: "To try SDR cheaply, start with the <strong>RTL-SDR Blog V4L</strong>, which replaced the discontinued V4. For serious HF listening, the <strong>Airspy HF+ Discovery</strong> samples shortwave directly, and the <strong>SDRplay RSPdx-R2</strong> adds three antenna inputs and an HDR mode for LW and MW. Want SDR without a computer? The <strong>MLite-880</strong> is a portable we tested.",
   lede: "A software-defined radio (SDR) shows the band as a live waterfall, so you can see every signal at once and click to tune. Most plug into a computer; a few, like the MLite-880, are standalone portables.",
   tableH: "SDRs for shortwave compared",
   picks: [
-    ["rtl-sdr-blog-v4", "Cheapest way to start", "A USB dongle that covers HF through a built-in upconverter and also VHF/UHF. Its 8-bit converter limits performance on crowded bands."],
+    ["rtl-sdr-blog-v4l", "Cheapest way to start", "A USB dongle that covers HF through a built-in upconverter and also VHF/UHF. Its 8-bit converter limits performance on crowded bands."],
     ["airspy-hf-plus-discovery", "Best for HF", "A compact receiver that samples the shortwave range directly instead of using an upconverter."],
     ["sdrplay-rspdx-r2", "Best all-rounder", "A 14-bit SDR with three antenna inputs and an HDR mode for LW, MW and NDB bands, with free SDRconnect software."],
     ["elecevolve-mlite-880", "Best portable SDR (tested)", "A standalone DSP receiver on the Malahit platform with a waterfall display and keypad. In our test, narrowing the bandwidth pulled single stations out of crowded parts of the band."]
@@ -2193,7 +2200,7 @@ buildGuide({
   how: LI + "<li><strong>HF performance first:</strong> how each SDR receives 1.7–30 MHz, from the maker’s published design.</li><li><strong>Ease of starting:</strong> free software and a simple USB connection.</li><li><strong>A standalone option</strong> for listening without a computer.</li></ul>",
   extra: "<h2>Try SDR before you buy</h2><p>You can tune a real SDR in your browser for free: see <a href=\"/listen-online/\">listen to shortwave online</a>. When you get your own, an outdoor wire or a <a href=\"/am/loop-antennas/\">loop antenna</a> makes more difference than the SDR itself.</p>",
   faq: [
-    ["What is the best SDR for shortwave?", "For a cheap start, the RTL-SDR Blog V4. For serious HF listening, the Airspy HF+ Discovery or SDRplay RSPdx-R2. For a standalone portable without a computer, the MLite-880."],
+    ["What is the best SDR for shortwave?", "For a cheap start, the RTL-SDR Blog V4L (the V4 was discontinued in 2026). For serious HF listening, the Airspy HF+ Discovery or SDRplay RSPdx-R2. For a standalone portable without a computer, the MLite-880."],
     ["Is an RTL-SDR good for shortwave?", "It works, through a built-in upconverter, and it's the cheapest way to try SDR. Its 8-bit converter can struggle on crowded bands, which is where dedicated HF receivers do better."],
     ["Do I need a computer for an SDR?", "Most SDRs, yes. Standalone portables such as the MLite-880 have their own screen and controls."],
     ["Can I try an SDR for free?", "Yes. WebSDR and KiwiSDR receivers let you tune real SDRs in your browser at no cost."]
@@ -3094,12 +3101,12 @@ if (AMDB) (function () {
   var UTIL = [[2850, 3025], [3400, 3500], [4063, 4438], [4650, 4700], [5450, 5730], [6200, 6525], [6525, 6765], [6850, 7000], [8195, 9040], [10005, 10100], [11175, 11400], [12230, 13360], [15010, 15100], [16360, 17410], [17900, 18030], [21924, 22000]];
   function isUtil(r) { var k = khz(r.freq); return UTIL.some(function (u) { return k >= u[0] && k <= u[1]; }) || /pirate|numbers|spy|trading|iqaluit|volmet|time signal/i.test(r.stn); }
   var INTL = SCH.filter(function (r) { return r.type === "International" && !isUtil(r); });
-  var ORIGIN = { Asia: ["China", "Taiwan", "North Korea", "Japan", "Vietnam", "Philippines", "South Korea", "Indonesia", "India", "Myanmar", "MLA", "MNG", "Hong Kong", "Sri Lanka", "KGZ", "UZB"],
-    Pacific: ["Australia", "New Zealand", "Vanuatu", "Solomon Is.", "FJI", "OCE", "GUM"],
+  var ORIGIN = { Asia: ["China", "Taiwan", "North Korea", "Japan", "Vietnam", "Philippines", "South Korea", "Indonesia", "India", "Myanmar", "MLA", "MNG", "Hong Kong", "Sri Lanka", "KGZ", "UZB", "TJK", "Thailand"],
+    Pacific: ["Australia", "New Zealand", "Vanuatu", "Solomon Is.", "FJI", "OCE", "GUM", "PLW", "HWA"],
     "Latin America": ["Cuba", "Brazil", "Ecuador", "Peru", "Colombia", "Bolivia", "ARG", "CHL", "MEX", "TRD"],
-    Europe: ["UK", "Romania", "CVA", "France", "Spain", "Netherlands", "Germany", "Russia", "Poland", "Czechia", "Slovakia", "Finland", "I", "Denmark", "NOR", "AZR", "Ukraine", "SUI", "BEL", "IRL", "Turkey"],
-    Africa: ["Eswatini", "Madagascar", "EGY", "Algeria", "Ethiopia", "Mali", "TCD", "Liberia", "COG", "KEN", "CTI"],
-    "Middle East": ["Iran", "Kuwait"] };
+    Europe: ["UK", "Romania", "CVA", "France", "Spain", "Netherlands", "Germany", "Russia", "Poland", "Czechia", "Slovakia", "Finland", "I", "Denmark", "NOR", "AZR", "Ukraine", "SUI", "BEL", "IRL", "Turkey", "Bulgaria", "LUX", "S", "Austria"],
+    Africa: ["Eswatini", "Madagascar", "EGY", "Algeria", "Ethiopia", "Mali", "TCD", "Liberia", "COG", "KEN", "CTI", "ASC", "BOT"],
+    "Middle East": ["Iran", "Kuwait", "UAE", "Oman", "ARM"] };
   var SITE_NM = { I: "Italy", IRL: "Ireland", MLA: "Malaysia", MNG: "Mongolia", KGZ: "Kyrgyzstan", UZB: "Uzbekistan", EGY: "Egypt", TCD: "Chad", COG: "Congo", KEN: "Kenya", CTI: "C\u00f4te d'Ivoire", ARG: "Argentina", CHL: "Chile", MEX: "Mexico", TRD: "Trinidad", FJI: "Fiji", OCE: "French Polynesia", GUM: "Guam", NOR: "Norway", AZR: "Azores", SUI: "Switzerland", BEL: "Belgium", CVA: "Vatican" };
   function originOf(site) { for (var k in ORIGIN) if (ORIGIN[k].indexOf(site) >= 0) return k; return null; }
   var GUIDES = [
@@ -3148,7 +3155,7 @@ if (AMDB) (function () {
     var enStn = {}; eveEn.forEach(function (r) { enStn[r.stn] = 1; });
     // night window 7 PM to 7 AM local for DX targets
     var na = ((19 - off) * 60) % 1440, nb = ((31 - off) * 60) % 1440;
-    var dxRows = INTL.filter(function (r) { return r.lang === "English" && G.dxReg.indexOf(originOf(r.site)) >= 0 && !NA_T[r.tgt] && overlap(r, na, nb); });
+    var dxRows = INTL.filter(function (r) { return r.lang === "English" && G.dxReg.indexOf(originOf(txOf(r))) >= 0 && !NA_T[r.tgt] && overlap(r, na, nb); });
     var dxBy = {}; dxRows.forEach(function (r) { (dxBy[r.stn] = dxBy[r.stn] || []).push(r); });
     var dxList = Object.keys(dxBy).sort().slice(0, 14).map(function (n) { var L = dxBy[n].sort(function (p, q) { return p.s - q.s; }); return [n, L.slice(0, 3)]; });
     // AM: Class A clear channels within 1,000 miles of the reference city, after dark
@@ -3164,7 +3171,7 @@ if (AMDB) (function () {
       + eveRows.map(function (r) { var all = ((r.e - r.s) + 1440) % 1440 === 0; return "<tr><td>" + (all ? "24 hours" : lt(r.s, off) + "\u2013" + lt(r.e, off)) + "</td><td>" + (all ? "24 h" : ut(r.s) + "\u2013" + ut(r.e)) + "</td><td>" + stnA(r.stn) + "</td><td><a href=\"/frequency/" + khz(r.freq) + "-khz/\">" + khz(r.freq) + " kHz</a></td><td>" + esc(r.lang) + "</td></tr>"; }).join("")
       + "</tbody></table></div><p style=\"font-size:.85rem\">See every broadcast aimed at North America on the <a href=\"/regions/north-america/\">North America schedule</a>, or what is on right now with the <a href=\"/?page=now\">live tracker</a>.</p>"
       + "<h2>Long-distance targets: " + esc(G.dxName) + "</h2><p>English broadcasts from transmitters in " + esc(G.dxName) + " on the air during your night (7 PM to 7 AM local). They are aimed at other parts of the world, so reception depends on conditions and your antenna; treat these as targets to try, not sure things.</p>"
-      + (dxList.length ? "<div style=\"overflow-x:auto\"><table><thead><tr><th>Station</th><th>Transmitter</th><th>Frequency and time (UTC)</th></tr></thead><tbody>" + dxList.map(function (x) { return "<tr><td>" + stnA(x[0]) + "</td><td>" + esc(SITE_NM[x[1][0].site] || x[1][0].site) + "</td><td>" + x[1].map(function (r) { return "<a href=\"/frequency/" + khz(r.freq) + "-khz/\">" + khz(r.freq) + " kHz</a> " + (((r.e - r.s) + 1440) % 1440 === 0 ? "24 h" : ut(r.s) + "\u2013" + ut(r.e)); }).join("<br>") + "</td></tr>"; }).join("") + "</tbody></table></div>" : "<p>No English broadcasts from these regions fall in your night hours in the current schedule.</p>")
+      + (dxList.length ? "<div style=\"overflow-x:auto\"><table><thead><tr><th>Station</th><th>Transmitter</th><th>Frequency and time (UTC)</th></tr></thead><tbody>" + dxList.map(function (x) { return "<tr><td>" + stnA(x[0]) + "</td><td>" + esc(SITE_NM[txOf(x[1][0])] || SITE_FULL[txOf(x[1][0])] || txOf(x[1][0])) + "</td><td>" + x[1].map(function (r) { return "<a href=\"/frequency/" + khz(r.freq) + "-khz/\">" + khz(r.freq) + " kHz</a> " + (((r.e - r.s) + 1440) % 1440 === 0 ? "24 h" : ut(r.s) + "\u2013" + ut(r.e)); }).join("<br>") + "</td></tr>"; }).join("") + "</tbody></table></div>" : "<p>No English broadcasts from these regions fall in your night hours in the current schedule.</p>")
       + "<h2>Sunset, sunrise and the gray line in " + esc(c[0]) + "</h2><p>Signals change fastest around sunset and sunrise, when the <a href=\"/?page=propagation\">gray line</a> crosses you. Local standard times on the 15th:</p>"
       + "<div style=\"overflow-x:auto\"><table><thead><tr><th>Month</th><th>Sunset</th><th>Sunrise</th></tr></thead><tbody>" + mons.map(function (m) { return "<tr><td>" + m[0] + "</td><td>" + m[1] + "</td><td>" + m[2] + "</td></tr>"; }).join("") + "</tbody></table></div>"
       + "<p>For your exact spot, open the <a href=\"/?page=propagation\">Propagation page</a> and tap <strong>Use my exact location</strong>: the band conditions and the live gray line map will use your location.</p>"
@@ -3324,7 +3331,7 @@ urls.push("/handheld-radios-with-shortwave/");
     ["tecsun-pl-990x", "Best for the serious listener", "Tecsun's flagship portable: SSB, synchronous AM and 3,150 memories in a radio built for long sessions at home."],
     ["sangean-ats-909x2", "Best premium portable", "A big tabletop-style portable with 1,674 memories, SSB, the aircraft band, and a wind-up wire antenna in the box."],
     ["zhiwhis-zws-a330", "Best do-everything receiver", "Shortwave with SSB, plus CB, aircraft, VHF/UHF and NOAA weather, and it records to a microSD card. We tested it.", "/reviews/zhiwhis-zws-a330/"],
-    ["rtl-sdr-blog-v4", "Best for computer tinkerers", "Plugs into a computer and shows the band as a live waterfall. Covers shortwave through its built-in upconverter, plus VHF and UHF."]
+    ["rtl-sdr-blog-v4l", "Best for computer tinkerers", "Plugs into a computer and shows the band as a live waterfall. Covers shortwave through its built-in upconverter, plus VHF and UHF."]
   ].filter(function (p) { var r = GEAR[p[0]]; return r && /amazon\.com\/(dp|s)/.test(r.buy || ""); });
   if (BF.length < 5) return;
   var body = "<p style=\"font-size:.95rem;background:#181c22;border:1px solid #3a4252;border-left:4px solid #c0392b;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1rem\"><strong>Quick answer:</strong> The best shortwave radio gift for most people is the <strong>Tecsun PL-330</strong>, a pocket radio with full shortwave, SSB and synchronous AM. For a budget gift or stocking stuffer, the <strong>XHDATA D-219</strong> is simple and runs on AA batteries. Add a wire antenna kit and they're set.</p>"
@@ -3427,70 +3434,58 @@ write("best-antennas-for-apartments/index.html", shell({
 urls.push("/best-antennas-for-apartments/");
 
 // ── Shortwave Schedules by Country ───────────────────────────────
-var COUNTRY_MAP = {
-  "United Kingdom": ["BBC World Service", "BBC Arabic Service", "BBC Hausa Service", "BBC Persian Service", "Radio Caroline Int'l", "London Volmet"],
-  "United States": ["Voice of America", "VOA Afrique", "VOA Ashna Radio", "VOA Persian Service", "VOA Radio Ashna", "VOA Southeast Asia", "VOA Zimbabwe", "Radio Free Asia", "Radio Marti", "Radio Sawa", "WRMI / WWCR", "WRMI C. America", "WRMI Eastern N. America", "WRMI Europe", "WRMI Latin America", "WRMI North America", "WRMI Okeechobee FL", "WRMI S. America/Africa", "WRMI Western USA", "WWCR Nashville TN", "WBCQ The Planet", "WTWW Lebanon TN", "WHRI World Harvest Radio", "Adventist World Radio", "USAF HF-GCS SKYKING", "USCG NMF Boston", "USCG NMN Maritime", "WWV / WWVH Hawaii", "WWV Fort Collins CO", "ARINC Honolulu", "ARINC San Francisco", "San Francisco VOLMET", "New York VOLMET", "HF Underground Pirates", "KBOX Radio Pirates", "From The Isle of Music", "Overcomer Ministry"],
-  "China": ["China Radio International", "China Radio Int'l Russian", "BPM Pucheng China"],
-  "Japan": ["Radio Japan NHK World"],
-  "South Korea": ["KBS World Radio Korea"],
-  "North Korea": ["Voice of Korea DPRK"],
-  "Cuba": ["Radio Habana Cuba", "Radio Rebelde Cuba"],
-  "Russia": ["Radio Sputnik Russia", "RWM Moscow Russia", "UVB-76 The Buzzer"],
-  "Germany": ["Channel 292 Germany"],
-  "France": ["Radio France Internationale", "RFI Afrique"],
-  "Spain": ["Radio Exterior de Espana"],
-  "Romania": ["Radio Romania International"],
-  "Bulgaria": ["Radio Bulgaria"],
-  "Slovakia": ["Radio Slovakia International"],
-  "Finland": ["Radio Arcala Finland"],
-  "Greece": ["Voice of Greece ERA5"],
-  "Turkey": ["Voice of Turkey"],
-  "Vietnam": ["Voice of Vietnam"],
-  "Thailand": ["Radio Thailand World"],
-  "Taiwan": ["Radio Taiwan International"],
-  "India": ["All India Radio External"],
-  "Kuwait": ["Radio Kuwait"],
-  "Nigeria": ["Voice of Nigeria"],
-  "Algeria": ["Radio Algerie Chaine 1"],
-  "Belarus": ["Belarus Radio"],
-  "Ecuador": ["HCJB Ecuador"],
-  "New Zealand": ["Radio New Zealand Pacific", "RNZ Pacific Overnight"],
-  "Australia": ["Reach Beyond Australia", "Darwin VOLMET Australia"],
-  "Canada": ["Gander VOLMET Canada"],
-  "Ireland": ["Shannon VOLMET Ireland"],
-  "Vatican City": ["Vatican Radio"],
-  "Czech Republic": ["Radio Free Europe / RL"]
-};
-var countrySlug = {}; var countryNames = Object.keys(COUNTRY_MAP).sort();
-for (var cn = 0; cn < countryNames.length; cn++) countrySlug[countryNames[cn]] = slug(countryNames[cn]);
+// ── Schedules by Country: built from the transmitter site in the schedule (EIBI), not a hand list ──
+// A page exists for each country hosting transmitters used by at least CTRY_MIN broadcast stations.
+var CTRY_MIN = 3;
+var CTRY_UTIL = [[2850, 3025], [3400, 3500], [4063, 4438], [4650, 4700], [5450, 5730], [6200, 6525], [6525, 6765], [6850, 7000], [8195, 9040], [10005, 10100], [11175, 11400], [12230, 13360], [15010, 15100], [16360, 17410], [17900, 18030], [21924, 22000]];
+function ctryBroadcast(r) {
+  var t = txOf(r); if (!r || r.type !== "International" || !t || t === "Clandestine" || t === "XUU" || t === "Unknown") return false;
+  if (isPlaceholder(r.stn)) return false;
+  var k = kHz(r.freq);
+  if (CTRY_UTIL.some(function (u) { return k >= u[0] && k < u[1]; })) return false;
+  return !/pirate|numbers|spy|trading|iqaluit|volmet|time signal/i.test(r.stn);
+}
+var TXC = {};
+SCH.forEach(function (r) {
+  if (!ctryBroadcast(r) || !byStation[r.stn] || !stationSlug[r.stn]) return;
+  var c = SITE_FULL[txOf(r)] || txOf(r);
+  (TXC[c] = TXC[c] || {})[r.stn] = (TXC[c][r.stn] || []).concat([r]);
+});
+var countryNames = Object.keys(TXC).filter(function (c) { return Object.keys(TXC[c]).length >= CTRY_MIN; })
+  .sort(function (a, b) { return Object.keys(TXC[b]).length - Object.keys(TXC[a]).length || (a < b ? -1 : 1); });
+var countrySlug = {};
+countryNames.forEach(function (c) { countrySlug[c] = slug(c); });
 var cIndexGrid = "";
-for (var ci = 0; ci < countryNames.length; ci++) {
-  var cname = countryNames[ci];
-  var cStations = COUNTRY_MAP[cname].filter(function (s) { return byStation[s]; });
-  if (!cStations.length) continue;
-  cIndexGrid += "<a href=\"/schedules-by-country/" + countrySlug[cname] + "/\">" + esc(cname) + "<span>" + cStations.length + " station" + (cStations.length > 1 ? "s" : "") + "</span></a>";
-  var cBody = "<p class=\"lede\">Shortwave stations broadcasting from or representing " + esc(cname) + ", with live frequencies and schedules for " + YR + ".</p><div class=\"grid\">";
-  cStations.sort();
-  for (var cs = 0; cs < cStations.length; cs++) {
-    var csName = cStations[cs];
-    var csRows = byStation[csName];
-    var csFreqs = uniq(csRows.map(function (r) { return kHz(r.freq) + " kHz"; })).slice(0, 4).join(", ");
-    cBody += "<a href=\"/stations/" + stationSlug[csName] + "/\">" + esc(csName) + "<span>" + esc(csFreqs) + "</span></a>";
-  }
-  cBody += "</div><h2>Browse More</h2><div class=\"tags\"><a href=\"/schedules-by-country/\">All Countries</a><a href=\"/stations/\">All Stations A\u2013Z</a><a href=\"/listen-online/\">Listen Online Now</a></div>";
+countryNames.forEach(function (cname) {
+  var stMap = TXC[cname], cStations = Object.keys(stMap).sort();
+  var nRows = cStations.reduce(function (t, n) { return t + stMap[n].length; }, 0);
+  var allF = uniq([].concat.apply([], cStations.map(function (n) { return stMap[n].map(function (r) { return kHz(r.freq); }); })));
+  cIndexGrid += "<a href=\"/schedules-by-country/" + countrySlug[cname] + "/\">" + esc(cname) + "<span>" + cStations.length + " stations</span></a>";
+  var rows = cStations.map(function (n) {
+    var rr = stMap[n];
+    var fr = uniq(rr.map(function (r) { return kHz(r.freq); })).sort(function (a, b) { return a - b; });
+    var lg = uniq(rr.map(function (r) { return r.lang || ""; }).filter(Boolean));
+    return "<tr><td><a href=\"/stations/" + stationSlug[n] + "/\">" + esc(n) + "</a></td><td>" + fr.slice(0, 8).map(function (k) { return "<a href=\"/frequency/" + k + "-khz/\">" + k + "</a>"; }).join(", ") + (fr.length > 8 ? " +" + (fr.length - 8) + " more" : "") + "</td><td>" + esc(lg.slice(0, 4).join(", ") + (lg.length > 4 ? " +" + (lg.length - 4) : "")) + "</td></tr>";
+  }).join("");
+  var cBody = "<p class=\"lede\">" + cStations.length + " shortwave broadcasters use transmitters located in " + esc(cname) + " in the current EIBI " + SEASON.label + " schedule, on " + allF.length + " frequencies (" + nRows + " scheduled transmissions).</p>"
+    + "<p>This list is grouped by <strong>where the transmitter is</strong>, not where the broadcaster is based. Broadcasters based elsewhere that rent airtime on transmitters in " + esc(cname) + " are included; a station's broadcasts from transmitters in other countries are listed under those countries. Utility, time-signal, numbers and pirate stations are not included.</p>"
+    + "<table><thead><tr><th>Station</th><th>Frequencies from " + esc(cname) + " (kHz)</th><th>Languages</th></tr></thead><tbody>" + rows + "</tbody></table>"
+    + "<p style=\"font-size:.8rem;color:#9c8e81\">Source: EIBI shortwave schedule (" + SEASON.label + "), updated daily. Open a station for its full schedule with UTC times.</p>"
+    + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/schedules-by-country/\">All Countries</a><a href=\"/stations/\">All Stations A\u2013Z</a><a href=\"/listen-online/\">Listen Online Now</a></div>";
   write("schedules-by-country/" + countrySlug[cname] + "/index.html", shell({
     title: "Shortwave Schedules from " + cname + " (" + YR + ") | ShortwaveHQ",
-    desc: "Live " + YR + " shortwave frequencies and schedules for " + cStations.length + " station" + (cStations.length > 1 ? "s" : "") + " broadcasting from " + cname + ".",
+    desc: cStations.length + " shortwave stations broadcast from transmitters in " + cname + " in the " + SEASON.label + " schedule: frequencies and languages, updated daily.",
     canonical: "/schedules-by-country/" + countrySlug[cname] + "/", kicker: "Schedules by Country",
-    h1: "Shortwave Schedules from <span style=\"color:#c0392b\">" + esc(cname) + "</span>", bodyHtml: cBody,
+    h1: "Shortwave Broadcasts from <span style=\"color:#c0392b\">" + esc(cname) + "</span>", bodyHtml: cBody,
     breadcrumbs: [["Home", "/"], ["Schedules by Country", "/schedules-by-country/"], [cname, "/schedules-by-country/" + countrySlug[cname] + "/"]]
   }));
   urls.push("/schedules-by-country/" + countrySlug[cname] + "/");
-}
-var cxBody = "<p class=\"lede\">Browse shortwave broadcast schedules organized by the country each station transmits from \u2014 " + countryNames.length + " countries currently tracked in our database.</p><div class=\"grid\">" + cIndexGrid + "</div>";
+});
+var cxBody = "<p class=\"lede\">Shortwave broadcasts grouped by the country where the <strong>transmitter</strong> is located, from the current EIBI " + SEASON.label + " schedule. " + countryNames.length + " countries host transmitters used by " + CTRY_MIN + " or more broadcast stations.</p><div class=\"grid\">" + cIndexGrid + "</div>"
+  + "<p style=\"font-size:.85rem\">Looking for stations aimed at your country instead? See <a href=\"/regions/\">shortwave by target region</a>.</p>";
 write("schedules-by-country/index.html", shell({
   title: "Shortwave Schedules by Country (" + YR + ") | ShortwaveHQ",
-  desc: "Browse shortwave radio schedules organized by broadcasting country \u2014 find every station transmitting from a specific country with live " + YR + " frequencies.",
+  desc: "Shortwave broadcasts grouped by the country where the transmitter is located, with stations, frequencies and languages from the live " + SEASON.label + " schedule.",
   canonical: "/schedules-by-country/", kicker: "Schedules by Country",
   h1: "Shortwave Schedules by <span style=\"color:#c0392b\">Country</span>", bodyHtml: cxBody,
   breadcrumbs: [["Home", "/"], ["Schedules by Country", "/schedules-by-country/"]]
@@ -3572,7 +3567,7 @@ if (segLangBuilt) {
     desc: "Browse shortwave radio stations by broadcast language. Pick a language to see which stations are on the air, their frequencies and UTC schedules for " + YR + ".",
     canonical: "/languages/", kicker: "Directory · " + segLangBuilt + " Languages",
     h1: "Shortwave Radio by <span style=\"color:#c0392b\">Language</span>",
-    bodyHtml: "<p class=\"lede\">Every language with regular shortwave broadcasts in the " + SEASON.label + " schedule, each with its stations, frequencies and who is on the air now.</p><div class=\"grid\">" + langIdx + "</div>",
+    bodyHtml: "<p class=\"lede\">The " + segLangBuilt + " languages broadcast by at least three stations in the " + SEASON.label + " schedule, each with its stations, frequencies and who is on the air now. Languages with fewer stations are listed on each station's page.</p><div class=\"grid\">" + langIdx + "</div>",
     breadcrumbs: [["Home", "/"], ["Languages", "/languages/"]]
   }));
   urls.push("/languages/");
@@ -3949,7 +3944,7 @@ var JA_BUILT = false;
       ["xhdata-d-808", "SSB と航空無線も聞きたい人に", "SSB に加えて航空無線のバンドも受信できます。いろいろな電波を聞いてみたい人に向いています。"],
       ["xhdata-d-219", "とにかく手軽に", "単3電池で動く小型機です。SSB はありませんが、短波放送を気軽に聞くには十分です。", "/reviews/xhdata-d-219/"],
       ["zhiwhis-zws-a330", "ShortwaveHQ でテスト済み", "短波・SSB に加えて VHF/UHF も受信でき、録音もできます。", "/ja/reviews/zhiwhis-zws-a330/"],
-      ["rtl-sdr-blog-v4", "パソコンで聞く SDR", "パソコンにつなぐ受信機です。広い範囲の電波を画面で見ながら探せます。"]
+      ["rtl-sdr-blog-v4l", "パソコンで聞く SDR", "パソコンにつなぐ受信機です。広い範囲の電波を画面で見ながら探せます。"]
     ].filter(function (p) { return JA_RD[p[0]]; });
     if (PICKS.length < 4) return;
     function yn(v) { return v === true ? "あり" : v === "software" ? "あり（ソフト）" : v === false ? "なし" : "記載なし"; }
@@ -5630,7 +5625,7 @@ urls.push("/bands/");
   var h2s = "font-family:'Syne',sans-serif;color:#fff;font-size:1rem;font-weight:800;margin-bottom:.6rem";
   var x = "<section style=\"max-width:820px;margin:0 0 1.8rem\">"
     + "<h2 style=\"" + h2s + "\">Shortwave radio: the basics</h2>"
-    + "<p style=\"" + fs1 + ";margin-bottom:.8rem\"><strong>Shortwave radio</strong> is broadcasting on frequencies of roughly 2.3 to 26 MHz. These signals bounce off the ionosphere, so one transmitter can be heard on another continent with no internet or satellite. In the current " + esc(SEASON.label) + " season schedule, " + allStn.length + " shortwave radio stations use " + allFreq.length + " frequencies" + (SEG.langList.length ? " in " + SEG.langList.length + " languages" : "") + ". The busiest band is " + bandCnt[0][0] + " (" + bandCnt[0][1] + " frequencies), followed by " + bandCnt[1][0] + " and " + bandCnt[2][0] + ".</p>"
+    + "<p style=\"" + fs1 + ";margin-bottom:.8rem\"><strong>Shortwave radio</strong> is broadcasting on frequencies of roughly 2.3 to 26 MHz. These signals bounce off the ionosphere, so one transmitter can be heard on another continent with no internet or satellite. In the current " + esc(SEASON.label) + " season schedule, " + allStn.length + " shortwave radio stations use " + allFreq.length + " frequencies" + (SEG.langList.length ? " in more than " + SEG.langList.length + " languages" : "") + ". The busiest band is " + bandCnt[0][0] + " (" + bandCnt[0][1] + " frequencies), followed by " + bandCnt[1][0] + " and " + bandCnt[2][0] + ".</p>"
     + "<p style=\"" + fs1 + ";margin-bottom:.8rem\"><strong>What you need:</strong> any radio with a shortwave (SW) band and its telescopic antenna is enough to start; a few meters of wire out a window helps a lot. No license is needed to listen. No radio? <a style=\"" + lk + "\" href=\"/listen-online/\">Listen to shortwave radio online</a> through a free web receiver.</p>"
     + "<p style=\"" + fs1 + ";margin-bottom:.8rem\"><strong>When to listen:</strong> the lower <a style=\"" + lk + "\" href=\"/bands/\">shortwave bands</a> (49 m, 41 m, 31 m) are best after dark; the higher bands (25 m, 19 m, 16 m) in daylight. Schedules are in UTC. Just got a radio? Start with <a style=\"" + lk + "\" href=\"/new-shortwave-radio/\">your first night with a new shortwave radio</a>, then the <a style=\"" + lk + "\" href=\"/shortwave-listening-guide/\">beginner's guide</a>, browse all <a style=\"" + lk + "\" href=\"/stations/\">shortwave radio stations</a>, or pick a radio from our <a style=\"" + lk + "\" href=\"/best-shortwave-radios-for-beginners/\">best shortwave radios for beginners</a>.</p>"
     + "<h2 style=\"" + h2s + "\">What is ShortwaveHQ?</h2>"
