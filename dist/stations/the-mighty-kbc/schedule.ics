@@ -5,6 +5,32 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:The Mighty KBC shortwave (B-26)
 BEGIN:VEVENT
+UID:the-mighty-kbc-6195-1930@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T193000Z
+DTEND:20261025T203000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:The Mighty KBC on 6195 kHz (English)
+LOCATION:6195 kHz shortwave
+DESCRIPTION:The Mighty KBC on 6195 kHz\, English\, beamed to Europe. Schedu
+ le from EIBI B-26 (valid until the A-27 season change). Times can change\;
+  check https://hqshortwaveradio.com/stations/the-mighty-kbc/
+URL:https://hqshortwaveradio.com/stations/the-mighty-kbc/
+END:VEVENT
+BEGIN:VEVENT
+UID:the-mighty-kbc-7425-1830@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T183000Z
+DTEND:20261025T193000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:The Mighty KBC on 7425 kHz (English)
+LOCATION:7425 kHz shortwave
+DESCRIPTION:The Mighty KBC on 7425 kHz\, English\, beamed to W. Europe. Sch
+ edule from EIBI B-26 (valid until the A-27 season change). Times can chang
+ e\; check https://hqshortwaveradio.com/stations/the-mighty-kbc/
+URL:https://hqshortwaveradio.com/stations/the-mighty-kbc/
+END:VEVENT
+BEGIN:VEVENT
 UID:the-mighty-kbc-7425-2000@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T200000Z

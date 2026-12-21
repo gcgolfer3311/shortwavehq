@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShortwaveHQ//Shortwave Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Birinchi Radio shortwave (B-26)
+BEGIN:VEVENT
+UID:birinchi-radio-4010-0100@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T010000Z
+DTEND:20261025T170000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Birinchi Radio on 4010 kHz (Kyrgyz)
+LOCATION:4010 kHz shortwave
+DESCRIPTION:Birinchi Radio on 4010 kHz\, Kyrgyz\, beamed to Central Asia. S
+ chedule from EIBI B-26 (valid until the A-27 season change). Times can cha
+ nge\; check https://hqshortwaveradio.com/stations/birinchi-radio/
+URL:https://hqshortwaveradio.com/stations/birinchi-radio/
+END:VEVENT
+END:VCALENDAR

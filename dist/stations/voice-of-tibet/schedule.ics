@@ -83,14 +83,27 @@ DESCRIPTION:Voice of Tibet on 9884 kHz\, Tibetan\, beamed to Far East. Sche
 URL:https://hqshortwaveradio.com/stations/voice-of-tibet/
 END:VEVENT
 BEGIN:VEVENT
-UID:voice-of-tibet-9893-2306@hqshortwaveradio.com
+UID:voice-of-tibet-9887-2300@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
-DTSTART:20261025T230600Z
+DTSTART:20261025T230000Z
 DTEND:20261025T233000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
-SUMMARY:Voice of Tibet on 9893 kHz (Tibetan)
-LOCATION:9893 kHz shortwave
-DESCRIPTION:Voice of Tibet on 9893 kHz\, Tibetan\, beamed to Far East. Sche
+SUMMARY:Voice of Tibet on 9887 kHz (Tibetan)
+LOCATION:9887 kHz shortwave
+DESCRIPTION:Voice of Tibet on 9887 kHz\, Tibetan\, beamed to Far East. Sche
+ dule from EIBI B-26 (valid until the A-27 season change). Times can change
+ \; check https://hqshortwaveradio.com/stations/voice-of-tibet/
+URL:https://hqshortwaveradio.com/stations/voice-of-tibet/
+END:VEVENT
+BEGIN:VEVENT
+UID:voice-of-tibet-9892-2300@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T230000Z
+DTEND:20261025T233000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Voice of Tibet on 9892 kHz (Tibetan)
+LOCATION:9892 kHz shortwave
+DESCRIPTION:Voice of Tibet on 9892 kHz\, Tibetan\, beamed to Far East. Sche
  dule from EIBI B-26 (valid until the A-27 season change). Times can change
  \; check https://hqshortwaveradio.com/stations/voice-of-tibet/
 URL:https://hqshortwaveradio.com/stations/voice-of-tibet/

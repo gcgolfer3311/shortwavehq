@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShortwaveHQ//Shortwave Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pop Shop Radio shortwave (B-26)
+BEGIN:VEVENT
+UID:pop-shop-radio-7365-0300@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T030000Z
+DTEND:20261025T040000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Pop Shop Radio on 7365 kHz (English)
+LOCATION:7365 kHz shortwave
+DESCRIPTION:Pop Shop Radio on 7365 kHz\, English\, beamed to North America.
+  Schedule from EIBI B-26 (valid until the A-27 season change). Times can c
+ hange\; check https://hqshortwaveradio.com/stations/pop-shop-radio/
+URL:https://hqshortwaveradio.com/stations/pop-shop-radio/
+END:VEVENT
+END:VCALENDAR

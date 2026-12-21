@@ -57,6 +57,19 @@ DESCRIPTION:Bible Voice on 7295 kHz\, Farsi\, beamed to Iran. Schedule from
 URL:https://hqshortwaveradio.com/stations/bible-voice/
 END:VEVENT
 BEGIN:VEVENT
+UID:bible-voice-9340-1300@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T130000Z
+DTEND:20261025T133000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Bible Voice on 9340 kHz (Japanese)
+LOCATION:9340 kHz shortwave
+DESCRIPTION:Bible Voice on 9340 kHz\, Japanese\, beamed to Japan. Schedule 
+ from EIBI B-26 (valid until the A-27 season change). Times can change\; ch
+ eck https://hqshortwaveradio.com/stations/bible-voice/
+URL:https://hqshortwaveradio.com/stations/bible-voice/
+END:VEVENT
+BEGIN:VEVENT
 UID:bible-voice-9400-1800@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T180000Z

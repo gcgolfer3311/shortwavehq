@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShortwaveHQ//Shortwave Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TDF DIGITAL 11925 kHz 09:30 UTC
+BEGIN:VEVENT
+UID:tdf-digital-11925-0930@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T093000Z
+DTEND:20261025T100000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:TDF DIGITAL on 11925 kHz (French)
+LOCATION:11925 kHz shortwave
+DESCRIPTION:TDF DIGITAL on 11925 kHz\, French\, beamed to Europe. Schedule 
+ from EIBI B-26 (valid until the A-27 season change). Times can change\; ch
+ eck https://hqshortwaveradio.com/stations/tdf-digital/
+URL:https://hqshortwaveradio.com/stations/tdf-digital/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TDF DIGITAL on 11925 kHz in 10 minutes
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShortwaveHQ//Shortwave Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:welle370 DIGITAL 6195 kHz 09:00 UTC
+BEGIN:VEVENT
+UID:welle370-digital-6195-0900@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T090000Z
+DTEND:20261025T140000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:welle370 DIGITAL on 6195 kHz (German)
+LOCATION:6195 kHz shortwave
+DESCRIPTION:welle370 DIGITAL on 6195 kHz\, German\, beamed to Europe. Sched
+ ule from EIBI B-26 (valid until the A-27 season change). Times can change\
+ ; check https://hqshortwaveradio.com/stations/welle370-digital/
+URL:https://hqshortwaveradio.com/stations/welle370-digital/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:welle370 DIGITAL on 6195 kHz in 10 minutes
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

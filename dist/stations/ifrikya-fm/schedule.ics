@@ -96,6 +96,19 @@ DESCRIPTION:Ifrikya FM on 15140 kHz\, Arabic\, beamed to W. Africa. Schedul
 URL:https://hqshortwaveradio.com/stations/ifrikya-fm/
 END:VEVENT
 BEGIN:VEVENT
+UID:ifrikya-fm-15140-0800@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T080000Z
+DTEND:20261025T081000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Ifrikya FM on 15140 kHz (French)
+LOCATION:15140 kHz shortwave
+DESCRIPTION:Ifrikya FM on 15140 kHz\, French\, beamed to W. Africa. Schedul
+ e from EIBI B-26 (valid until the A-27 season change). Times can change\; 
+ check https://hqshortwaveradio.com/stations/ifrikya-fm/
+URL:https://hqshortwaveradio.com/stations/ifrikya-fm/
+END:VEVENT
+BEGIN:VEVENT
 UID:ifrikya-fm-17600-0700@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T070000Z
@@ -106,6 +119,32 @@ LOCATION:17600 kHz shortwave
 DESCRIPTION:Ifrikya FM on 17600 kHz\, Arabic\, beamed to CAf. Schedule from
   EIBI B-26 (valid until the A-27 season change). Times can change\; check 
  https://hqshortwaveradio.com/stations/ifrikya-fm/
+URL:https://hqshortwaveradio.com/stations/ifrikya-fm/
+END:VEVENT
+BEGIN:VEVENT
+UID:ifrikya-fm-17600-0800@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T080000Z
+DTEND:20261025T081000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Ifrikya FM on 17600 kHz (Arabic)
+LOCATION:17600 kHz shortwave
+DESCRIPTION:Ifrikya FM on 17600 kHz\, Arabic\, beamed to CAf. Schedule from
+  EIBI B-26 (valid until the A-27 season change). Times can change\; check 
+ https://hqshortwaveradio.com/stations/ifrikya-fm/
+URL:https://hqshortwaveradio.com/stations/ifrikya-fm/
+END:VEVENT
+BEGIN:VEVENT
+UID:ifrikya-fm-17600-1200@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T120000Z
+DTEND:20261025T120300Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Ifrikya FM on 17600 kHz (English)
+LOCATION:17600 kHz shortwave
+DESCRIPTION:Ifrikya FM on 17600 kHz\, English\, beamed to CAf. Schedule fro
+ m EIBI B-26 (valid until the A-27 season change). Times can change\; check
+  https://hqshortwaveradio.com/stations/ifrikya-fm/
 URL:https://hqshortwaveradio.com/stations/ifrikya-fm/
 END:VEVENT
 END:VCALENDAR

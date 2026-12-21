@@ -57,6 +57,19 @@ DESCRIPTION:SM Radio Dessau on 6095 kHz\, German\, beamed to Europe. Schedu
 URL:https://hqshortwaveradio.com/stations/sm-radio-dessau/
 END:VEVENT
 BEGIN:VEVENT
+UID:sm-radio-dessau-9670-0800@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T080000Z
+DTEND:20261025T090000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:SM Radio Dessau on 9670 kHz (German)
+LOCATION:9670 kHz shortwave
+DESCRIPTION:SM Radio Dessau on 9670 kHz\, German\, beamed to Europe. Schedu
+ le from EIBI B-26 (valid until the A-27 season change). Times can change\;
+  check https://hqshortwaveradio.com/stations/sm-radio-dessau/
+URL:https://hqshortwaveradio.com/stations/sm-radio-dessau/
+END:VEVENT
+BEGIN:VEVENT
 UID:sm-radio-dessau-9670-1100@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T110000Z

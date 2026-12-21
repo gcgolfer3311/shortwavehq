@@ -31,6 +31,19 @@ DESCRIPTION:Radio Vaticana on 7250 kHz\, Romanian\, beamed to E. Europe. Sc
 URL:https://hqshortwaveradio.com/stations/radio-vaticana/
 END:VEVENT
 BEGIN:VEVENT
+UID:radio-vaticana-7265-2315@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T231500Z
+DTEND:20261025T235000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Radio Vaticana on 7265 kHz (Vietnamese)
+LOCATION:7265 kHz shortwave
+DESCRIPTION:Radio Vaticana on 7265 kHz\, Vietnamese\, beamed to SE Asia. Sc
+ hedule from EIBI B-26 (valid until the A-27 season change). Times can chan
+ ge\; check https://hqshortwaveradio.com/stations/radio-vaticana/
+URL:https://hqshortwaveradio.com/stations/radio-vaticana/
+END:VEVENT
+BEGIN:VEVENT
 UID:radio-vaticana-7300-2200@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T220000Z

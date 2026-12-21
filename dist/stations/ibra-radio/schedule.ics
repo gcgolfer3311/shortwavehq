@@ -109,19 +109,6 @@ DESCRIPTION:IBRA Radio on 11630 kHz\, Tig\, beamed to E. Africa. Schedule f
 URL:https://hqshortwaveradio.com/stations/ibra-radio/
 END:VEVENT
 BEGIN:VEVENT
-UID:ibra-radio-11830-0230@hqshortwaveradio.com
-DTSTAMP:20261025T000000Z
-DTSTART:20261025T023000Z
-DTEND:20261025T030000Z
-RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
-SUMMARY:IBRA Radio on 11830 kHz (Dari)
-LOCATION:11830 kHz shortwave
-DESCRIPTION:IBRA Radio on 11830 kHz\, Dari\, beamed to Afghanistan. Schedul
- e from EIBI B-26 (valid until the A-27 season change). Times can change\; 
- check https://hqshortwaveradio.com/stations/ibra-radio/
-URL:https://hqshortwaveradio.com/stations/ibra-radio/
-END:VEVENT
-BEGIN:VEVENT
 UID:ibra-radio-11870-1700@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T170000Z
@@ -130,19 +117,6 @@ RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:IBRA Radio on 11870 kHz (Arabic)
 LOCATION:11870 kHz shortwave
 DESCRIPTION:IBRA Radio on 11870 kHz\, Arabic\, beamed to E. Africa. Schedul
- e from EIBI B-26 (valid until the A-27 season change). Times can change\; 
- check https://hqshortwaveradio.com/stations/ibra-radio/
-URL:https://hqshortwaveradio.com/stations/ibra-radio/
-END:VEVENT
-BEGIN:VEVENT
-UID:ibra-radio-15720-0900@hqshortwaveradio.com
-DTSTAMP:20261025T000000Z
-DTSTART:20261025T090000Z
-DTEND:20261025T103000Z
-RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
-SUMMARY:IBRA Radio on 15720 kHz (Dari)
-LOCATION:15720 kHz shortwave
-DESCRIPTION:IBRA Radio on 15720 kHz\, Dari\, beamed to Afghanistan. Schedul
  e from EIBI B-26 (valid until the A-27 season change). Times can change\; 
  check https://hqshortwaveradio.com/stations/ibra-radio/
 URL:https://hqshortwaveradio.com/stations/ibra-radio/

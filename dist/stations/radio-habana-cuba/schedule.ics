@@ -19,6 +19,19 @@ DESCRIPTION:Radio Habana Cuba on 6000 kHz\, Spanish\, beamed to E. North Am
 URL:https://hqshortwaveradio.com/stations/radio-habana-cuba/
 END:VEVENT
 BEGIN:VEVENT
+UID:radio-habana-cuba-6000-0100@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T010000Z
+DTEND:20261025T013000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Radio Habana Cuba on 6000 kHz (CR)
+LOCATION:6000 kHz shortwave
+DESCRIPTION:Radio Habana Cuba on 6000 kHz\, CR\, beamed to E. North America
+ . Schedule from EIBI B-26 (valid until the A-27 season change). Times can 
+ change\; check https://hqshortwaveradio.com/stations/radio-habana-cuba/
+URL:https://hqshortwaveradio.com/stations/radio-habana-cuba/
+END:VEVENT
+BEGIN:VEVENT
 UID:radio-habana-cuba-6000-0200@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T020000Z

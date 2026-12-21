@@ -1,0 +1,254 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShortwaveHQ//Shortwave Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Unknown station shortwave (B-26)
+BEGIN:VEVENT
+UID:unknown-station-2-5005-1400@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T140000Z
+DTEND:20261025T150000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 5005 kHz (Music)
+LOCATION:5005 kHz shortwave
+DESCRIPTION:Unknown station on 5005 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-5045-1500@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T150000Z
+DTEND:20261025T160000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 5045 kHz (Music)
+LOCATION:5045 kHz shortwave
+DESCRIPTION:Unknown station on 5045 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-5945-1800@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T180000Z
+DTEND:20261025T190000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 5945 kHz (Music)
+LOCATION:5945 kHz shortwave
+DESCRIPTION:Unknown station on 5945 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-5945-2000@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T200000Z
+DTEND:20261025T210000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 5945 kHz (Music)
+LOCATION:5945 kHz shortwave
+DESCRIPTION:Unknown station on 5945 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-5985-1900@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T190000Z
+DTEND:20261025T200000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 5985 kHz (Music)
+LOCATION:5985 kHz shortwave
+DESCRIPTION:Unknown station on 5985 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-6020-2000@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T200000Z
+DTEND:20261025T210000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 6020 kHz (Music)
+LOCATION:6020 kHz shortwave
+DESCRIPTION:Unknown station on 6020 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-6045-0000@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T000000Z
+DTEND:20261025T010000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 6045 kHz (Music)
+LOCATION:6045 kHz shortwave
+DESCRIPTION:Unknown station on 6045 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-6095-0300@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T030000Z
+DTEND:20261025T040000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 6095 kHz (Music)
+LOCATION:6095 kHz shortwave
+DESCRIPTION:Unknown station on 6095 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-6100-0000@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T000000Z
+DTEND:20261025T010000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 6100 kHz (Music)
+LOCATION:6100 kHz shortwave
+DESCRIPTION:Unknown station on 6100 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-6145-0600@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T060000Z
+DTEND:20261025T070000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 6145 kHz (Music)
+LOCATION:6145 kHz shortwave
+DESCRIPTION:Unknown station on 6145 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-6160-1800@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T180000Z
+DTEND:20261025T190000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 6160 kHz (Music)
+LOCATION:6160 kHz shortwave
+DESCRIPTION:Unknown station on 6160 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-6195-1500@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T150000Z
+DTEND:20261025T160000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 6195 kHz (Music)
+LOCATION:6195 kHz shortwave
+DESCRIPTION:Unknown station on 6195 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-7205-1900@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T190000Z
+DTEND:20261025T200000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 7205 kHz (Music)
+LOCATION:7205 kHz shortwave
+DESCRIPTION:Unknown station on 7205 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-7295-0000@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T000000Z
+DTEND:20261025T010000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 7295 kHz (Music)
+LOCATION:7295 kHz shortwave
+DESCRIPTION:Unknown station on 7295 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-7305-1800@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T180000Z
+DTEND:20261025T190000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 7305 kHz (Music)
+LOCATION:7305 kHz shortwave
+DESCRIPTION:Unknown station on 7305 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-7305-2000@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T200000Z
+DTEND:20261025T210000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 7305 kHz (Music)
+LOCATION:7305 kHz shortwave
+DESCRIPTION:Unknown station on 7305 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-7345-0300@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T030000Z
+DTEND:20261025T040000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 7345 kHz (Music)
+LOCATION:7345 kHz shortwave
+DESCRIPTION:Unknown station on 7345 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-7395-0600@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T060000Z
+DTEND:20261025T070000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 7395 kHz (Music)
+LOCATION:7395 kHz shortwave
+DESCRIPTION:Unknown station on 7395 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:unknown-station-2-9710-0000@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T000000Z
+DTEND:20261025T010000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Unknown station on 9710 kHz (Music)
+LOCATION:9710 kHz shortwave
+DESCRIPTION:Unknown station on 9710 kHz\, Music\, beamed to China. Schedule
+  from EIBI B-26 (valid until the A-27 season change). Times can change\; c
+ heck https://hqshortwaveradio.com/stations/unknown-station-2/
+URL:https://hqshortwaveradio.com/stations/unknown-station-2/
+END:VEVENT
+END:VCALENDAR

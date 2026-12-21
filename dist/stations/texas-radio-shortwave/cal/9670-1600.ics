@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShortwaveHQ//Shortwave Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Texas Radio Shortwave 9670 kHz 16:00 UTC
+BEGIN:VEVENT
+UID:texas-radio-shortwave-9670-1600@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T160000Z
+DTEND:20261025T170000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Texas Radio Shortwave on 9670 kHz (English)
+LOCATION:9670 kHz shortwave
+DESCRIPTION:Texas Radio Shortwave on 9670 kHz\, English\, beamed to Europe.
+  Schedule from EIBI B-26 (valid until the A-27 season change). Times can c
+ hange\; check https://hqshortwaveradio.com/stations/texas-radio-shortwave/
+URL:https://hqshortwaveradio.com/stations/texas-radio-shortwave/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Texas Radio Shortwave on 9670 kHz in 10 minutes
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

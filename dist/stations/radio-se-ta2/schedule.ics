@@ -5,6 +5,32 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Radio SE-TA2 shortwave (B-26)
 BEGIN:VEVENT
+UID:radio-se-ta2-6095-0900@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T090000Z
+DTEND:20261025T110000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Radio SE-TA2 on 6095 kHz (German)
+LOCATION:6095 kHz shortwave
+DESCRIPTION:Radio SE-TA2 on 6095 kHz\, German\, beamed to Europe. Schedule 
+ from EIBI B-26 (valid until the A-27 season change). Times can change\; ch
+ eck https://hqshortwaveradio.com/stations/radio-se-ta2/
+URL:https://hqshortwaveradio.com/stations/radio-se-ta2/
+END:VEVENT
+BEGIN:VEVENT
+UID:radio-se-ta2-6115-0900@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T090000Z
+DTEND:20261025T110000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Radio SE-TA2 on 6115 kHz (German)
+LOCATION:6115 kHz shortwave
+DESCRIPTION:Radio SE-TA2 on 6115 kHz\, German\, beamed to Europe. Schedule 
+ from EIBI B-26 (valid until the A-27 season change). Times can change\; ch
+ eck https://hqshortwaveradio.com/stations/radio-se-ta2/
+URL:https://hqshortwaveradio.com/stations/radio-se-ta2/
+END:VEVENT
+BEGIN:VEVENT
 UID:radio-se-ta2-6115-1000@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T100000Z

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShortwaveHQ//Shortwave Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Skybird Radio InternationalDIGITAL shortwave (B-26)
+BEGIN:VEVENT
+UID:skybird-radio-internationaldigital-6195-0900@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T090000Z
+DTEND:20261025T140000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Skybird Radio InternationalDIGITAL on 6195 kHz (German)
+LOCATION:6195 kHz shortwave
+DESCRIPTION:Skybird Radio InternationalDIGITAL on 6195 kHz\, German\, beame
+ d to Europe. Schedule from EIBI B-26 (valid until the A-27 season change).
+  Times can change\; check https://hqshortwaveradio.com/stations/skybird-ra
+ dio-internationaldigital/
+URL:https://hqshortwaveradio.com/stations/skybird-radio-internationaldigita
+ l/
+END:VEVENT
+END:VCALENDAR

@@ -577,7 +577,7 @@ BEGIN:VEVENT
 UID:cnr1-jammer-firedrake-9900-2200@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T220000Z
-DTEND:20261026T000000Z
+DTEND:20261026T003000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:CNR1 Jammer/Firedrake on 9900 kHz (Mandarin)
 LOCATION:9900 kHz shortwave
@@ -1427,6 +1427,20 @@ DESCRIPTION:CNR1 Jammer/Firedrake on 15455 kHz\, Mandarin\, beamed to Far E
 URL:https://hqshortwaveradio.com/stations/cnr1-jammer-firedrake/
 END:VEVENT
 BEGIN:VEVENT
+UID:cnr1-jammer-firedrake-15465-0000@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T000000Z
+DTEND:20261025T020000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:CNR1 Jammer/Firedrake on 15465 kHz (Mandarin)
+LOCATION:15465 kHz shortwave
+DESCRIPTION:CNR1 Jammer/Firedrake on 15465 kHz\, Mandarin\, beamed to Far E
+ ast. Schedule from EIBI B-26 (valid until the A-27 season change). Times c
+ an change\; check https://hqshortwaveradio.com/stations/cnr1-jammer-firedr
+ ake/
+URL:https://hqshortwaveradio.com/stations/cnr1-jammer-firedrake/
+END:VEVENT
+BEGIN:VEVENT
 UID:cnr1-jammer-firedrake-15580-2300@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T230000Z
@@ -1491,6 +1505,20 @@ RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:CNR1 Jammer/Firedrake on 15800 kHz (Mandarin)
 LOCATION:15800 kHz shortwave
 DESCRIPTION:CNR1 Jammer/Firedrake on 15800 kHz\, Mandarin\, beamed to Far E
+ ast. Schedule from EIBI B-26 (valid until the A-27 season change). Times c
+ an change\; check https://hqshortwaveradio.com/stations/cnr1-jammer-firedr
+ ake/
+URL:https://hqshortwaveradio.com/stations/cnr1-jammer-firedrake/
+END:VEVENT
+BEGIN:VEVENT
+UID:cnr1-jammer-firedrake-17590-0000@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T000000Z
+DTEND:20261025T020000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:CNR1 Jammer/Firedrake on 17590 kHz (Mandarin)
+LOCATION:17590 kHz shortwave
+DESCRIPTION:CNR1 Jammer/Firedrake on 17590 kHz\, Mandarin\, beamed to Far E
  ast. Schedule from EIBI B-26 (valid until the A-27 season change). Times c
  an change\; check https://hqshortwaveradio.com/stations/cnr1-jammer-firedr
  ake/

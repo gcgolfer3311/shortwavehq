@@ -57,6 +57,19 @@ DESCRIPTION:Voice of America on 5870 kHz\, Mandarin\, beamed to Far East. S
 URL:https://hqshortwaveradio.com/stations/voice-of-america/
 END:VEVENT
 BEGIN:VEVENT
+UID:voice-of-america-5875-1730@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T173000Z
+DTEND:20261025T190000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Voice of America on 5875 kHz (Mandarin)
+LOCATION:5875 kHz shortwave
+DESCRIPTION:Voice of America on 5875 kHz\, Mandarin\, beamed to Far East. S
+ chedule from EIBI B-26 (valid until the A-27 season change). Times can cha
+ nge\; check https://hqshortwaveradio.com/stations/voice-of-america/
+URL:https://hqshortwaveradio.com/stations/voice-of-america/
+END:VEVENT
+BEGIN:VEVENT
 UID:voice-of-america-5880-2100@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T210000Z
@@ -327,6 +340,19 @@ LOCATION:9420 kHz shortwave
 DESCRIPTION:Voice of America on 9420 kHz\, English\, beamed to Far East. Sc
  hedule from EIBI B-26 (valid until the A-27 season change). Times can chan
  ge\; check https://hqshortwaveradio.com/stations/voice-of-america/
+URL:https://hqshortwaveradio.com/stations/voice-of-america/
+END:VEVENT
+BEGIN:VEVENT
+UID:voice-of-america-9480-1730@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T173000Z
+DTEND:20261025T190000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Voice of America on 9480 kHz (Mandarin)
+LOCATION:9480 kHz shortwave
+DESCRIPTION:Voice of America on 9480 kHz\, Mandarin\, beamed to Far East. S
+ chedule from EIBI B-26 (valid until the A-27 season change). Times can cha
+ nge\; check https://hqshortwaveradio.com/stations/voice-of-america/
 URL:https://hqshortwaveradio.com/stations/voice-of-america/
 END:VEVENT
 BEGIN:VEVENT
@@ -1123,6 +1149,19 @@ DESCRIPTION:Voice of America on 15465 kHz\, Mandarin\, beamed to Far East.
 URL:https://hqshortwaveradio.com/stations/voice-of-america/
 END:VEVENT
 BEGIN:VEVENT
+UID:voice-of-america-15465-0200@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T020000Z
+DTEND:20261025T030500Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Voice of America on 15465 kHz (Mandarin)
+LOCATION:15465 kHz shortwave
+DESCRIPTION:Voice of America on 15465 kHz\, Mandarin\, beamed to Far East. 
+ Schedule from EIBI B-26 (valid until the A-27 season change). Times can ch
+ ange\; check https://hqshortwaveradio.com/stations/voice-of-america/
+URL:https://hqshortwaveradio.com/stations/voice-of-america/
+END:VEVENT
+BEGIN:VEVENT
 UID:voice-of-america-15510-0430@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T043000Z
@@ -1244,6 +1283,19 @@ UID:voice-of-america-17590-0100@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T010000Z
 DTEND:20261025T050000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Voice of America on 17590 kHz (Mandarin)
+LOCATION:17590 kHz shortwave
+DESCRIPTION:Voice of America on 17590 kHz\, Mandarin\, beamed to Far East. 
+ Schedule from EIBI B-26 (valid until the A-27 season change). Times can ch
+ ange\; check https://hqshortwaveradio.com/stations/voice-of-america/
+URL:https://hqshortwaveradio.com/stations/voice-of-america/
+END:VEVENT
+BEGIN:VEVENT
+UID:voice-of-america-17590-0200@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T020000Z
+DTEND:20261025T030500Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:Voice of America on 17590 kHz (Mandarin)
 LOCATION:17590 kHz shortwave

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShortwaveHQ//Shortwave Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:RTM Nasional FM 15295 kHz 00:00 UTC
+BEGIN:VEVENT
+UID:rtm-nasional-fm-15295-0000@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T000000Z
+DTEND:20261025T120000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:RTM Nasional FM on 15295 kHz (ML)
+LOCATION:15295 kHz shortwave
+DESCRIPTION:RTM Nasional FM on 15295 kHz\, ML\, beamed to MLA. Schedule fro
+ m EIBI B-26 (valid until the A-27 season change). Times can change\; check
+  https://hqshortwaveradio.com/stations/rtm-nasional-fm/
+URL:https://hqshortwaveradio.com/stations/rtm-nasional-fm/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:RTM Nasional FM on 15295 kHz in 10 minutes
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

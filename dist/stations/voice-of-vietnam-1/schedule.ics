@@ -21,7 +21,7 @@ BEGIN:VEVENT
 UID:voice-of-vietnam-1-9635-1030@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T103000Z
-DTEND:20261025T153000Z
+DTEND:20261025T133000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:Voice of Vietnam 1 on 9635 kHz (Vietnamese)
 LOCATION:9635 kHz shortwave
@@ -31,9 +31,22 @@ DESCRIPTION:Voice of Vietnam 1 on 9635 kHz\, Vietnamese\, beamed to Pacific
 URL:https://hqshortwaveradio.com/stations/voice-of-vietnam-1/
 END:VEVENT
 BEGIN:VEVENT
-UID:voice-of-vietnam-1-9635-2200@hqshortwaveradio.com
+UID:voice-of-vietnam-1-9635-1330@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
-DTSTART:20261025T220000Z
+DTSTART:20261025T133000Z
+DTEND:20261025T170000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Voice of Vietnam 1 on 9635 kHz (Vietnamese)
+LOCATION:9635 kHz shortwave
+DESCRIPTION:Voice of Vietnam 1 on 9635 kHz\, Vietnamese\, beamed to Pacific
+ . Schedule from EIBI B-26 (valid until the A-27 season change). Times can 
+ change\; check https://hqshortwaveradio.com/stations/voice-of-vietnam-1/
+URL:https://hqshortwaveradio.com/stations/voice-of-vietnam-1/
+END:VEVENT
+BEGIN:VEVENT
+UID:voice-of-vietnam-1-9635-2145@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T214500Z
 DTEND:20261026T103000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:Voice of Vietnam 1 on 9635 kHz (Vietnamese)
@@ -41,6 +54,45 @@ LOCATION:9635 kHz shortwave
 DESCRIPTION:Voice of Vietnam 1 on 9635 kHz\, Vietnamese\, beamed to Pacific
  . Schedule from EIBI B-26 (valid until the A-27 season change). Times can 
  change\; check https://hqshortwaveradio.com/stations/voice-of-vietnam-1/
+URL:https://hqshortwaveradio.com/stations/voice-of-vietnam-1/
+END:VEVENT
+BEGIN:VEVENT
+UID:voice-of-vietnam-1-11720-1030@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T103000Z
+DTEND:20261025T133000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Voice of Vietnam 1 on 11720 kHz (Vietnamese)
+LOCATION:11720 kHz shortwave
+DESCRIPTION:Voice of Vietnam 1 on 11720 kHz\, Vietnamese\, beamed to SE Asi
+ a. Schedule from EIBI B-26 (valid until the A-27 season change). Times can
+  change\; check https://hqshortwaveradio.com/stations/voice-of-vietnam-1/
+URL:https://hqshortwaveradio.com/stations/voice-of-vietnam-1/
+END:VEVENT
+BEGIN:VEVENT
+UID:voice-of-vietnam-1-11720-1330@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T133000Z
+DTEND:20261025T170000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Voice of Vietnam 1 on 11720 kHz (Vietnamese)
+LOCATION:11720 kHz shortwave
+DESCRIPTION:Voice of Vietnam 1 on 11720 kHz\, Vietnamese\, beamed to Pacifi
+ c. Schedule from EIBI B-26 (valid until the A-27 season change). Times can
+  change\; check https://hqshortwaveradio.com/stations/voice-of-vietnam-1/
+URL:https://hqshortwaveradio.com/stations/voice-of-vietnam-1/
+END:VEVENT
+BEGIN:VEVENT
+UID:voice-of-vietnam-1-11720-2145@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T214500Z
+DTEND:20261026T103000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Voice of Vietnam 1 on 11720 kHz (Vietnamese)
+LOCATION:11720 kHz shortwave
+DESCRIPTION:Voice of Vietnam 1 on 11720 kHz\, Vietnamese\, beamed to Pacifi
+ c. Schedule from EIBI B-26 (valid until the A-27 season change). Times can
+  change\; check https://hqshortwaveradio.com/stations/voice-of-vietnam-1/
 URL:https://hqshortwaveradio.com/stations/voice-of-vietnam-1/
 END:VEVENT
 END:VCALENDAR

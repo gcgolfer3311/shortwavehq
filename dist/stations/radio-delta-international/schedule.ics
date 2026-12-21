@@ -19,9 +19,9 @@ DESCRIPTION:Radio Delta International on 3985 kHz\, Dutch\, beamed to Europ
 URL:https://hqshortwaveradio.com/stations/radio-delta-international/
 END:VEVENT
 BEGIN:VEVENT
-UID:radio-delta-international-5980-0600@hqshortwaveradio.com
+UID:radio-delta-international-5980-0700@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
-DTSTART:20261025T060000Z
+DTSTART:20261025T070000Z
 DTEND:20261025T170000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:Radio Delta International on 5980 kHz (Dutch)

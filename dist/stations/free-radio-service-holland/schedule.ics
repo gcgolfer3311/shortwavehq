@@ -32,4 +32,18 @@ DESCRIPTION:Free Radio Service Holland on 9300 kHz\, English\, beamed to Eu
  e-holland/
 URL:https://hqshortwaveradio.com/stations/free-radio-service-holland/
 END:VEVENT
+BEGIN:VEVENT
+UID:free-radio-service-holland-12085-0852@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T085200Z
+DTEND:20261025T133500Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Free Radio Service Holland on 12085 kHz (English)
+LOCATION:12085 kHz shortwave
+DESCRIPTION:Free Radio Service Holland on 12085 kHz\, English\, beamed to E
+ urope. Schedule from EIBI B-26 (valid until the A-27 season change). Times
+  can change\; check https://hqshortwaveradio.com/stations/free-radio-servi
+ ce-holland/
+URL:https://hqshortwaveradio.com/stations/free-radio-service-holland/
+END:VEVENT
 END:VCALENDAR

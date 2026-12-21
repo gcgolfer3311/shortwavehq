@@ -5,14 +5,27 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Radio Payam shortwave (B-26)
 BEGIN:VEVENT
-UID:radio-payam-6145-1730@hqshortwaveradio.com
+UID:radio-payam-6145-1900@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
-DTSTART:20261025T173000Z
-DTEND:20261025T193000Z
+DTSTART:20261025T190000Z
+DTEND:20261025T210000Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:Radio Payam on 6145 kHz (Farsi)
 LOCATION:6145 kHz shortwave
 DESCRIPTION:Radio Payam on 6145 kHz\, Farsi\, beamed to Iran. Schedule from
+  EIBI B-26 (valid until the A-27 season change). Times can change\; check 
+ https://hqshortwaveradio.com/stations/radio-payam/
+URL:https://hqshortwaveradio.com/stations/radio-payam/
+END:VEVENT
+BEGIN:VEVENT
+UID:radio-payam-9780-1700@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T170000Z
+DTEND:20261025T190000Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:Radio Payam on 9780 kHz (Farsi)
+LOCATION:9780 kHz shortwave
+DESCRIPTION:Radio Payam on 9780 kHz\, Farsi\, beamed to Iran. Schedule from
   EIBI B-26 (valid until the A-27 season change). Times can change\; check 
  https://hqshortwaveradio.com/stations/radio-payam/
 URL:https://hqshortwaveradio.com/stations/radio-payam/

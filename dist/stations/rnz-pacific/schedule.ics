@@ -70,6 +70,19 @@ DESCRIPTION:RNZ Pacific on 11725 kHz\, English\, beamed to Pacific. Schedul
 URL:https://hqshortwaveradio.com/stations/rnz-pacific/
 END:VEVENT
 BEGIN:VEVENT
+UID:rnz-pacific-13690-0659@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T065900Z
+DTEND:20261025T105800Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:RNZ Pacific on 13690 kHz (English)
+LOCATION:13690 kHz shortwave
+DESCRIPTION:RNZ Pacific on 13690 kHz\, English\, beamed to Pacific. Schedul
+ e from EIBI B-26 (valid until the A-27 season change). Times can change\; 
+ check https://hqshortwaveradio.com/stations/rnz-pacific/
+URL:https://hqshortwaveradio.com/stations/rnz-pacific/
+END:VEVENT
+BEGIN:VEVENT
 UID:rnz-pacific-13690-1859@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T185900Z
@@ -100,6 +113,19 @@ UID:rnz-pacific-15720-1959@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
 DTSTART:20261025T195900Z
 DTEND:20261025T205800Z
+RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
+SUMMARY:RNZ Pacific on 15720 kHz (English)
+LOCATION:15720 kHz shortwave
+DESCRIPTION:RNZ Pacific on 15720 kHz\, English\, beamed to Pacific. Schedul
+ e from EIBI B-26 (valid until the A-27 season change). Times can change\; 
+ check https://hqshortwaveradio.com/stations/rnz-pacific/
+URL:https://hqshortwaveradio.com/stations/rnz-pacific/
+END:VEVENT
+BEGIN:VEVENT
+UID:rnz-pacific-15720-2059@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261025T205900Z
+DTEND:20261026T065800Z
 RRULE:FREQ=DAILY;UNTIL=20270327T235959Z
 SUMMARY:RNZ Pacific on 15720 kHz (English)
 LOCATION:15720 kHz shortwave
