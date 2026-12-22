@@ -235,6 +235,30 @@
    "sourceDate": "2026-11-10",
    "note": "EIBI still lists World's Last Chance on 9330 kHz around the clock, but the 500 kW transmitter has been silent since January 2026. Removed until it returns; see the closures tracker.",
    "rows": []
+  },
+  {
+   "station": "Alcaravan Radio",
+   "season": "b26",
+   "source": "Listener logs of Alcaravan Radio, Puerto Lleras, Colombia on 5910 kHz in Spanish (VK5PAS, 2023; HFUnderground, 2018)",
+   "sourceUrl": "https://vk5pas.org/2023/08/05/alcaravan-radio-colombia-5910-khz",
+   "sourceDate": "2023-08-05",
+   "note": "EIBI's entry shows this Colombian station as English; listener logs consistently report Spanish.",
+   "rows": [
+    [
+     "0000-2400",
+     "Spanish",
+     5910,
+     "COL",
+     "South America"
+    ]
+   ],
+   "sites": {
+    "COL": [
+     "Colombia",
+     0
+    ]
+   },
+   "reg": "South America"
   }
  ]
 }
