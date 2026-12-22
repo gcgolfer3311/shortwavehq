@@ -32,3 +32,4 @@
 
 # WBCQ World's Last Chance (9330 kHz) silent since Jan 2026 — removed from the schedule by override
 /stations/wbcq-world-s-last-chance/  /shortwave-closures/  301
+/frequency/9330-khz/  /shortwave-closures/  301
