@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShortwaveHQ//Christmas Eve//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:gruss-an-bord-2026@hqshortwaveradio.com
+DTSTAMP:20261222T000000Z
+DTSTART:20261224T180000Z
+DTEND:20261224T210000Z
+SUMMARY:Gruß an Bord on shortwave (NDR)
+LOCATION:15770 6040 13830 11650 9490 6080 kHz
+DESCRIPTION:Germany's Christmas Eve greeting to ships at sea.
+  Guide: https://hqshortwaveradio.com/christmas/
+URL:https://hqshortwaveradio.com/christmas/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Gruß an Bord starts in 15 minutes
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

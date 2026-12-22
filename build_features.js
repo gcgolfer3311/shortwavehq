@@ -37,13 +37,15 @@ module.exports = function (C) {
 
   function eventLines(o) {
     // o: uid, name, khz, s, dur, lang, tgt, url, alarm
-    var st = new Date(SEASON_START.getTime() + o.s * 60000), en = new Date(st.getTime() + o.dur * 60000);
+    var od = C.oneDay(o.name), base = od ? Date.UTC(od.y, od.m, od.d) : SEASON_START.getTime();
+    var st = new Date(base + o.s * 60000), en = new Date(st.getTime() + o.dur * 60000);
     var L = ["BEGIN:VEVENT", "UID:" + o.uid + "@hqshortwaveradio.com", "DTSTAMP:" + STAMP, "DTSTART:" + icsDate(st), "DTEND:" + icsDate(en),
       "RRULE:FREQ=DAILY;UNTIL=" + UNTIL,
       "SUMMARY:" + icsText(o.name + " on " + o.khz + " kHz" + (o.lang ? " (" + o.lang + ")" : "")),
       "LOCATION:" + icsText(o.khz + " kHz shortwave"),
       "DESCRIPTION:" + icsText(o.name + " on " + o.khz + " kHz" + (o.lang ? ", " + o.lang : "") + (o.tgt ? ", beamed to " + o.tgt : "") + ". Schedule from EIBI " + SEASON.label + " (valid until the " + SEASON.next.label + " season change). Times can change; check " + o.url),
       "URL:" + o.url];
+    if (od) L = L.filter(function (x) { return x.indexOf("RRULE:") !== 0; });
     if (o.alarm) L.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsText(o.name + " on " + o.khz + " kHz in 10 minutes"), "TRIGGER:-PT10M", "END:VALARM");
     L.push("END:VEVENT");
     return L;
@@ -80,6 +82,7 @@ module.exports = function (C) {
         if (isContinuous(r)) return "<td class=\"calc\">24 h</td>";
         var k = kHz(r.freq), key = k + "-" + hhmm(r.s), x = seen[key];
         if (!x) return "<td class=\"calc\"></td>";
+        if (C.oneDay(name)) return "<td class=\"calc\"><a href=\"/stations/" + sl + "/cal/" + key + ".ics\" rel=\"nofollow\">.ics</a></td>";
         return "<td class=\"calc\" data-k=\"" + k + "\" data-s=\"" + x.r.s + "\" data-d=\"" + durMin(x.r) + "\" data-l=\"" + esc(x.r.lang || "") + "\"><a href=\"/stations/" + sl + "/cal/" + key + ".ics\" rel=\"nofollow\" title=\"Add to Apple, Outlook or other calendar\">.ics</a></td>";
       },
       toolbar: "<div class=\"swt\" data-gname=\"" + esc(name) + "\" data-gurl=\"" + url + "\" style=\"display:flex;flex-wrap:wrap;gap:8px;margin:.4rem 0 1rem\">"

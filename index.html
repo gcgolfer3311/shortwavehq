@@ -3055,7 +3055,10 @@ function saveQSLs(){try{localStorage.setItem("swMyQsl",JSON.stringify(qsls));ret
 
 // ── HELPERS ──────────────────────────────────────────────────────
 function pad(n){return String(n).padStart(2,"0");}
+// NDR Gruß an Bord airs on Christmas Eve only; EIBI lists it without a date.
+function oneDayOff(n){if(!n||n.indexOf("NDR Gru")!==0)return false;var d=new Date();return !(d.getUTCMonth()===11&&d.getUTCDate()===24);}
 function isOn(s,m){
+  if(oneDayOff(s.stn))return false;
   var t=(m!=null)?m:utcM;
   // 10-minute buffer so stations appear just before they start and stay just after they end
   var buf=10;
@@ -3283,6 +3286,7 @@ function tnPlan(SCH,o){
   for(i=0;i<SCH.length;i++){
     var r=SCH[i];if(!r||!r.freq||!r.stn)continue;
     if(/\bCHU\b|Trading|\bDRM\b|\bData\b|Beacon/.test(r.stn))continue;
+    if(/^NDR Gru/.test(r.stn)&&!(new Date().getUTCMonth()===11&&new Date().getUTCDate()===24))continue;
     var s=+r.s,e=+r.e;if(isNaN(s)||isNaN(e))continue;
     var ov=tnOverlap(s,e,ws,we);
     if(ov<need){var rl=tnMod(e-s)||1440;if(!(rl>=10&&ov>=rl))continue;}

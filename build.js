@@ -73,19 +73,38 @@ function isActiveWindow(s, e, nowMin) {
   if (e < s) return nowMin >= s || nowMin < e; // window wraps past midnight, e.g. 2300-0100
   return s <= nowMin && nowMin < e;
 }
+// Broadcasts EIBI lists without dates but that air on one day only. They must not
+// show as "on air" every evening or get a daily repeating calendar entry.
+var ONE_DAY = [{ re: /^NDR Gru. an Bord$/, y: 2026, m: 11, d: 24, label: "Thursday, December 24, 2026", page: "/christmas/" }];
+function oneDay(stn) { for (var i = 0; i < ONE_DAY.length; i++) if (ONE_DAY[i].re.test(stn || "")) return ONE_DAY[i]; return null; }
+function rowActive(r) {
+  var o = oneDay(r.stn);
+  if (o && (BUILD_NOW.getUTCFullYear() !== o.y || BUILD_NOW.getUTCMonth() !== o.m || BUILD_NOW.getUTCDate() !== o.d)) return false;
+  return isActiveWindow(r.s, r.e, BUILD_NOW_MIN);
+}
+function rowWait(r) {
+  var o = oneDay(r.stn);
+  if (!o) return minutesUntilStart(r.s, BUILD_NOW_MIN);
+  var w = (Date.UTC(o.y, o.m, o.d, 0, r.s) - BUILD_NOW.getTime()) / 60000;
+  return w >= 0 && w < 1440 ? w : Infinity;
+}
 function minutesUntilStart(s, nowMin) {
   return s >= nowMin ? s - nowMin : (1440 - nowMin) + s;
 }
+function oneDayBox(o, name) {
+  var past = BUILD_NOW.getTime() > Date.UTC(o.y, o.m, o.d, 22, 0);
+  return "<div class=\"card\" style=\"background:#10261d;border:1px solid #2f6b3f;border-radius:8px;padding:.9rem 1rem;margin:.8rem 0\"><strong>" + esc(name) + " is a once-a-year broadcast.</strong> " + (past ? "This season's went out on " : "It airs only on ") + o.label + ", not daily. The times below are for that day. <a href=\"" + o.page + "\">Christmas Eve guide with your local time \u2192</a></div>";
+}
 function liveStatusSentence(name, rows, freqLabelFn) {
   var active = null;
-  for (var i = 0; i < rows.length; i++) { if (isActiveWindow(rows[i].s, rows[i].e, BUILD_NOW_MIN)) { active = rows[i]; break; } }
+  for (var i = 0; i < rows.length; i++) { if (rowActive(rows[i])) { active = rows[i]; break; } }
   if (active) {
     return "<strong>As of " + BUILD_NOW_LABEL + ", " + esc(name) + " is scheduled to be broadcasting</strong> on "
       + freqLabelFn(active) + (active.tgt ? " to " + esc(active.tgt) : "") + ".";
   }
   var next = null, bestWait = Infinity;
   for (var j = 0; j < rows.length; j++) {
-    var w = minutesUntilStart(rows[j].s, BUILD_NOW_MIN);
+    var w = rowWait(rows[j]);
     if (w < bestWait) { bestWait = w; next = rows[j]; }
   }
   var nextStr = next ? " Next scheduled transmission is " + freqLabelFn(next) + " at " + fmtTime(next.s) + " UTC." : "";
@@ -93,13 +112,13 @@ function liveStatusSentence(name, rows, freqLabelFn) {
 }
 function liveFrequencyStatusSentence(khzLabel, rows) {
   var active = null;
-  for (var i = 0; i < rows.length; i++) { if (isActiveWindow(rows[i].s, rows[i].e, BUILD_NOW_MIN)) { active = rows[i]; break; } }
+  for (var i = 0; i < rows.length; i++) { if (rowActive(rows[i])) { active = rows[i]; break; } }
   if (active) {
     return "<strong>As of " + BUILD_NOW_LABEL + ", " + esc(active.stn) + " is scheduled to be on the air on " + khzLabel + " kHz</strong>" + (active.tgt ? " to " + esc(active.tgt) : "") + ".";
   }
   var next = null, bestWait = Infinity;
   for (var j = 0; j < rows.length; j++) {
-    var w = minutesUntilStart(rows[j].s, BUILD_NOW_MIN);
+    var w = rowWait(rows[j]);
     if (w < bestWait) { bestWait = w; next = rows[j]; }
   }
   var nextStr = next ? " Next scheduled station is " + esc(next.stn) + " at " + fmtTime(next.s) + " UTC." : "";
@@ -508,7 +527,7 @@ fs.mkdirSync(OUT, { recursive: true });
 var rootFiles = fs.readdirSync(__dirname);
 for (var rf = 0; rf < rootFiles.length; rf++) {
   var f = rootFiles[rf];
-  if (f === "dist" || f === "build.js" || f === "build_features.js" || f === "netlify.toml" || f[0] === ".") continue;
+  if (f === "dist" || f === "build.js" || f === "build_features.js" || f === "build_christmas.js" || f === "netlify.toml" || f[0] === ".") continue;
   var src = path.join(__dirname, f);
   if (fs.statSync(src).isDirectory()) fs.cpSync(src, path.join(OUT, f), { recursive: true });
   else fs.copyFileSync(src, path.join(OUT, f));
@@ -842,7 +861,8 @@ function hubValidYt(id) { return /^[A-Za-z0-9_-]{6,20}$/.test(String(id || ""));
 console.log("Station hubs: " + HUB_ORDER.length + " stations" + (TNE ? "" : " (engine missing: best-frequency tables skipped)"));
 
 // ── 6. Station pages ─────────────────────────────────────────────
-var FX = require("./build_features.js")({ SITE: SITE, SEASON: SEASON, esc: esc, kHz: kHz, write: write, ROOT: __dirname, seoFaqHtml: seoFaqHtml, seoFaqLd: seoFaqLd, hearBetter: hearBetter });
+var XMAS = require("./build_christmas.js")({ SITE: SITE, ROOT: __dirname, esc: esc, write: write, shell: shell, urls: urls, swLogBtn: swLogBtn, seoFaqHtml: seoFaqHtml, seoFaqLd: seoFaqLd });
+var FX = require("./build_features.js")({ SITE: SITE, SEASON: SEASON, esc: esc, kHz: kHz, write: write, ROOT: __dirname, seoFaqHtml: seoFaqHtml, seoFaqLd: seoFaqLd, oneDay: oneDay, hearBetter: hearBetter });
 for (var sn = 0; sn < stationNames.length; sn++) {
   var name = stationNames[sn];
   // Skip placeholder/junk station names entirely
@@ -888,6 +908,7 @@ for (var sn = 0; sn < stationNames.length; sn++) {
   var stFq = uniq(rows.map(function (r) { return kHz(r.freq); })).sort(function (a, b) { return a - b; });
   var stDate = BUILD_NOW.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   var statusFaq = ["Is " + name + " still on shortwave?", "Yes. As of " + stDate + ", " + name + " is in the " + SEASON.label + " shortwave schedule with " + rows.length + " scheduled broadcast" + (rows.length === 1 ? "" : "s") + " on " + stFq.length + " frequenc" + (stFq.length === 1 ? "y" : "ies") + " (" + stFq.slice(0, 6).join(", ") + (stFq.length > 6 ? " kHz and more" : " kHz") + "). The schedule comes from EIBI and is rebuilt daily; stations can change frequencies at short notice."];
+  if (oneDay(name)) statusFaq = ["Is " + name + " on shortwave every day?", "No. It is a once-a-year Christmas Eve broadcast. In the " + SEASON.label + " season it is scheduled for " + oneDay(name).label + " only, on " + stFq.join(", ") + " kHz."];
   var statusLine = "<p style=\"font-size:.88rem;border-left:4px solid #2ecc71;padding:.4rem .8rem;margin:.6rem 0\"><strong>\u2705 Still on shortwave</strong> as of " + esc(stDate) + ": " + rows.length + " scheduled broadcast" + (rows.length === 1 ? "" : "s") + " on " + stFq.length + " frequenc" + (stFq.length === 1 ? "y" : "ies") + " (" + SEASON.label + " season).</p>";
   // Quick answer box: a 1-2 sentence direct answer near the top (AI answer engines lift this)
   var quickHtml = "";
@@ -1023,14 +1044,14 @@ for (var sn = 0; sn < stationNames.length; sn++) {
   }
   var body = hubIntro + "<p class=\"lede\">All active shortwave transmissions for <strong>" + esc(name) + "</strong> in the EIBI " + SEASON.label + " schedule season" + (sites ? ", transmitting from " + esc(sites) : "") + ". Times are UTC. Frequencies link to full frequency pages showing everything else on that channel.</p>"
     + "<p class=\"lede\">" + liveStatus + " <a href=\"/?q=" + encodeURIComponent(name) + "\">Check live status \u2192</a></p>"
-    + quickHtml + statusLine
+    + (oneDay(name) ? oneDayBox(oneDay(name), name) : quickHtml + statusLine)
     + FXS.toolbar
     + (OVR_NOTES[name] || "")
     + "<p><a class=\"cta o\" href=\"http://websdr.ewi.utwente.nl:8901/?tune=" + kHz(rows[0].freq) + "am\" target=\"_blank\" rel=\"nofollow noopener\">Listen via Twente WebSDR</a><a class=\"cta o\" href=\"http://rx.linkfanel.net/\" target=\"_blank\" rel=\"nofollow noopener\">or KiwiSDR</a></p>"
     + glanceHtml
     + hubHtml
     + scanMentions(SCANS_BY_STATION[name], esc(name))
-    + "<h2>" + esc(name) + " \u2014 Full " + YR + " Schedule</h2><p style=\"font-size:.85rem\">Tap <strong>.ics</strong> to add a broadcast to Apple, Outlook or another calendar app (with a 10-minute reminder), or <strong>Google</strong> for Google Calendar. Calendar times show in your own time zone.</p>" + tbl + hearBetter("sw")
+    + "<h2>" + esc(name) + " \u2014 " + (oneDay(name) ? oneDay(name).label : "Full " + YR + " Schedule") + "</h2><p style=\"font-size:.85rem\">Tap <strong>.ics</strong> to add a broadcast to Apple, Outlook or another calendar app (with a 10-minute reminder), or <strong>Google</strong> for Google Calendar. Calendar times show in your own time zone.</p>" + tbl + hearBetter("sw")
     + (hub ? "" : seoFaqHtml([statusFaq].concat(glanceFaq ? [glanceFaq] : [])) + seoFaqLd([statusFaq].concat(glanceFaq ? [glanceFaq] : [])))
     + hubFaqHtml + hubLd
     + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/stations/\">All Stations</a><a href=\"/frequency/\">All Frequencies</a><a href=\"/bands/\">Shortwave Bands</a><a href=\"/\">Live Search &amp; Band Conditions</a></div>"
@@ -1251,7 +1272,7 @@ function onAirNowRows(max) {
   for (var i = 0; i < SCH.length; i++) {
     var r = SCH[i];
     if (!r || !r.stn || isPlaceholder(r.stn)) continue;
-    if (!isActiveWindow(r.s, r.e, BUILD_NOW_MIN)) continue;
+    if (!rowActive(r)) continue;
     var k = r.stn + "|" + kHz(r.freq);
     if (seen[k]) continue;
     seen[k] = 1; stSeen[r.stn] = 1; out.push(r);
@@ -1479,7 +1500,7 @@ urls.push("/listen-online/");
 // Stations still listed in the EIBI file but confirmed off the air are kept
 // out of "what you can hear tonight" picks (station pages still list them).
 var KNOWN_SILENT = [/World.?s Last Chance/i];
-var SCH_LIVE = SCH.filter(function (r) { return !(r && KNOWN_SILENT.some(function (re) { return re.test(r.stn || ""); })); });
+var SCH_LIVE = SCH.filter(function (r) { return !(r && oneDay(r.stn)) && !(r && KNOWN_SILENT.some(function (re) { return re.test(r.stn || ""); })); });
 var tonightBuilt = false;
 try {
   var vm = require("vm");
@@ -1502,6 +1523,7 @@ try {
     + "<p><a class=\"cta\" href=\"/?page=tonight\">Open your personal guide &rarr;</a> <a class=\"cta o\" href=\"/listen-online/\">No radio? Listen online</a></p>"
     + "<p style=\"background:#fff;border:1px solid #c8c0b0;border-left:4px solid #1877F2;border-radius:4px;padding:.7rem 1rem\"><strong>Heard something tonight?</strong> Share your catches and logs with other listeners in the <a href=\"https://www.facebook.com/groups/836185586242956\" target=\"_blank\" rel=\"noopener\">HQ Shortwave Radio Listeners group</a> on Facebook or on <a href=\"https://www.reddit.com/r/ShortwaveHQ/\" target=\"_blank\" rel=\"noopener\">r/ShortwaveHQ</a>.</p>"
     + "<p>The interactive guide detects your region, shows times in your local time, lets you switch between evening, late night, dawn grey-line and right now, and keeps a checklist of what you've heard.</p>";
+  if (XMAS.banner) tnBody = "<div style=\"margin:0 0 1.2rem\">" + XMAS.banner + "</div>" + tnBody;
   var tnTotal = 0;
   for (var tr = 0; tr < TN.TN_REGIONS.length; tr++) {
     var R = TN.TN_REGIONS[tr];
@@ -1973,7 +1995,7 @@ urls.push("/site-tour/");
     ["Community", [["/?page=memories", "Radio memories"], ["/?page=history", "Station history"], ["/?page=enthusiast", "Enthusiast of the month"], ["/enthusiast-of-the-month/", "Past enthusiasts"]]],
     ["Schedules and frequencies", [["/shortwave-schedule/", "Hour-by-hour schedule"], ["/stations/", "Station pages A\u2013Z"], ["/frequency/", "Frequency list"],
       ["/bands/", "Shortwave bands"], ["/languages/", "By language"], ["/regions/", "By target region"], ["/schedules-by-country/", "By country"],
-      ["/tonight/", "Tonight (static list by region)"], ["/season-change/", "Season change"], ["/next-season/", "Next season"], ["/print/", "Printable schedules"],
+      ["/tonight/", "Tonight (static list by region)"], ["/christmas/", "Christmas Eve on shortwave"], ["/season-change/", "Season change"], ["/next-season/", "Next season"], ["/print/", "Printable schedules"],
       ["/shortwave-closures/", "Closures tracker"], ["/numbers-stations-list/", "Numbers stations list"]]],
     ["Radios and listening", [["/reviews/", "Radio reviews"], ["/radios/", "Radio database"], ["/compare/", "Compare radios"],
       ["/best-shortwave-radios-for-beginners/", "Best radios for beginners"], ["/best-antennas-for-apartments/", "Antennas for apartments"],
@@ -3346,6 +3368,7 @@ if (AMDB) (function () {
     breadcrumbs: [["Home", "/"], ["Beginner's Guide", "/shortwave-listening-guide/"], ["New Radio", "/new-shortwave-radio/"]]
   }));
   urls.push("/new-shortwave-radio/");
+  XMAS.build();
   console.log("New radio page: " + picks.length + " stations tonight");
 })();
 
@@ -3575,7 +3598,7 @@ function segPage(kind, name, rows) {
   var lede = "<p class=\"lede\">In the " + SEASON.label + " schedule, <strong>" + nS + " shortwave stations</strong> broadcast " + esc(what) + " on <strong>" + nF + " different frequencies</strong>. Times are UTC. This page shows who is on the air now, the most-used frequencies, and the full schedule.</p>";
   // on air now
   var seenA = {}, act = [];
-  for (i = 0; i < rows.length; i++) { var r = rows[i]; if (!isActiveWindow(r.s, r.e, BUILD_NOW_MIN)) continue; var ak = r.stn + "|" + kHz(r.freq); if (seenA[ak]) continue; seenA[ak] = 1; act.push(r); }
+  for (i = 0; i < rows.length; i++) { var r = rows[i]; if (!rowActive(r)) continue; var ak = r.stn + "|" + kHz(r.freq); if (seenA[ak]) continue; seenA[ak] = 1; act.push(r); }
   act.sort(function (a, b) { return a.stn < b.stn ? -1 : a.stn > b.stn ? 1 : 0; });
   var onair = "<h2>On Air Now " + (isLang ? "in " + esc(name) : "to " + esc(name)) + "</h2>";
   if (act.length) {
@@ -3708,7 +3731,7 @@ var JA_BUILT = false;
   // on air now
   var seenA = {}, act = [];
   JR.forEach(function (r) {
-    if (!isActiveWindow(r.s, r.e, BUILD_NOW_MIN)) return;
+    if (!rowActive(r)) return;
     var k = r.stn + "|" + kHz(r.freq); if (seenA[k]) return; seenA[k] = 1; act.push(r);
   });
   act.sort(function (a, b) { return a.stn < b.stn ? -1 : a.stn > b.stn ? 1 : kHz(a.freq) - kHz(b.freq); });
@@ -3815,7 +3838,7 @@ var JA_BUILT = false;
     var dd = function (rows) { var seen = {}, out = []; rows.slice().sort(function (a, b) { return jstStart(a) - jstStart(b) || kHz(a.freq) - kHz(b.freq); }).forEach(function (r) { var k = r.freq + "|" + r.s + "|" + r.e + "|" + r.lang; if (!seen[k]) { seen[k] = 1; out.push(r); } }); return out; };
     jr = dd(jr); other = dd(other);
     var jf = uniq(jr.map(function (r) { return String(kHz(r.freq)); })).sort(function (a, b) { return a - b; });
-    var onNow = jr.filter(function (r) { return isActiveWindow(r.s, r.e, BUILD_NOW_MIN); });
+    var onNow = jr.filter(function (r) { return rowActive(r); });
     var nxt = null, best = 1e9;
     jr.forEach(function (r) { var d = ((r.s - BUILD_NOW_MIN) + 1440) % 1440; if (d > 0 && d < best) { best = d; nxt = r; } });
     var nearJp = isNikkei || jr.some(function (r) { return /Japan|Far East|Korea|Asia|Siberia|^As$|^FE$|^J$/i.test(r.tgt || ""); });
@@ -4385,7 +4408,7 @@ var NSL_BUILT = false;
   // on air now
   var seenA = {}, act = [];
   rows.forEach(function (r) {
-    if (!isActiveWindow(r.s, r.e, BUILD_NOW_MIN)) return;
+    if (!rowActive(r)) return;
     var k = r.stn + "|" + kHz(r.freq); if (seenA[k]) return; seenA[k] = 1; act.push(r);
   });
   act.sort(function (a, b) { return kHz(a.freq) - kHz(b.freq); });
@@ -4497,7 +4520,7 @@ var ZH_BUILT = false, ES_BUILT = false, DE_BUILT = false, KO_BUILT = false, PT_B
     // on air now
     var seenA = {}, act = [];
     rows.forEach(function (r) {
-      if (!isActiveWindow(r.s, r.e, BUILD_NOW_MIN)) return;
+      if (!rowActive(r)) return;
       var k = r.stn + "|" + kHz(r.freq); if (seenA[k]) return; seenA[k] = 1; act.push(r);
     });
     act.sort(function (a, b) { return a.stn < b.stn ? -1 : a.stn > b.stn ? 1 : kHz(a.freq) - kHz(b.freq); });
@@ -5312,7 +5335,7 @@ var ZH_BUILT = false, ES_BUILT = false, DE_BUILT = false, KO_BUILT = false, PT_B
 // app uses), so it is live, not a build-time snapshot.
 var EMBED_STN = {};
 Object.keys(stationSlug).forEach(function (n) { if (byStation[n] && byStation[n].length >= MIN_STATION_ENTRIES) EMBED_STN[n] = stationSlug[n]; });
-var EMBED_PAGE = "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Shortwave On Air Now — ShortwaveHQ widget</title>\n<meta name=\"robots\" content=\"noindex,follow\">\n<link rel=\"canonical\" href=\"" + SITE + "/embed/\">\n<style>\n*{box-sizing:border-box;margin:0;padding:0}\nhtml,body{max-width:100%;overflow-x:hidden}\nbody{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4;background:#fff;color:#0a0b0e}\nbody.dark{background:#0d1422;color:#e8ecf4}\n.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:#0a0b0e;border-bottom:3px solid #c0392b;color:#fff}\n.hd b{font-size:13px;letter-spacing:.02em}\n.hd span{font:11px ui-monospace,Menlo,Consolas,monospace;color:rgba(255,255,255,.7);white-space:nowrap}\nul{list-style:none}\nli{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid #e2dbd0}\nbody.dark li{border-color:rgba(255,255,255,.12)}\nli a{color:inherit;text-decoration:none;font-weight:600;min-width:0;overflow-wrap:anywhere}\nli a:hover{text-decoration:underline}\nli small{display:block;font-weight:400;font-size:11px;color:#6b5f52}\nbody.dark li small{color:#9fb0c8}\nli em{font:600 12px ui-monospace,Menlo,Consolas,monospace;font-style:normal;color:#c0392b;white-space:nowrap}\nbody.dark li em{color:#ff7a68}\n.ft{padding:8px 12px;font-size:11px;color:#6b5f52;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}\nbody.dark .ft{color:#9fb0c8}\n.ft a{color:#c0392b;font-weight:600;text-decoration:none}\nbody.dark .ft a{color:#ff7a68}\n.msg{padding:14px 12px;color:#6b5f52}\n</style></head>\n<body>\n<div class=\"hd\"><b>📡 Shortwave On Air Now</b><span id=\"clk\">--:-- UTC</span></div>\n<ul id=\"list\"><li><span class=\"msg\">Loading…</span></li></ul>\n<div class=\"ft\"><span id=\"cnt\"></span><a href=\"" + SITE + "/listen-online/\" target=\"_blank\" rel=\"noopener\">Powered by ShortwaveHQ</a></div>\n<script>\n(function(){\nvar q=new URLSearchParams(location.search);\nvar N=Math.max(1,Math.min(25,parseInt(q.get('n'),10)||8));\nvar LANG=(q.get('lang')||'').trim().toLowerCase();\nvar REG=(q.get('region')||'').trim().toLowerCase();\nif(q.get('theme')==='dark')document.body.className='dark';\nvar STN=" + JSON.stringify(EMBED_STN) + ";\nfunction pad(n){return n<10?'0'+n:''+n;}\nfunction act(s,e,m){if(e>=1440)return m>=s||m<e-1440;if(e<s)return m>=s||m<e;return s<=m&&m<e;}\nfunction until(r){if(r.s===0&&r.e>=1440)return 'all day';var e=r.e>=1440?r.e-1440:r.e;return 'until '+pad(Math.floor(e/60))+pad(e%60)+'z';}\nfunction render(rows){\n var d=new Date(),m=d.getUTCHours()*60+d.getUTCMinutes();\n document.getElementById('clk').textContent=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+' UTC';\n var seen={},out=[];\n for(var i=0;i<rows.length;i++){var r=rows[i];if(!r||!r.stn||!r.freq)continue;\n  if(LANG&&String(r.lang||'').toLowerCase()!==LANG)continue;\n  if(REG&&String(r.reg||'').toLowerCase()!==REG)continue;\n  if(!act(r.s,r.e,m))continue;\n  var fq=parseFloat(r.freq);if(!isNaN(fq)&&fq<100)fq=Math.round(fq*1000);var k=r.stn+'|'+fq;if(seen[k])continue;seen[k]=1;out.push(r);}\n out.sort(function(a,b){var ae=a.lang==='English'?0:1,be=b.lang==='English'?0:1;return ae-be||(a.stn<b.stn?-1:a.stn>b.stn?1:0);});\n var ul=document.getElementById('list');ul.innerHTML='';\n if(!out.length){var li=document.createElement('li');li.innerHTML='<span class=\"msg\">Nothing matching is scheduled right now.</span>';ul.appendChild(li);}\n out.slice(0,N).forEach(function(r){\n  var li=document.createElement('li'),a=document.createElement('a'),sm=document.createElement('small'),em=document.createElement('em'),w=document.createElement('div');\n  a.href=STN[r.stn]?'/stations/'+STN[r.stn]+'/':'/?q='+encodeURIComponent(r.stn);a.target='_blank';a.rel='noopener';a.textContent=r.stn;\n  sm.textContent=(r.lang||'')+(r.tgt?' → '+r.tgt:'')+' · '+until(r);\n  w.appendChild(a);w.appendChild(sm);\n  var f=parseFloat(r.freq);if(!isNaN(f)&&f<100)f=Math.round(f*1000);em.textContent=(isNaN(f)?r.freq:f)+' kHz';\n  li.appendChild(w);li.appendChild(em);ul.appendChild(li);});\n document.getElementById('cnt').textContent=out.length+' broadcast'+(out.length===1?'':'s')+' on air';\n}\nfetch('/data/schedule.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){\n var rows=Array.isArray(j)?j:(j.sch||[]);window.__rows=rows;render(rows);setInterval(function(){render(rows);},60000);\n}).catch(function(){document.getElementById('list').innerHTML='<li><span class=\"msg\">Schedule unavailable. Open <a href=\"'+SITE+'/listen-online/\" target=\"_blank\" rel=\"noopener\">ShortwaveHQ</a>.</span></li>';});\n})();\n</script>\n</body></html>";
+var EMBED_PAGE = "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Shortwave On Air Now — ShortwaveHQ widget</title>\n<meta name=\"robots\" content=\"noindex,follow\">\n<link rel=\"canonical\" href=\"" + SITE + "/embed/\">\n<style>\n*{box-sizing:border-box;margin:0;padding:0}\nhtml,body{max-width:100%;overflow-x:hidden}\nbody{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4;background:#fff;color:#0a0b0e}\nbody.dark{background:#0d1422;color:#e8ecf4}\n.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:#0a0b0e;border-bottom:3px solid #c0392b;color:#fff}\n.hd b{font-size:13px;letter-spacing:.02em}\n.hd span{font:11px ui-monospace,Menlo,Consolas,monospace;color:rgba(255,255,255,.7);white-space:nowrap}\nul{list-style:none}\nli{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid #e2dbd0}\nbody.dark li{border-color:rgba(255,255,255,.12)}\nli a{color:inherit;text-decoration:none;font-weight:600;min-width:0;overflow-wrap:anywhere}\nli a:hover{text-decoration:underline}\nli small{display:block;font-weight:400;font-size:11px;color:#6b5f52}\nbody.dark li small{color:#9fb0c8}\nli em{font:600 12px ui-monospace,Menlo,Consolas,monospace;font-style:normal;color:#c0392b;white-space:nowrap}\nbody.dark li em{color:#ff7a68}\n.ft{padding:8px 12px;font-size:11px;color:#6b5f52;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}\nbody.dark .ft{color:#9fb0c8}\n.ft a{color:#c0392b;font-weight:600;text-decoration:none}\nbody.dark .ft a{color:#ff7a68}\n.msg{padding:14px 12px;color:#6b5f52}\n</style></head>\n<body>\n<div class=\"hd\"><b>📡 Shortwave On Air Now</b><span id=\"clk\">--:-- UTC</span></div>\n<ul id=\"list\"><li><span class=\"msg\">Loading…</span></li></ul>\n<div class=\"ft\"><span id=\"cnt\"></span><a href=\"" + SITE + "/listen-online/\" target=\"_blank\" rel=\"noopener\">Powered by ShortwaveHQ</a></div>\n<script>\n(function(){\nvar q=new URLSearchParams(location.search);\nvar N=Math.max(1,Math.min(25,parseInt(q.get('n'),10)||8));\nvar LANG=(q.get('lang')||'').trim().toLowerCase();\nvar REG=(q.get('region')||'').trim().toLowerCase();\nif(q.get('theme')==='dark')document.body.className='dark';\nvar STN=" + JSON.stringify(EMBED_STN) + ";\nfunction pad(n){return n<10?'0'+n:''+n;}\nfunction act(s,e,m){if(e>=1440)return m>=s||m<e-1440;if(e<s)return m>=s||m<e;return s<=m&&m<e;}\nfunction until(r){if(r.s===0&&r.e>=1440)return 'all day';var e=r.e>=1440?r.e-1440:r.e;return 'until '+pad(Math.floor(e/60))+pad(e%60)+'z';}\nfunction render(rows){\n var d=new Date(),m=d.getUTCHours()*60+d.getUTCMinutes();\n document.getElementById('clk').textContent=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+' UTC';\n var seen={},out=[];\n for(var i=0;i<rows.length;i++){var r=rows[i];if(!r||!r.stn||!r.freq)continue;\n  if(LANG&&String(r.lang||'').toLowerCase()!==LANG)continue;\n  if(REG&&String(r.reg||'').toLowerCase()!==REG)continue;\n  if(!act(r.s,r.e,m))continue;\n  if(/^NDR Gru/.test(r.stn)&&!(d.getUTCMonth()===11&&d.getUTCDate()===24))continue;\n  var fq=parseFloat(r.freq);if(!isNaN(fq)&&fq<100)fq=Math.round(fq*1000);var k=r.stn+'|'+fq;if(seen[k])continue;seen[k]=1;out.push(r);}\n out.sort(function(a,b){var ae=a.lang==='English'?0:1,be=b.lang==='English'?0:1;return ae-be||(a.stn<b.stn?-1:a.stn>b.stn?1:0);});\n var ul=document.getElementById('list');ul.innerHTML='';\n if(!out.length){var li=document.createElement('li');li.innerHTML='<span class=\"msg\">Nothing matching is scheduled right now.</span>';ul.appendChild(li);}\n out.slice(0,N).forEach(function(r){\n  var li=document.createElement('li'),a=document.createElement('a'),sm=document.createElement('small'),em=document.createElement('em'),w=document.createElement('div');\n  a.href=STN[r.stn]?'/stations/'+STN[r.stn]+'/':'/?q='+encodeURIComponent(r.stn);a.target='_blank';a.rel='noopener';a.textContent=r.stn;\n  sm.textContent=(r.lang||'')+(r.tgt?' → '+r.tgt:'')+' · '+until(r);\n  w.appendChild(a);w.appendChild(sm);\n  var f=parseFloat(r.freq);if(!isNaN(f)&&f<100)f=Math.round(f*1000);em.textContent=(isNaN(f)?r.freq:f)+' kHz';\n  li.appendChild(w);li.appendChild(em);ul.appendChild(li);});\n document.getElementById('cnt').textContent=out.length+' broadcast'+(out.length===1?'':'s')+' on air';\n}\nfetch('/data/schedule.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){\n var rows=Array.isArray(j)?j:(j.sch||[]);window.__rows=rows;render(rows);setInterval(function(){render(rows);},60000);\n}).catch(function(){document.getElementById('list').innerHTML='<li><span class=\"msg\">Schedule unavailable. Open <a href=\"'+SITE+'/listen-online/\" target=\"_blank\" rel=\"noopener\">ShortwaveHQ</a>.</span></li>';});\n})();\n</script>\n</body></html>";
 write("embed/on-air/index.html", EMBED_PAGE);
 
 (function () {
@@ -5716,6 +5739,11 @@ urls.push("/bands/");
   h = h.slice(0, a + m0.length) + x + h.slice(b);
   // keep the hardcoded station count in the SPA shell in step with the data
   h = h.replace(/\b309(?=[ -](?:active |shortwave )?station)/gi, String(allStn.length)).replace(/(<em id="st-total">)309(<\/em>)/, "$1" + allStn.length + "$2").replace(/(<div class="stv">)309(<\/div><div class="stl">Active \d{4})/, "$1" + allStn.length + "$2");
+  if (XMAS.banner) {
+    var xa = "<div class=\"page on\" id=\"pg-home\">";
+    if (h.split(xa).length !== 2) throw new Error("homepage banner anchor missing");
+    h = h.replace(xa, function () { return xa + XMAS.banner; });
+  }
   fs.writeFileSync(ip, h);
   console.log("Injected homepage facts block (" + allStn.length + " stations, " + allFreq.length + " frequencies)");
 })();

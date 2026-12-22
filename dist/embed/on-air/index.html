@@ -49,6 +49,7 @@ function render(rows){
   if(LANG&&String(r.lang||'').toLowerCase()!==LANG)continue;
   if(REG&&String(r.reg||'').toLowerCase()!==REG)continue;
   if(!act(r.s,r.e,m))continue;
+  if(/^NDR Gru/.test(r.stn)&&!(d.getUTCMonth()===11&&d.getUTCDate()===24))continue;
   var fq=parseFloat(r.freq);if(!isNaN(fq)&&fq<100)fq=Math.round(fq*1000);var k=r.stn+'|'+fq;if(seen[k])continue;seen[k]=1;out.push(r);}
  out.sort(function(a,b){var ae=a.lang==='English'?0:1,be=b.lang==='English'?0:1;return ae-be||(a.stn<b.stn?-1:a.stn>b.stn?1:0);});
  var ul=document.getElementById('list');ul.innerHTML='';
