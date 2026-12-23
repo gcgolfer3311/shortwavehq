@@ -5,22 +5,22 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:NDR Gruß an Bord shortwave (B-26)
 BEGIN:VEVENT
-UID:ndr-gru-an-bord-6040-1800@hqshortwaveradio.com
+UID:ndr-gru-an-bord-6040-1900@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
-DTSTART:20261224T180000Z
-DTEND:20261224T210000Z
+DTSTART:20261224T190000Z
+DTEND:20261224T220000Z
 SUMMARY:NDR Gruß an Bord on 6040 kHz (German)
 LOCATION:6040 kHz shortwave
-DESCRIPTION:NDR Gruß an Bord on 6040 kHz\, German\, beamed to NAO. Schedul
- e from EIBI B-26 (valid until the A-27 season change). Times can change\; 
- check https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
+DESCRIPTION:NDR Gruß an Bord on 6040 kHz\, German\, beamed to NE Atlantic.
+  Schedule from EIBI B-26 (valid until the A-27 season change). Times can c
+ hange\; check https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
 URL:https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
 END:VEVENT
 BEGIN:VEVENT
-UID:ndr-gru-an-bord-6080-1800@hqshortwaveradio.com
+UID:ndr-gru-an-bord-6080-1900@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
-DTSTART:20261224T180000Z
-DTEND:20261224T210000Z
+DTSTART:20261224T190000Z
+DTEND:20261224T220000Z
 SUMMARY:NDR Gruß an Bord on 6080 kHz (German)
 LOCATION:6080 kHz shortwave
 DESCRIPTION:NDR Gruß an Bord on 6080 kHz\, German\, beamed to Europe. Sche
@@ -29,22 +29,22 @@ DESCRIPTION:NDR Gruß an Bord on 6080 kHz\, German\, beamed to Europe. Sche
 URL:https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
 END:VEVENT
 BEGIN:VEVENT
-UID:ndr-gru-an-bord-9490-1800@hqshortwaveradio.com
+UID:ndr-gru-an-bord-9490-1900@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
-DTSTART:20261224T180000Z
-DTEND:20261224T210000Z
+DTSTART:20261224T190000Z
+DTEND:20261224T220000Z
 SUMMARY:NDR Gruß an Bord on 9490 kHz (German)
 LOCATION:9490 kHz shortwave
-DESCRIPTION:NDR Gruß an Bord on 9490 kHz\, German\, beamed to South Asia. 
- Schedule from EIBI B-26 (valid until the A-27 season change). Times can ch
- ange\; check https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
+DESCRIPTION:NDR Gruß an Bord on 9490 kHz\, German\, beamed to Indian Ocean
+ . Schedule from EIBI B-26 (valid until the A-27 season change). Times can 
+ change\; check https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
 URL:https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
 END:VEVENT
 BEGIN:VEVENT
-UID:ndr-gru-an-bord-11650-1800@hqshortwaveradio.com
+UID:ndr-gru-an-bord-11650-1900@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
-DTSTART:20261224T180000Z
-DTEND:20261224T210000Z
+DTSTART:20261224T190000Z
+DTEND:20261224T220000Z
 SUMMARY:NDR Gruß an Bord on 11650 kHz (German)
 LOCATION:11650 kHz shortwave
 DESCRIPTION:NDR Gruß an Bord on 11650 kHz\, German\, beamed to S. Africa. 
@@ -53,27 +53,27 @@ DESCRIPTION:NDR Gruß an Bord on 11650 kHz\, German\, beamed to S. Africa.
 URL:https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
 END:VEVENT
 BEGIN:VEVENT
-UID:ndr-gru-an-bord-13830-1800@hqshortwaveradio.com
+UID:ndr-gru-an-bord-13830-1900@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
-DTSTART:20261224T180000Z
-DTEND:20261224T210000Z
+DTSTART:20261224T190000Z
+DTEND:20261224T220000Z
 SUMMARY:NDR Gruß an Bord on 13830 kHz (German)
 LOCATION:13830 kHz shortwave
-DESCRIPTION:NDR Gruß an Bord on 13830 kHz\, German\, beamed to SAO. Schedu
- le from EIBI B-26 (valid until the A-27 season change). Times can change\;
-  check https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
+DESCRIPTION:NDR Gruß an Bord on 13830 kHz\, German\, beamed to South Atlan
+ tic. Schedule from EIBI B-26 (valid until the A-27 season change). Times c
+ an change\; check https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
 URL:https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
 END:VEVENT
 BEGIN:VEVENT
-UID:ndr-gru-an-bord-15770-1800@hqshortwaveradio.com
+UID:ndr-gru-an-bord-15770-1900@hqshortwaveradio.com
 DTSTAMP:20261025T000000Z
-DTSTART:20261224T180000Z
-DTEND:20261224T210000Z
+DTSTART:20261224T190000Z
+DTEND:20261224T220000Z
 SUMMARY:NDR Gruß an Bord on 15770 kHz (German)
 LOCATION:15770 kHz shortwave
-DESCRIPTION:NDR Gruß an Bord on 15770 kHz\, German\, beamed to NAO. Schedu
- le from EIBI B-26 (valid until the A-27 season change). Times can change\;
-  check https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
+DESCRIPTION:NDR Gruß an Bord on 15770 kHz\, German\, beamed to NW Atlantic
+ . Schedule from EIBI B-26 (valid until the A-27 season change). Times can 
+ change\; check https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
 URL:https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
 END:VEVENT
 END:VCALENDAR

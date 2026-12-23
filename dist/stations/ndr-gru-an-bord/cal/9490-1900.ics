@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShortwaveHQ//Shortwave Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NDR Gruß an Bord 9490 kHz 19:00 UTC
+BEGIN:VEVENT
+UID:ndr-gru-an-bord-9490-1900@hqshortwaveradio.com
+DTSTAMP:20261025T000000Z
+DTSTART:20261224T190000Z
+DTEND:20261224T220000Z
+SUMMARY:NDR Gruß an Bord on 9490 kHz (German)
+LOCATION:9490 kHz shortwave
+DESCRIPTION:NDR Gruß an Bord on 9490 kHz\, German\, beamed to Indian Ocean
+ . Schedule from EIBI B-26 (valid until the A-27 season change). Times can 
+ change\; check https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
+URL:https://hqshortwaveradio.com/stations/ndr-gru-an-bord/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NDR Gruß an Bord on 9490 kHz in 10 minutes
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

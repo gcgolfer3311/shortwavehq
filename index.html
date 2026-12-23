@@ -3055,6 +3055,8 @@ function saveQSLs(){try{localStorage.setItem("swMyQsl",JSON.stringify(qsls));ret
 
 // ── HELPERS ──────────────────────────────────────────────────────
 function pad(n){return String(n).padStart(2,"0");}
+// Real transmitter country (r.tx is set when a station is relayed from abroad).
+function txName(r){var k=r.tx||r.site||"";return LOG_SITE_NM[k]||k;}
 // NDR Gruß an Bord airs on Christmas Eve only; EIBI lists it without a date.
 function oneDayOff(n){if(!n||n.indexOf("NDR Gru")!==0)return false;var d=new Date();return !(d.getUTCMonth()===11&&d.getUTCDate()===24);}
 function isOn(s,m){
@@ -3984,7 +3986,7 @@ function clientDaily(){
   var s=uniq[di%uniq.length];
   function hm(m){return pad(Math.floor(m/60)%24)+":"+pad(m%60);}
   var win=(s.s===0&&s.e>=1440)?"24h continuous":(hm(s.s)+"\u2013"+hm(s.e)+" UTC");
-  var tip="Broadcasting"+(s.lang?" in "+s.lang:"")+(s.site?" from "+s.site:"")+(s.tgt?", beamed toward "+s.tgt:"")+". Tune "+parseFloat(s.freq).toFixed(3)+" MHz around "+win+".";
+  var tip="Broadcasting"+(s.lang?" in "+s.lang:"")+(s.site?" from "+txName(s):"")+(s.tgt?", beamed toward "+s.tgt:"")+". Tune "+parseFloat(s.freq).toFixed(3)+" MHz around "+win+".";
   var n=document.getElementById("dotd-name");if(n)n.textContent=s.stn;
   var f=document.getElementById("dotd-freq");if(f)f.textContent=parseFloat(s.freq).toFixed(3)+" MHz";
   var t=document.getElementById("dotd-tip");if(t)t.textContent=tip;
@@ -4037,7 +4039,7 @@ function makeRow(s,tOv){
   var stnTxt=document.createElement("span");stnTxt.textContent=s.stn;stn.appendChild(stnTxt);if(isRare(s))stn.appendChild(rareBadge());
   var meta=document.createElement("div");meta.className="gm";
   meta.textContent=s.lang+" to "+s.tgt+" ";meta.appendChild(tChip(s.type));
-  if(s.site){var st2=document.createElement("span");st2.style.cssText="font-size:.65rem;color:var(--m2)";st2.textContent=s.site;meta.appendChild(st2);}
+  if(s.site){var st2=document.createElement("span");st2.style.cssText="font-size:.65rem;color:var(--m2)";st2.textContent=txName(s);meta.appendChild(st2);}
   bod.appendChild(stn);bod.appendChild(meta);
   var tm2=document.createElement("div");tm2.className="gt";
   if(on){var bdg=document.createElement("span");bdg.className="oabdg";bdg.innerHTML="<span style='width:4px;height:4px;border-radius:50%;background:#fff;display:inline-block'></span> On Air";tm2.appendChild(bdg);}
@@ -4228,7 +4230,7 @@ function seStatusCard(matches){
   html+='<div style="font-size:.68rem;letter-spacing:.1em;color:rgba(255,255,255,.76);margin-bottom:8px">CURRENT TIME &middot; '+nowStr+'</div>';
   function line(m,tag,tagColor){
     var freq=parseFloat(m.freq).toFixed(3)+" MHz";
-    var site=m.site?m.site:"unknown site"; var tgt=m.tgt?m.tgt:"unspecified"; var kw=m.kw?m.kw+" kW":"";
+    var site=m.site?txName(m):"unknown site"; var tgt=m.tgt?m.tgt:"unspecified"; var kw=m.kw?m.kw+" kW":"";
     var meta='<span style="color:rgba(255,255,255,.76)">from</span> '+site+' &middot; <span style="color:rgba(255,255,255,.76)">beamed toward</span> '+tgt+(kw?' &middot; '+kw:'');
     return '<div style="padding:7px 0;border-top:1px solid rgba(255,255,255,.07)">'
       +'<span style="display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.06em;color:'+tagColor+';margin-right:8px">'+tag+'</span>'

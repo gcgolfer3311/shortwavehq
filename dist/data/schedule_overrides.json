@@ -259,6 +259,81 @@
     ]
    },
    "reg": "South America"
+  },
+  {
+   "station": "NDR Gruß an Bord",
+   "season": "b26",
+   "source": "HFCC B26 file of December 22, 2026",
+   "sourceUrl": "https://www.hfcc.org/",
+   "sourceDate": "2026-12-22",
+   "stationSite": "Germany",
+   "reg": "Worldwide",
+   "sites": {
+    "F": [
+     "France",
+     250,
+     "France"
+    ],
+    "U": [
+     "UZB",
+     100,
+     "UZB"
+    ],
+    "D": [
+     "Germany",
+     250
+    ],
+    "R": [
+     "USA",
+     100,
+     "USA"
+    ]
+   },
+   "note": "HFCC registers all six frequencies for 1900 to 2200 UTC on December 24, 2026, the same times German magazines Boote and Yacht give from NDR's frequency page. NDR's December 1 press release and EIBI listed 1800 to 2100 UTC.",
+   "rows": [
+    [
+     "1900-2200",
+     "German",
+     6040,
+     "F",
+     "NE Atlantic"
+    ],
+    [
+     "1900-2200",
+     "German",
+     6080,
+     "U",
+     "Europe"
+    ],
+    [
+     "1900-2200",
+     "German",
+     9490,
+     "D",
+     "Indian Ocean"
+    ],
+    [
+     "1900-2200",
+     "German",
+     11650,
+     "F",
+     "S. Africa"
+    ],
+    [
+     "1900-2200",
+     "German",
+     13830,
+     "D",
+     "South Atlantic"
+    ],
+    [
+     "1900-2200",
+     "German",
+     15770,
+     "R",
+     "NW Atlantic"
+    ]
+   ]
   }
  ]
 }

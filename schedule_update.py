@@ -188,7 +188,8 @@ def _parse_hfcc_sites(path):
                 lon = float(m2.group(1)) + float(m2.group(3)) / 60
                 if m2.group(2) == "W":
                     lon = -lon
-                sites[code] = (round(lat, 3), round(lon, 3))
+                adm = HFCC_SITE_COUNTRY.get(code, line[34:38].strip())
+                sites[code] = (round(lat, 3), round(lon, 3), COUNTRY.get(adm, adm))
     except Exception:
         return {}
     return sites
@@ -200,6 +201,7 @@ def _parse_hfcc_schedule(path, sites):
     # itself rather than hardcoding positions that could silently drift).
     from collections import defaultdict
     by_freq = defaultdict(list)
+    today = datetime.datetime.utcnow().strftime("%y%m%d")
     try:
         with open(path, "r", encoding="latin-1") as f:
             lines = f.readlines()
@@ -233,11 +235,16 @@ def _parse_hfcc_schedule(path, sites):
             continue
         loc = col(line, 4)
         powr = col(line, 5)
-        lat, lon = sites.get(loc, (None, None))
+        lat, lon, country = sites.get(loc, (None, None, None))
+        # Entries are dated (some cover one day or part of the season).
+        fd, td = col(line, 10), col(line, 11)
+        if re.match(r"\d{6}$", fd) and re.match(r"\d{6}$", td):
+            if not (fd[4:] + fd[2:4] + fd[:2] <= today <= td[4:] + td[2:4] + td[:2]):
+                continue
         by_freq[round(float(freq))].append({
             "start": strt_min, "stop": stop_min,
             "kw": float(powr) if powr.replace(".", "").isdigit() else None,
-            "lat": lat, "lon": lon,
+            "lat": lat, "lon": lon, "country": country, "lang": col(line, 14),
         })
     return by_freq
 
@@ -277,16 +284,69 @@ def load_hfcc_index():
         return {}
     return _parse_hfcc_schedule(HFCC_SCHEDULE_FILE, sites)
 
-def hfcc_match(hfcc_index, freq_mhz, s_min, e_min):
-    """Looks for an HFCC record at this frequency whose time window
-    overlaps [s_min, e_min). Returns (kw, lat, lon) or (None, None, None)."""
+# HFCC files several island and Alaska sites under the administration that
+# coordinates them. EIBI lists them by their own code, so compare on that.
+HFCC_SITE_COUNTRY = {"AGT": "GUM", "SDA": "GUM", "TWR": "GUM", "ASC": "ASC", "NLS": "ALS",
+                     "HBN": "PLW", "TSH": "TWN", "MIN": "TWN", "FBS": "MRA", "SAI": "MRA", "TIN": "MRA"}
+HFCC_LANG = {"Eng": "English", "Deu": "German", "Ara": "Arabic", "Rus": "Russian", "Jpn": "Japanese",
+             "Kor": "Korean", "Por": "Portuguese", "Ita": "Italian", "Hin": "Hindi", "Urd": "Urdu",
+             "Tha": "Thai", "Tam": "Tamil", "Bod": "Tibetan", "Mon": "Mongolian", "Khm": "Khmer",
+             "Lao": "Lao", "Ron": "Romanian", "Ukr": "Ukrainian", "Amh": "Amharic", "Orm": "Oromo",
+             "Nep": "Nepali", "Mya": "Burmese", "Fas": "Farsi", "Ind": "Indonesian",
+             "Cmn": "Mandarin", "Zho": "Mandarin", "Chn": "Mandarin", "Spa": "Spanish", "Fra": "French",
+             "Uig": "Uyghur", "Kaz": "Kazakh", "Srp": "Serbian", "Tur": "Turkish", "Prs": "Dari",
+             "Pus": "Pashto", "Swa": "Swahili", "Sqi": "Albanian", "Hau": "Hausa", "Yue": "Cantonese",
+             "Bul": "Bulgarian", "Vie": "Vietnamese", "Kir": "Kyrgyz", "Nan": "Amoy", "Hak": "Hakka",
+             "Ben": "Bengali", "Ful": "Fula"}
+HFCC_LANG_SAME = [{"Mandarin", "Chinese"}, {"Dari", "Farsi"}]
+
+def _minutes(s, e):
+    """Set of UTC minutes a broadcast covers (handles midnight wrap and 24 h)."""
+    if e <= s:
+        e += 1440
+    return {m % 1440 for m in range(s, e)}
+
+def hfcc_match(hfcc_index, freq_mhz, s_min, e_min, country=None, lang=None):
+    """Finds the HFCC registration for one EIBI row. Frequency and time alone are
+    not enough: many channels carry several stations at once, and that used to
+    give a row someone else's power. A match now needs the same transmitter
+    country, no language conflict, and HFCC entries covering at least half of
+    the slot. Returns (kw, lat, lon) of the longest entry, or three Nones."""
     if not hfcc_index:
         return None, None, None
-    candidates = hfcc_index.get(round(freq_mhz * 1000), [])
-    for c in candidates:
-        if _time_overlaps(s_min, e_min, c["start"], c["stop"]):
-            return c["kw"], c["lat"], c["lon"]
-    return None, None, None
+    want = _minutes(s_min, e_min)
+    good = []
+    for c in hfcc_index.get(round(freq_mhz * 1000), []):
+        if not c["country"] or c["country"] != country:
+            continue
+        cl = HFCC_LANG.get(c["lang"])
+        if cl and lang and cl != lang and not any(cl in g and lang in g for g in HFCC_LANG_SAME):
+            continue
+        cov = want & _minutes(c["start"], c["stop"])
+        if cov:
+            good.append((len(cov), c, cov))
+    if not good or len(set().union(*[g[2] for g in good])) * 2 < len(want):
+        return None, None, None
+    best = max(good, key=lambda g: g[0])[1]
+    return best["kw"], best["lat"], best["lon"]
+
+def apply_hfcc(rows, hfcc_index):
+    """Sets kw / hfcc / lat / lon on every row from scratch. Returns the count."""
+    n = 0
+    for row in rows:
+        for k in ("hfcc", "lat", "lon"):
+            row.pop(k, None)
+        row["kw"] = 0
+        kw, lat, lon = hfcc_match(hfcc_index, float(row["freq"]), row["s"], row["e"],
+                                  row.get("tx") or row["site"], row["lang"])
+        if kw is None:
+            continue
+        n += 1
+        row["kw"] = kw
+        row["hfcc"] = True
+        if lat is not None and lon is not None:
+            row["lat"], row["lon"] = lat, lon
+    return n
 
 # ── Language codes (EIBI) → friendly names the site displays ──────────────
 LANG = {
@@ -462,7 +522,6 @@ def build():
         return None
 
     hfcc_index = load_hfcc_index()
-    hfcc_matched = 0
 
     rows = []
     seen = set()
@@ -526,7 +585,6 @@ def build():
             continue
         seen.add(key)
 
-        hfcc_kw, hfcc_lat, hfcc_lon = hfcc_match(hfcc_index, mhz, s, e)
         row = {
             "freq": freq_str,
             "stn": station,
@@ -536,7 +594,7 @@ def build():
             "tgt": tgt,
             "type": typ,
             "reg": reg,
-            "kw": hfcc_kw if hfcc_kw is not None else 0,   # real HFCC power when cross-verified, else unknown
+            "kw": 0,   # set by apply_hfcc() when HFCC confirms the row
             "site": COUNTRY.get(itu, itu) or "Unknown",
         }
         # EIBI's Remarks field starts with "/XXX" when the transmitter is in a
@@ -544,16 +602,11 @@ def build():
         # day/night path model starts from the real transmitter country.
         if tx_country and tx_country != row["site"]:
             row["tx"] = tx_country
-        if hfcc_kw is not None:
-            hfcc_matched += 1
-            row["hfcc"] = True
-            if hfcc_lat is not None and hfcc_lon is not None:
-                row["lat"] = hfcc_lat
-                row["lon"] = hfcc_lon
         rows.append(row)
 
     # Sort by frequency then start time for stable diffs
     rows.sort(key=lambda r: (float(r["freq"]), r["s"]))
+    hfcc_matched = apply_hfcc(rows, hfcc_index)
     if hfcc_index:
         print(f"HFCC cross-validation: {hfcc_matched}/{len(rows)} rows matched "
               f"({100*hfcc_matched/len(rows):.1f}%) — real power/coordinates applied")
@@ -655,9 +708,22 @@ def main():
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
     print(f"Wrote {OUT}: {len(rows)} stations from EIBI {FETCHED_SEASON_LABEL}")
 
+def hfcc_only():
+    """python3 schedule_update.py --hfcc-only : re-run the HFCC check on the
+    schedule already in data/, without fetching EIBI. Use after replacing
+    data/hfcc_schedule.txt."""
+    global FETCHED_SEASON_LABEL
+    with open(OUT, encoding="utf-8") as f:
+        d = json.load(f)
+    FETCHED_SEASON_LABEL = d["source"].split()[-1]
+    d["hfcc_verified_count"] = apply_hfcc(d["sch"], load_hfcc_index())
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"HFCC: {d['hfcc_verified_count']}/{len(d['sch'])} rows confirmed")
+
 if __name__ == "__main__":
     try:
-        main()
+        hfcc_only() if "--hfcc-only" in sys.argv else main()
     except Exception as e:
         # Never let an unexpected error fail the Action — log it and keep
         # the existing schedule.json untouched, exactly like a bad fetch.

@@ -4,10 +4,9 @@ module.exports = function (api) {
   var esc = api.esc, SITE = api.SITE, fs = require("fs"), path = require("path");
   var EV = {
     year: 2026,
-    start: Date.UTC(2026, 11, 24, 18, 0),   // NDR press release + EIBI
-    sure: Date.UTC(2026, 11, 24, 19, 0),    // every source agrees on 1900-2100
-    end: Date.UTC(2026, 11, 24, 21, 0),
-    late: Date.UTC(2026, 11, 24, 22, 0),    // later window printed by two German boating magazines
+    early: Date.UTC(2026, 11, 24, 18, 0),   // start time in NDR's Dec 1 press release and EIBI
+    start: Date.UTC(2026, 11, 24, 19, 0),   // HFCC B26 (22-dec-2026) + NDR frequency page via Boote/Yacht
+    end: Date.UTC(2026, 11, 24, 22, 0),
     saqTune: Date.UTC(2026, 11, 24, 7, 30),
     saqMsg: Date.UTC(2026, 11, 24, 8, 0),
     saqEnd: Date.UTC(2026, 11, 24, 8, 30)
@@ -27,23 +26,23 @@ module.exports = function (api) {
   function lt(ms, tz) { return new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(ms)); }
   function t1(ms, tz) { return new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" }).format(new Date(ms)); }
 
-  var live = Date.now() < EV.late;
+  var live = Date.now() < EV.end;
 
   // Homepage / Tonight banner. The markup is hidden until its script confirms the
   // broadcast is still ahead, so a cached copy can never show it late.
   var banner = "<a id=\"xmas-bar\" href=\"/christmas/\" style=\"display:none;align-items:center;justify-content:center;gap:.4rem .8rem;flex-wrap:wrap;background:#0d3324;border-bottom:2px solid #ffd27a;color:#fff;text-decoration:none;padding:11px 16px;font-family:'IBM Plex Mono',monospace;font-size:.8rem;line-height:1.45;text-align:center\">"
     + "<span aria-hidden=\"true\" style=\"display:inline-flex;gap:6px\">" + FQ.map(function (f) { return "<i style=\"width:9px;height:12px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:" + f[3] + ";display:block\"></i>"; }).join("") + "</span>"
-    + "<span><b>Christmas Eve on shortwave:</b> Germany's greeting to ships at sea, <span id=\"xmas-when\">Thursday, December 24 from 1800 UTC</span></span><span style=\"color:#ffd27a;text-decoration:underline;font-weight:600\">See the six frequencies</span></a>"
-    + "<script>(function(){var b=document.getElementById('xmas-bar'),n=Date.now();if(!b||n>=" + EV.late + ")return;b.style.display='flex';var w=document.getElementById('xmas-when');try{var d=new Date(" + EV.start + ");w.textContent=n>=" + EV.start + "?'and the broadcast window is open now':d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' from '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' your time';}catch(e){}})();</script>";
+    + "<span><b>Christmas Eve on shortwave:</b> Germany's greeting to ships at sea, <span id=\"xmas-when\">Thursday, December 24 from 1900 UTC</span></span><span style=\"color:#ffd27a;text-decoration:underline;font-weight:600\">See the six frequencies</span></a>"
+    + "<script>(function(){var b=document.getElementById('xmas-bar'),n=Date.now();if(!b||n>=" + EV.end + ")return;b.style.display='flex';var w=document.getElementById('xmas-when');try{var d=new Date(" + EV.start + ");w.textContent=n>=" + EV.start + "?'and the broadcast window is open now':d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' from '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' your time';}catch(e){}})();</script>";
 
   function build() {
     var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ShortwaveHQ//Christmas Eve//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
-      "UID:gruss-an-bord-2026@hqshortwaveradio.com", "DTSTAMP:20261222T000000Z", "DTSTART:20261224T180000Z", "DTEND:20261224T210000Z",
+      "UID:gruss-an-bord-2026@hqshortwaveradio.com", "DTSTAMP:20261222T000000Z", "SEQUENCE:1", "DTSTART:20261224T190000Z", "DTEND:20261224T220000Z",
       "SUMMARY:Gru\u00df an Bord on shortwave (NDR)", "LOCATION:15770 6040 13830 11650 9490 6080 kHz",
       "DESCRIPTION:Germany's Christmas Eve greeting to ships at sea.", "  Guide: " + SITE + "/christmas/", "URL:" + SITE + "/christmas/",
       "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Gru\u00df an Bord starts in 15 minutes", "TRIGGER:-PT15M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n") + "\r\n";
     api.write("christmas/gruss-an-bord.ics", ics);
-    var gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Gru\u00df an Bord on shortwave (NDR)") + "&dates=20261224T180000Z/20261224T210000Z&location=" + encodeURIComponent("15770, 6040, 13830, 11650, 9490, 6080 kHz") + "&details=" + encodeURIComponent("Guide: " + SITE + "/christmas/");
+    var gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Gru\u00df an Bord on shortwave (NDR)") + "&dates=20261224T190000Z/20261224T220000Z&location=" + encodeURIComponent("15770, 6040, 13830, 11650, 9490, 6080 kHz") + "&details=" + encodeURIComponent("Guide: " + SITE + "/christmas/");
 
     var css = "<style>"
       + ".xh{position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(#07101f 0,#0c1f3a 52%,#16385a 74%,#08213a 74.2%,#08213a 100%);margin:0 0 1.4rem;color:#fff;isolation:isolate}"
@@ -100,19 +99,19 @@ module.exports = function (api) {
     var h = css + "<section class=\"xh\"><canvas id=\"snow\" aria-hidden=\"true\"></canvas><div class=\"xt\"><h1>Christmas Eve on shortwave</h1>"
       + "<p class=\"xl\">Once a year, a German radio station rents shortwave time to wish a merry Christmas to crews far out at sea. Anyone with a radio can listen in.</p>"
       + "<div class=\"xc\" id=\"xc\" hidden><div><b id=\"cd\">0</b><span id=\"cdl\">days</span></div><div><b id=\"ch\">0</b><span>hours</span></div><div><b id=\"cm\">0</b><span>minutes</span></div><div><b id=\"cs\">0</b><span>seconds</span></div></div>"
-      + "<p class=\"xs\" id=\"xs\"><strong>Gru\u00df an Bord</strong> is on " + when + ", from 1800 UTC.</p></div>"
+      + "<p class=\"xs\" id=\"xs\"><strong>Gru\u00df an Bord</strong> is on " + when + ", from 1900 UTC.</p></div>"
       + ship + "<nav class=\"bul\" aria-label=\"The six frequencies\">" + FQ.map(function (f) { return "<a href=\"#f" + f[0] + "\" style=\"--c:" + f[3] + "\"><i></i><span>" + f[0] + "</span></a>"; }).join("") + "</nav></section>";
 
-    h += "<p class=\"lede\"><strong>NDR Gru\u00df an Bord</strong> (\u201cGreetings on Board\u201d) airs on " + when + ", from 1800 to 2100 UTC, on six shortwave frequencies: 15770, 13830, 11650, 9490, 6080 and 6040 kHz. It is in German, it is sent in ordinary AM, and it has been a Christmas tradition since 1953.</p>"
+    h += "<p class=\"lede\"><strong>NDR Gru\u00df an Bord</strong> (\u201cGreetings on Board\u201d) airs on " + when + ", from 1900 to 2200 UTC, on six shortwave frequencies: 15770, 13830, 11650, 9490, 6080 and 6040 kHz. It is in German, it is sent in ordinary AM, and it has been a Christmas tradition since 1953.</p>"
       + "<p><a class=\"cta\" href=\"/christmas/gruss-an-bord.ics\" rel=\"nofollow\">Add to my calendar</a><a class=\"cta o\" href=\"" + esc(gcal) + "\" target=\"_blank\" rel=\"nofollow noopener\">Google Calendar</a></p>"
       + "<h2>Which frequency should I try?</h2><p>Each one is aimed at a different sea. Pick where you are and the best ones to start with light up. Signals wander, so if one is quiet, try the rest.</p>"
       + "<div class=\"xr\" id=\"xr\" role=\"group\" aria-label=\"Where are you listening?\">" + [["na", "North America"], ["sa", "South America"], ["eu", "UK and Europe"], ["af", "Africa"], ["as", "Asia"], ["oc", "Australia and Pacific"]].map(function (r) { return "<button type=\"button\" class=\"xb\" data-r=\"" + r[0] + "\" aria-pressed=\"false\">" + r[1] + "</button>"; }).join("") + "</div><p id=\"xrt\" role=\"status\"></p>"
       + "<div class=\"xg\">" + FQ.map(function (f) { return "<div class=\"xf\" id=\"f" + f[0] + "\" style=\"--c:" + f[3] + "\"><h3><i></i><a href=\"/frequency/" + f[0] + "-khz/\">" + f[0] + " kHz</a></h3><p><strong>Aimed at:</strong> " + esc(f[1]) + "</p><p>" + esc(f[2]) + "</p>" + api.swLogBtn(f[0], STN, "German").trim() + "</div>"; }).join("") + "</div>"
       + "<p>Heard it? Tap <strong>+ Log</strong> and it is saved in <a href=\"/?page=log\">your shack log</a> with the time. No radio handy? <a href=\"/listen-online/\">Borrow a receiver online</a>; one in Europe on 6080 kHz is a good start.</p>";
 
-    h += "<h2>What time is that for me?</h2><p id=\"yt\"></p><div style=\"overflow-x:auto\"><table class=\"xz\"><thead><tr><th>Where</th><th>Gru\u00df an Bord (1800\u20132100 UTC)</th><th>SAQ in Morse (0800 UTC)</th></tr></thead><tbody>"
+    h += "<h2>What time is that for me?</h2><p id=\"yt\"></p><div style=\"overflow-x:auto\"><table class=\"xz\"><thead><tr><th>Where</th><th>Gru\u00df an Bord (1900\u20132200 UTC)</th><th>SAQ in Morse (0800 UTC)</th></tr></thead><tbody>"
       + ZONES.map(function (z) { return "<tr><td>" + esc(z[0]) + "</td><td>" + esc(lt(EV.start, z[1]) + " to " + t1(EV.end, z[1])) + "</td><td>" + esc(lt(EV.saqMsg, z[1])) + "</td></tr>"; }).join("") + "</tbody></table></div>"
-      + "<p><strong>A note on the time.</strong> NDR's December 1 press release and the EIBI schedule both say 1800 to 2100 UTC. Two German boating magazines, Boote and Yacht, later printed 1900 to 2200 UTC and credit NDR's own frequency page. NDR Info's own radio broadcast is 1900 to 2100 UTC, which all of them cover, so start checking at 1800, be sure to listen at 1900, and don't give up before 2200.</p>";
+      + "<p><strong>The time changed.</strong> NDR's December 1 press release and the EIBI schedule said 1800 to 2100 UTC, and so did this page until December 23. The newest data says 1900 to 2200 UTC: the HFCC, where broadcasters register their frequencies, lists all six for those hours in its December 22 file, and the German magazines Boote and Yacht print the same times from NDR's frequency page. If you're free at 1800, it costs nothing to check then too.</p>";
 
     h += "<h2>Before breakfast: a 1924 transmitter wakes up</h2><p>The same day starts with another radio tradition. <strong>SAQ</strong> in Grimeton, Sweden plans to send a Christmas message in Morse code on <strong>17.2 kHz</strong> at 0800 UTC, with tuning up from about 0730. The station went into service in December 1924, and SAQ says its spinning Alexanderson alternator is the only electro-mechanical transmitter left from that era that still runs.</p>"
       + "<p>That is very low frequency, far below shortwave, so most portables can't tune it. You need a VLF-capable SDR or an online receiver that goes that low. SAQ also plans a live video stream on YouTube. <a href=\"https://daily.hamweekly.com/2026/12/saq-grimeton-deliver-christmas-telegram-december-24th/\" target=\"_blank\" rel=\"noopener\">Read SAQ's announcement</a>.</p>";
@@ -131,7 +130,7 @@ module.exports = function (api) {
     h += "<h2>The story behind it</h2><p>The first Gru\u00df an Bord went out on Christmas Eve 1953 through Norddeich Radio, a coast station on Germany's North Sea shore. Families sent greetings to people at sea, and crews sent theirs home. Ships have the internet now, but NDR still rents shortwave frequencies for this one night so the program can reach the oceans.</p>"
       + "<p>This year's show was set to be recorded on December 6 at Duckdalben, the seamen's mission in the port of Hamburg. Susanne Stichler hosts, with Frank Grischek and Ralf L\u00fcbke on accordion, guitar and vocals.</p>";
     var faq = [
-      ["When is Gru\u00df an Bord on shortwave in 2026?", "Thursday, December 24, 2026, from 1800 to 2100 UTC, according to NDR's press release and the EIBI schedule. That is 1 pm to 4 pm in New York, 6 pm to 9 pm in London and 7 pm to 10 pm in Berlin. Two German magazines list 1900 to 2200 UTC, so listen from 1800 and keep checking until 2200."],
+      ["When is Gru\u00df an Bord on shortwave in 2026?", "Thursday, December 24, 2026, from 1900 to 2200 UTC, according to the latest HFCC frequency data. That is 2 pm to 5 pm in New York, 7 pm to 10 pm in London and 8 pm to 11 pm in Berlin. NDR's first announcement said 1800 to 2100 UTC, so checking an hour early can't hurt."],
       ["What frequencies is Gru\u00df an Bord on?", "15770 kHz (Northwest Atlantic), 6040 kHz (Northeast Atlantic), 13830 kHz (South Atlantic), 11650 kHz (Atlantic, Indian Ocean and South Africa), 9490 kHz (Indian Ocean) and 6080 kHz (Europe)."],
       ["Can I hear Gru\u00df an Bord in North America?", "It is worth trying. 15770 kHz is aimed at the Northwest Atlantic, and the broadcast falls in the daytime there, when 15 MHz is often usable. Reception is never guaranteed, so also try an online receiver."],
       ["Do I need a special radio?", "No. All six frequencies are ordinary AM shortwave, so any shortwave radio that covers them will do. SAQ on 17.2 kHz is different: it needs a receiver that tunes very low frequency."]
@@ -139,7 +138,7 @@ module.exports = function (api) {
     h += api.seoFaqHtml(faq) + api.seoFaqLd(faq);
     h += "<h2>Got a new radio for Christmas?</h2><p><a href=\"/new-shortwave-radio/\">Your first night with a new shortwave radio</a> gets you set up in about ten minutes, and <a href=\"/tonight/\">tonight's guide</a> shows what else is on. Then come and tell us what you heard in the <a href=\"https://www.facebook.com/groups/836185586242956\" target=\"_blank\" rel=\"noopener\">HQ Shortwave Radio Listeners group</a>.</p>"
       + "<p><button type=\"button\" class=\"xshare\" id=\"xshare\">Share this page</button> <span id=\"xsh\" role=\"status\"></span></p>"
-      + "<p style=\"font-size:.84rem;color:#b4c0d0\">Sources: <a href=\"https://www.presseportal.de/pm/6561/6401304\" target=\"_blank\" rel=\"noopener\">NDR press release, December 1, 2026</a>; <a href=\"https://www.boote-magazin.de/boote/motoryachten/gruss-an-bord-2026-sendezeiten-frequenzen/\" target=\"_blank\" rel=\"noopener\">Boote, December 14, 2026</a>; <a href=\"https://www.yacht.de/yachten/fahrtenyachten/gruss-an-bord-2026-sendezeiten-frequenzen/\" target=\"_blank\" rel=\"noopener\">Yacht</a>; SAQ's announcement via <a href=\"https://daily.hamweekly.com/2026/12/saq-grimeton-deliver-christmas-telegram-december-24th/\" target=\"_blank\" rel=\"noopener\">Amateur Radio Daily</a>; EIBI. Plans can change on the day.</p>";
+      + "<p style=\"font-size:.84rem;color:#b4c0d0\">Sources: <a href=\"https://www.presseportal.de/pm/6561/6401304\" target=\"_blank\" rel=\"noopener\">NDR press release, December 1, 2026</a>; <a href=\"https://www.boote-magazin.de/boote/motoryachten/gruss-an-bord-2026-sendezeiten-frequenzen/\" target=\"_blank\" rel=\"noopener\">Boote, December 14, 2026</a>; <a href=\"https://www.yacht.de/yachten/fahrtenyachten/gruss-an-bord-2026-sendezeiten-frequenzen/\" target=\"_blank\" rel=\"noopener\">Yacht</a>; SAQ's announcement via <a href=\"https://daily.hamweekly.com/2026/12/saq-grimeton-deliver-christmas-telegram-december-24th/\" target=\"_blank\" rel=\"noopener\">Amateur Radio Daily</a>; <a href=\"https://www.hfcc.org/\" target=\"_blank\" rel=\"noopener\">HFCC</a> B26 file, December 22, 2026; EIBI. Plans can change on the day.</p>";
 
     var js = function (E) {
       var $ = function (i) { return document.getElementById(i); }, two = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -152,16 +151,14 @@ module.exports = function (api) {
           var d = Math.floor((E.start - n) / 1000);
           $("cd").textContent = Math.floor(d / 86400); $("cdl").textContent = Math.floor(d / 86400) === 1 ? "day" : "days"; $("ch").textContent = two(Math.floor(d / 3600) % 24); $("cm").textContent = two(Math.floor(d / 60) % 60); $("cs").textContent = two(d % 60);
           c.hidden = false;
-          s = (n >= E.saqTune && n < E.saqEnd) ? "<strong>SAQ is due on 17.2 kHz right now.</strong> Gru\u00df an Bord follows at " + tm(E.start) + " your time." : "until <strong>Gru\u00df an Bord</strong>, " + dy(E.start) + " at " + tm(E.start) + " your time";
+          s = (n >= E.saqTune && n < E.saqEnd) ? "<strong>SAQ is due on 17.2 kHz right now.</strong> Gru\u00df an Bord follows at " + tm(E.start) + " your time." : n >= E.early ? "until <strong>Gru\u00df an Bord</strong> at " + tm(E.start) + ". Some earlier listings start now, so have a quick check." : "until <strong>Gru\u00df an Bord</strong>, " + dy(E.start) + " at " + tm(E.start) + " your time";
         } else {
           c.hidden = true;
-          if (n < E.sure) s = "<strong>The window is open. Start tuning.</strong> If it's quiet, try again at " + tm(E.sure) + ".";
-          else if (n < E.end) s = "<strong>On the air now.</strong> Try all six frequencies.";
-          else if (n < E.late) s = "<strong>It may still be going.</strong> Check until " + tm(E.late) + ".";
+          if (n < E.end) s = "<strong>On the air now.</strong> Try all six frequencies.";
           else s = "<strong>That's a wrap for " + E.year + ".</strong> The next one should come around on Christmas Eve. Merry Christmas!";
         }
         if (s !== last) { $("xs").innerHTML = s; last = s; }
-        if (n < E.late) setTimeout(tick, 1000 - (n % 1000));
+        if (n < E.end) setTimeout(tick, 1000 - (n % 1000));
       }
       tick();
       $("yt").innerHTML = "On your clock: SAQ's message is due <strong>" + dy(E.saqMsg) + " at " + tm(E.saqMsg) + "</strong>, and Gru\u00df an Bord runs <strong>" + dy(E.start) + " from " + tm(E.start) + " to " + tm(E.end) + "</strong>.";
