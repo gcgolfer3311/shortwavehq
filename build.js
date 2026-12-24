@@ -471,6 +471,9 @@ function swLogBtn(khz, stn, lang) {
   if (!stn || isPlaceholder(stn)) return "";
   return " <button type=\"button\" class=\"swlg\" data-swlg=\"" + esc([(khz / 1000).toFixed(3), stn, lang || ""].join("|")) + "\" aria-label=\"Log " + esc(stn) + " on " + khz + " kHz\">+ Log</button>";
 }
+var LOGSYNC_V = require("crypto").createHash("md5").update(fs.readFileSync(path.join(__dirname, "logsync.js"))).digest("hex").slice(0, 8);
+// Pages with + Log buttons load the online backup only for listeners who turned it on.
+var LOGSYNC_LD = "<script>try{if(localStorage.getItem('swsync')){var j=document.createElement('script');j.src='/logsync.js?v=" + LOGSYNC_V + "';document.body.appendChild(j)}}catch(x){}</script>";
 var SWLOG_JS = "<style>.swlg{font:600 .62rem 'IBM Plex Mono',monospace;background:transparent;color:#66d98f;border:1px solid #2f6b3f;border-radius:4px;padding:4px 8px;margin-left:4px;cursor:pointer;white-space:nowrap;vertical-align:middle;line-height:1.2}.swlg:hover{background:#12301f}.swlg[disabled]{background:#12301f;cursor:default}</style>"
   + "<script>(function(){var K='swlog';"
   + "function get(){try{return JSON.parse(localStorage.getItem(K)||'[]')||[]}catch(x){return[]}}"
@@ -483,7 +486,7 @@ var SWLOG_JS = "<style>.swlg{font:600 .62rem 'IBM Plex Mono',monospace;backgroun
   + "var esc=function(t){return String(t).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})};"
   + "toast((dup?'Already logged this hour: ':'Logged ')+esc(p[1])+' on '+Math.round(parseFloat(p[0])*1000)+' kHz. <a href=\"/?page=log\" style=\"color:#7fe0a5\">Open My Shack Log</a>');"
   + "b.textContent='\\u2713 Logged';b.disabled=true});"
-  + "})();</script>";
+  + "})();</script>" + LOGSYNC_LD;
 
 function shell(opts) {
   // opts: title, desc, canonical, h1, kicker, bodyHtml, breadcrumbs [[name,url],...]
@@ -2670,7 +2673,7 @@ var AMLOG_JS = "<script>(function(){var K='swhq_amlog_v1';"
   + "function toast(t){var d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#12301f;color:#d8ffe4;border:1px solid #2f6b3f;border-radius:6px;padding:10px 14px;font:600 .8rem \"IBM Plex Mono\",monospace;z-index:9999;max-width:92vw';d.innerHTML=t;document.body.appendChild(d);setTimeout(function(){d.remove()},3500)}"
   + "window.amLog={get:get,put:put,add:function(e){var a=get();var now=new Date();e.utc=now.toISOString().slice(0,16).replace('T',' ');a.unshift(e);if(put(a))toast('Logged '+e.call+' ('+e.freq+' kHz). <a href=\"/am/log/\" style=\"color:#ffc46b\">View your log</a>');else toast('Your browser blocked saving. Try a normal (not private) window.')}};"
   + "document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button[data-lg]');if(!b)return;var p=b.getAttribute('data-lg').split('|');window.amLog.add({call:p[0],freq:+p[1],city:p[2],st:p[3],mi:p[4]?+p[4]:null});b.textContent='\\u2713 Logged';b.disabled=true});"
-  + "})();</script>";
+  + "})();</script>" + LOGSYNC_LD;
 function amLogBtn(call, freq, city, st, mi) {
   return "<button type=\"button\" data-lg=\"" + esc([call, freq, city, st, mi == null ? "" : Math.round(mi)].join("|")) + "\" style=\"font:600 .62rem 'IBM Plex Mono',monospace;background:transparent;color:#66d98f;border:1px solid #2f6b3f;border-radius:4px;padding:4px 8px;cursor:pointer;white-space:nowrap\">+ Log</button>";
 }
@@ -2936,7 +2939,7 @@ if (AMDB) (function () {
 
   // ── Logbook ──
   var stList = Object.keys(AM_ST_NAMES).filter(function (s) { return s.length === 2 && !/^(PR|VI|GU|MP|AS)$/.test(s); });
-  var lb = "<p style=\"" + AM_QA + "\"><strong>Your AM DX log:</strong> tap <strong>+ Log</strong> next to any station in the <a href=\"/am/stations/\">AM station finder</a> or on an <a href=\"/am/frequency/\">AM frequency page</a>, and it lands here with the date and distance. Your log is saved in this browser only, so export it to keep a copy.</p>"
+  var lb = "<p style=\"" + AM_QA + "\"><strong>Your AM DX log:</strong> tap <strong>+ Log</strong> next to any station in the <a href=\"/am/stations/\">AM station finder</a> or on an <a href=\"/am/frequency/\">AM frequency page</a>, and it lands here with the date and distance. Save it online below and you can open it on any device.</p><div id=\"logsync\"></div><script src=\"/logsync.js?v=" + LOGSYNC_V + "\" defer></script>"
     + "<div id=\"lgstats\" class=\"grid\"></div><p style=\"font-size:.9rem\">Want to compare your catches with other DXers? Clubs like the <a href=\"https://www.ircaonline.org\" target=\"_blank\" rel=\"noopener\">International Radio Club of America (IRCA)</a> share members' logs and tips. <a href=\"/am/#clubs\">More about AM DX clubs</a>.</p><h2>States heard</h2><div id=\"lgstates\" style=\"display:flex;flex-wrap:wrap;gap:5px;margin:.4rem 0 1rem\"></div>"
     + "<h2>Logged stations</h2><div id=\"lgtable\"></div><p style=\"display:flex;gap:.6rem;flex-wrap:wrap\"><button id=\"lgcsv\" class=\"cta\" type=\"button\" style=\"border:0;cursor:pointer\">Export CSV</button><button id=\"lgclr\" type=\"button\" style=\"background:transparent;color:#b4c0d0;border:1px solid #3a4252;border-radius:4px;padding:10px 14px;cursor:pointer\">Clear log</button></p>"
     + "<script>(function(){var ST=" + JSON.stringify(stList) + ",CP=" + JSON.stringify(Object.keys(CA_PROV)) + ";function $(i){return document.getElementById(i)}function e(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})}"
@@ -2948,11 +2951,11 @@ if (AMDB) (function () {
     + "document.addEventListener('click',function(ev){var t=ev.target;if(t.getAttribute&&t.getAttribute('data-del')!=null){var a=window.amLog.get();a.splice(+t.getAttribute('data-del'),1);window.amLog.put(a);draw()}});"
     + "$('lgcsv').onclick=function(){var a=window.amLog.get(),rows=[['utc','freq_khz','call','city','state','miles']].concat(a.map(function(x){return[x.utc,x.freq,x.call,x.city,x.st,x.mi==null?'':x.mi]}));var csv=rows.map(function(r){return r.map(function(v){return '\"'+String(v).replace(/\"/g,'\"\"')+'\"'}).join(',')}).join('\\n');var u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));var l=document.createElement('a');l.href=u;l.download='am-dx-log.csv';document.body.appendChild(l);l.click();l.remove()};"
     + "var arm=0;$('lgclr').onclick=function(){if(!arm){arm=1;this.textContent='Tap again to delete everything';var b=this;setTimeout(function(){arm=0;b.textContent='Clear log'},4000);return}window.amLog.put([]);arm=0;this.textContent='Clear log';draw()};"
-    + "draw()})();</script>" + amTags;
+    + "addEventListener('swlogsync',draw);draw()})();</script>" + amTags;
   write("am/log/index.html", shell({
     title: "My AM DX Log: Track Stations and States Heard",
     desc: "A free AM DX logbook: log AM stations you hear from the station finder and frequency pages, track states heard and your farthest catch, and export to CSV.",
-    canonical: "/am/log/", kicker: "AM DXing \u00b7 Logbook", h1: "My AM <span style=\"color:#c0392b\">DX Log</span>", bodyHtml: AMLOG_JS + lb,
+    canonical: "/am/log/", kicker: "AM DXing \u00b7 Logbook", h1: "My AM <span style=\"color:#c0392b\">DX Log</span>", bodyHtml: AMLOG_JS.replace(LOGSYNC_LD, "") + lb,
     breadcrumbs: [["Home", "/"], ["AM DXing", "/am/"], ["My AM Log", "/am/log/"]]
   }));
   urls.push("/am/log/");
@@ -5744,6 +5747,7 @@ urls.push("/bands/");
     if (h.split(xa).length !== 2) throw new Error("homepage banner anchor missing");
     h = h.replace(xa, function () { return xa + XMAS.banner; });
   }
+  h = h.replace("LOGSYNC_V", LOGSYNC_V);
   fs.writeFileSync(ip, h);
   console.log("Injected homepage facts block (" + allStn.length + " stations, " + allFreq.length + " frequencies)");
 })();

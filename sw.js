@@ -41,6 +41,8 @@ self.addEventListener('fetch', function(e){
 
   // Don't intercept external requests (NOAA, analytics, etc.)
   if(isExternal){ return; }
+  // Never cache form posts or live function calls (guestbook, reports, log backup).
+  if(e.request.method !== 'GET' || url.includes('/.netlify/')){ return; }
 
   if(isNavigation || isData){
     // Network first — always try to get the freshest deploy/data,

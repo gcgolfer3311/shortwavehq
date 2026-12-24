@@ -1751,9 +1751,10 @@ a,button,input,select,textarea{touch-action:manipulation}
 <!-- ══════════════ MY LOG ══════════════ -->
 <div class="page" id="pg-log">
   <div class="wrap" style="padding-top:1.6rem;padding-bottom:4rem">
-    <div class="srule"><div class="sn">Personal</div><div class="sh">My <em>Shack Log</em></div><div class="sm">Saved in your browser · Never sent anywhere</div></div>
+    <div class="srule"><div class="sn">Personal</div><div class="sh">My <em>Shack Log</em></div><div class="sm">Private to you · Save it online with a code</div></div>
 
-    <div style="background:var(--panel);border-left:4px solid #2ecc71;border-radius:6px;padding:.9rem 1.1rem;margin-bottom:1.2rem;font-family:var(--serif);font-size:.88rem;line-height:1.6;color:#ece6dc"><strong>Your log lives in this browser, on this device.</strong> To see it again, come back with the same browser. It won't show up on another phone or computer, or in another browser, including the one built into the Facebook app. Private windows and clearing your browsing data erase it, so tap Export CSV now and then to keep a copy. AM stations have <a href="/am/log/" style="color:#ff8f80">their own log</a>.</div>
+    <div id="logsync" style="font-family:var(--serif)"></div>
+    <p style="font-family:var(--serif);font-size:.84rem;line-height:1.6;color:var(--m2);margin:0 0 1.2rem">Without a code, your log stays in this one browser. Another device, another browser (including the one inside the Facebook app) or a private window won't show it, and clearing your browsing data erases it. AM stations have <a href="/am/log/" style="color:#ff8f80">their own log</a>, and one code saves both.</p>
 
     <!-- STREAKS + BADGES -->
     <div style="background:var(--panel);border-radius:8px;padding:1.2rem 1.4rem;margin-bottom:1.4rem">
@@ -2321,7 +2322,7 @@ Yours sincerely,
       <div style="padding:1.4rem;background:var(--p2);border:2px solid var(--teal);border-radius:6px">
         <div style="font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:.6rem">Step 4 — Log Your Receptions</div>
         <div style="font-family:var(--disp);font-size:1rem;font-weight:800;margin-bottom:.5rem">Keep a personal shack log — right in your browser</div>
-        <div style="font-family:var(--serif);font-size:.88rem;color:var(--muted);line-height:1.75;margin-bottom:.9rem">Use the Quick Log on the home page (bottom right) or the full My Log page. Enter the frequency, station, signal strength, and notes. Export it as a spreadsheet any time. Saved privately in your browser.</div>
+        <div style="font-family:var(--serif);font-size:.88rem;color:var(--muted);line-height:1.75;margin-bottom:.9rem">Use the Quick Log on the home page (bottom right) or the full My Log page. Enter the frequency, station, signal strength, and notes. Save it online with a private code to open it on any device, or export it as a spreadsheet.</div>
         <button class="btn btn-d btn-sm" onclick="go('log',document.getElementById('n-log'))">Open My Shack Log →</button>
       </div>
     </div>
@@ -5724,7 +5725,13 @@ function drawWorkedCanvas(worked){
   }
 }
 
+// Optional online backup (logsync.js). Loaded on the log page, or anywhere once a code is set.
+function loadLogSync(){if(window.LogSync){LogSync.draw();return;}if(document.getElementById("ls-js"))return;var j=document.createElement("script");j.id="ls-js";j.src="/logsync.js?v=LOGSYNC_V";document.body.appendChild(j);}
+window.addEventListener("swlogsync",function(){try{var p=document.getElementById("pg-log");if(p&&p.classList.contains("on"))renderLog();}catch(e){}});
+try{if(localStorage.getItem("swsync"))setTimeout(loadLogSync,1500);}catch(e){}
+
 function renderLog(){
+  loadLogSync();
   renderStreaksBadges();
   renderLogTrophy();
   renderWorkedMap();
