@@ -1753,6 +1753,8 @@ a,button,input,select,textarea{touch-action:manipulation}
   <div class="wrap" style="padding-top:1.6rem;padding-bottom:4rem">
     <div class="srule"><div class="sn">Personal</div><div class="sh">My <em>Shack Log</em></div><div class="sm">Saved in your browser · Never sent anywhere</div></div>
 
+    <div style="background:var(--panel);border-left:4px solid #2ecc71;border-radius:6px;padding:.9rem 1.1rem;margin-bottom:1.2rem;font-family:var(--serif);font-size:.88rem;line-height:1.6;color:#ece6dc"><strong>Your log lives in this browser, on this device.</strong> To see it again, come back with the same browser. It won't show up on another phone or computer, or in another browser, including the one built into the Facebook app. Private windows and clearing your browsing data erase it, so tap Export CSV now and then to keep a copy. AM stations have <a href="/am/log/" style="color:#ff8f80">their own log</a>.</div>
+
     <!-- STREAKS + BADGES -->
     <div style="background:var(--panel);border-radius:8px;padding:1.2rem 1.4rem;margin-bottom:1.4rem">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:1.1rem">
@@ -3578,7 +3580,7 @@ function idCard(x,i,nearMode){
 function idLog(x,sigVal,btn,sigBox){
   var nd=new Date();var utc=pad(nd.getUTCHours())+":"+pad(nd.getUTCMinutes())+" UTC";
   var entries=loadLog();entries.unshift({f:x.freq,stn:x.stn,sig:sigVal,notes:"Identified with ShortwaveHQ \u2014 "+x.lang,utc:utc,date:nd.toISOString()});
-  saveLog(entries);
+  if(!saveLog(entries))return;
   btn.classList.add("done");btn.textContent="\u2713 Logged";sigBox.classList.remove("on");
   toast("Logged: "+x.stn+" on "+x.khz+" kHz");
 }
@@ -3736,7 +3738,7 @@ function tnMarkHeard(x,sigVal,card,btn,sigBox){
   h.map[k]=1;tnSaveHeard(h);
   var nd=new Date();var utc=pad(nd.getUTCHours())+":"+pad(nd.getUTCMinutes())+" UTC";
   var entries=loadLog();entries.unshift({f:x.freq,stn:x.stn,sig:sigVal,notes:"Tonight's Guide \u2014 "+TN_STATE.plan.region.name,utc:utc,date:nd.toISOString()});
-  saveLog(entries);
+  if(!saveLog(entries))return;
   card.classList.add("heard");btn.classList.add("done");btn.textContent="\u2713 Heard \u00b7 in your log";btn.onclick=null;
   sigBox.classList.remove("on");
   tnRenderProgress();
@@ -5506,7 +5508,17 @@ function renderNS(){
 
 // ── LOG ─────────────────────────────────────────────────────────
 function loadLog(){try{return JSON.parse(localStorage.getItem("swlog")||"[]");}catch(e){return [];}}
-function saveLog(e){try{localStorage.setItem("swlog",JSON.stringify(e));}catch(e2){}}
+// Returns false (and says so) when the browser refuses to store the log, so the
+// page never claims an entry was saved when it was not.
+function saveLog(e){
+  var v=JSON.stringify(e),ok=false;
+  try{localStorage.setItem("swlog",v);ok=localStorage.getItem("swlog")===v;}catch(e2){}
+  if(!ok){toast("Not saved. Your browser is blocking storage for this site. Try a normal (not private) window.");return false;}
+  // Ask the browser not to clear the log when it tidies up space (Firefox would
+  // pop up a permission question, so skip it there).
+  try{if(!/Firefox/.test(navigator.userAgent)&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}catch(e3){}
+  return true;
+}
 
 // ── TROPHY WALL: fun stats dashboard from the shack log ──────────
 function logBand(f){ f=parseFloat(f); if(!f)return null;
@@ -5787,7 +5799,8 @@ function editLog(i){
       var iso=dv+"T"+tv+":00.000Z";
       if(!isNaN(new Date(iso).getTime())){t.date=iso;t.utc=tv+" UTC";}
     }
-    saveLog(cur);closeLogEdit();renderLog();
+    if(!saveLog(cur))return;
+    closeLogEdit();renderLog();
     toast("Entry updated: "+fr.mhz+" MHz"+fr.note);
   };
   document.getElementById("le-f").focus();
@@ -5921,7 +5934,8 @@ function submitLog(){
   var nd=new Date();var utc=pad(nd.getUTCHours())+":"+pad(nd.getUTCMinutes())+" UTC";
   var notesStr=notes+(rx?" ["+rx+"]":"")+(loc?" \u2014 "+loc:"");
   var entries=loadLog();entries.unshift({f:f,stn:stn,sig:sig,notes:notesStr,utc:utc,date:nd.toISOString()});
-  saveLog(entries);renderLog();
+  if(!saveLog(entries))return;
+  renderLog();
   ["log-freq","log-stn","log-sig","log-notes","log-loc","log-rx"].forEach(function(id){var el=document.getElementById(id);if(el)el.value="";});
   toast("Entry saved: "+f+" MHz"+fr.note);
 }
@@ -5937,7 +5951,8 @@ function quickLog(){
   var note=(document.getElementById("ql-note")||{value:""}).value.trim();
   var nd=new Date();var utc=pad(nd.getUTCHours())+":"+pad(nd.getUTCMinutes())+" UTC";
   var entries=loadLog();entries.unshift({f:f,stn:stn,sig:sig,notes:note,utc:utc,date:nd.toISOString()});
-  saveLog(entries);["ql-f","ql-stn","ql-s","ql-note"].forEach(function(id){var el=document.getElementById(id);if(el)el.value="";});
+  if(!saveLog(entries))return;
+  ["ql-f","ql-stn","ql-s","ql-note"].forEach(function(id){var el=document.getElementById(id);if(el)el.value="";});
   toast("Logged: "+stn+" on "+f+" MHz"+fr.note);
 }
 
