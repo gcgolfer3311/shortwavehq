@@ -1,5 +1,5 @@
 {
-"/":{"s":"","d":"2026-12-26"},
+"/":{"s":"","d":"2026-12-27"},
 "/about/":{"s":"029c70028137e21d13903fa211613109359d87ff","d":"2026-11-14"},
 "/add-to-home-screen/":{"s":"dd1768be5c5882f8728bc56bf65e58c810eb818f","d":"2026-12-15"},
 "/am-radio-dx-guide/":{"s":"1b7dfca574450c4d9adca28bada2443984f19221","d":"2026-12-20"},
@@ -320,7 +320,7 @@
 "/articles/this-week-in-shortwave-2026-12-14/":{"s":"276bbe726cdb98e9f5c69a7f57ef90af596f9088","d":"2026-12-14"},
 "/articles/this-week-in-shortwave-2026-12-21/":{"s":"8c1ce01d29eacec2d87eb2a45321b51c4382c649","d":"2026-12-21"},
 "/articles/wbcq-500-kw-superstation-for-lease-9330-khz/":{"s":"8b7f5c3a1430a3c8fd26c0008ee22709fb9c1795","d":"2026-12-17"},
-"/australia/":{"s":"c6fa95a05b7f77fe975dfd49a0bbae6a7336f5d5","d":"2026-12-26"},
+"/australia/":{"s":"909878f4e6c73d53eb20446fd4711a9d91a4c6da","d":"2026-12-27"},
 "/band-scans/":{"s":"d6fb661e6f10b12ae73a4dc6b26c276937e4611b","d":"2026-11-09"},
 "/band-scans/2026-09-27-shortwave-band-scan-on-the-zhiwhis-zws-a330-wrmi-wwcr-radio-marti-chi/":{"s":"5ed191b31729193ddd765d01ed4fd11f0560801c","d":"2026-12-17"},
 "/bands/":{"s":"f3dffaf7e54c042adbf3c11aa42951b7d64077e0","d":"2026-12-22"},
@@ -1068,7 +1068,7 @@
 "/languages/amoy/":{"s":"422d03c2802ec40d90eee4dd48e524e25723398b","d":"2026-12-26"},
 "/languages/arabic/":{"s":"8ee49de4077c6322cdbcdbca368a55db28155c90","d":"2026-12-24"},
 "/languages/bengali/":{"s":"2f000fa7822f822bcb36c01134a9e70078d9f067","d":"2026-12-22"},
-"/languages/burmese/":{"s":"772a63e957d18296bfa84b72ffb83b9e8c30cfe7","d":"2026-12-26"},
+"/languages/burmese/":{"s":"7ddd152a2f3062d3c7df4f0e68225fc9b04910aa","d":"2026-12-27"},
 "/languages/cantonese/":{"s":"7cce0c6b7a971c92572e0cafa501477263b353fc","d":"2026-12-26"},
 "/languages/dari/":{"s":"3068422bd405c95f483914c471b4bc6337de3f28","d":"2026-12-24"},
 "/languages/dutch/":{"s":"e60bc4957acee9ce89c3fd90b57fdbf7aa94caa7","d":"2026-12-26"},
@@ -1310,7 +1310,7 @@
 "/stations/the-pip-kaplya-rostov/":{"s":"1c6a746217cd90a93b6b54505b74c7bcc9781ffe","d":"2026-12-20"},
 "/stations/the-squeaky-wheel/":{"s":"730c585a7600dc23b3b6e9644170b8bdcd920f2d","d":"2026-12-20"},
 "/stations/trans-world-radio-digital/":{"s":"a181d8907f0bcabd5ee0960e910d29081b6827c0","d":"2026-12-24"},
-"/stations/trans-world-radio/":{"s":"07b7905590795ef97bf3cd386815d2448f43b71c","d":"2026-12-24"},
+"/stations/trans-world-radio/":{"s":"7ab91b4e2d8e836cbbad3c217caa5dec834e48e5","d":"2026-12-27"},
 "/stations/unification-media-group/":{"s":"fcac84f515a61927c9727fb891a57478d326057e","d":"2026-12-24"},
 "/stations/unknown-station-2/":{"s":"6fef639eff6c381c33ef08f92ce3afcd27aa162f","d":"2026-12-24"},
 "/stations/unknown-station/":{"s":"681387986e159141e103fc16b84032142a7e4c0d","d":"2026-12-24"},
@@ -1324,7 +1324,7 @@
 "/stations/voice-of-korea-kcbs/":{"s":"15270e9bb6b926a031a3a490707fbf648928abc8","d":"2026-12-20"},
 "/stations/voice-of-korea/":{"s":"29075a1e3e477f7de461f3e24f566d0ce9546cf0","d":"2026-12-24"},
 "/stations/voice-of-mongolia/":{"s":"67fecd45a6f2da05e452c680a5a661ba8399fcba","d":"2026-12-24"},
-"/stations/voice-of-tibet/":{"s":"a0b515d7b74770fb9faddc4adf797561a83e16d8","d":"2026-12-26"},
+"/stations/voice-of-tibet/":{"s":"7032cd8d418d63dc813e2c166456da3801d76df9","d":"2026-12-27"},
 "/stations/voice-of-turkey/":{"s":"716c2f95e8f810bf9bf1abba0b38de34b1c8f6a4","d":"2026-12-24"},
 "/stations/voice-of-vietnam-1/":{"s":"78d79dadf04c24469882d8d15e94889d082cb286","d":"2026-12-21"},
 "/stations/voice-of-vietnam/":{"s":"a175ad989c307504b55411bc8d48261ef0a300ff","d":"2026-12-20"},
@@ -1348,5 +1348,5 @@
 "/tools/longwire-antenna-calculator/":{"s":"8f0a08428b4ea904ba5c4e7b51a4852e132c16d1","d":"2026-11-09"},
 "/tools/utc-time-converter/":{"s":"a1d44ca2c29ee0d3a190551ae10864ffccce0980","d":"2026-11-09"},
 "/uk/":{"s":"34060bd7ee8d5bb46a36d3f13fd3b81f1e3f5bce","d":"2026-12-24"},
-"/zh/":{"s":"abd70165e7a5f1fe11aef750d5b35f6e67620182","d":"2026-12-26"}
+"/zh/":{"s":"29e8e9ffcdc184d1e631d886978273a2f8bb1a3f","d":"2026-12-27"}
 }

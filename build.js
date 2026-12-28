@@ -25,6 +25,11 @@ var JP_TAG = "shortwave1877-22";
 var AMZ_TAG = "shortwave1877-20";
 function amzSearch(q) { return "https://www.amazon.com/s?k=" + encodeURIComponent(q) + "&tag=" + AMZ_TAG; }
 var HB_ITEMS = {
+  first: [
+    ["Only hearing static", "Longwire antenna kit", "Wire clipped to your radio\u2019s antenna and run out a window is the biggest single upgrade for most portables.", "https://www.amazon.com/dp/B07PZ96BZZ?tag=" + AMZ_TAG],
+    ["Faint voices", "Wired headphones", "Weak stations are much easier to follow on headphones than on a small speaker. Check that your radio has a 3.5 mm jack.", amzSearch("wired headphones 3.5mm over ear")],
+    ["Radios that take AA cells", "Rechargeable AA batteries", "Battery power avoids the buzz many USB chargers add. Skip these if your radio has a built-in battery.", amzSearch("rechargeable AA batteries NiMH with charger")]
+  ],
   sw: [
     ["Outdoor wire antenna", "Longwire antenna kit", "Wire clipped to your radio\u2019s antenna and run outdoors or out a window is the biggest single upgrade for most portables.", "https://www.amazon.com/dp/B07PZ96BZZ?tag=" + AMZ_TAG],
     ["Noisy house or apartment", "Shortwave loop antenna", "A loop antenna usually picks up less of the buzz from chargers, LED lights and TVs than a plain wire does.", amzSearch("shortwave loop antenna")],
@@ -496,6 +501,11 @@ function shell(opts) {
     var jb = opts.bodyHtml, ti = jb.indexOf("</table>");
     if (ti >= 0) { ti += 8; if (jb.slice(ti, ti + 6) === "</div>") ti += 6; opts.bodyHtml = jb.slice(0, ti) + jpGearBox() + jb.slice(ti); }
     else opts.bodyHtml = jb + jpGearBox();
+  }
+  if (opts.canonical === "/es/") {
+    var eh = "<h2>\u00bfQu\u00e9 frecuencias de onda corta emiten en espa\u00f1ol?</h2>";
+    if (opts.bodyHtml.split(eh).length !== 2) throw new Error("Spanish gear box anchor missing");
+    opts.bodyHtml = opts.bodyHtml.replace(eh, function () { return esGearBox() + eh; });
   }
   opts.title = fitTitle(opts.title);
   opts.desc = fitDesc(opts.desc);
@@ -1373,6 +1383,21 @@ function hearBetter(kind, title) {
     }).join("")
     + "</div><p style=\"font-size:.68rem;color:#9c8e81;margin:.2rem 0 0\">Affiliate links: ShortwaveHQ earns from qualifying Amazon purchases at no extra cost to you." + (kind === "am" ? " More in our <a href=\"/am/loop-antennas/\">AM loop antenna guide</a>." : kind === "radio" ? " More in our <a href=\"/radios/\">radio database</a>." : " More in our <a href=\"/best-antennas-for-apartments/\">antenna guide</a>.") + "</p></div>";
 }
+// Spanish page: Amazon.com (US store) links, which is what the US tag can earn on.
+function esGearBox() {
+  var it = [["Para empezar", "Tecsun PL-330", "Toda la onda corta, SSB y AM s\u00edncrona en un radio de bolsillo.", "https://www.amazon.com/dp/B0921HN6QM?tag=" + AMZ_TAG],
+    ["Econ\u00f3mico con SSB", "XHDATA D-808", "Toda la onda corta con SSB, adem\u00e1s de la banda a\u00e9rea.", "https://www.amazon.com/dp/B0DCFZYMHY?tag=" + AMZ_TAG],
+    ["Para o\u00edr mejor", "Antena de hilo largo", "Un cable conectado a la antena del radio y tendido por la ventana es la mejora m\u00e1s grande para la mayor\u00eda de los port\u00e1tiles.", "https://www.amazon.com/dp/B07PZ96BZZ?tag=" + AMZ_TAG]];
+  return "<div class=\"hb\" lang=\"es\" style=\"background:#181c22;border:1px solid #3a4252;border-left:4px solid #FF9900;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1.2rem\"><div style=\"font-family:'Syne',sans-serif;font-weight:800;color:#fff;font-size:.98rem\">\u00bfQu\u00e9 radio necesito para escuchar estas emisoras?</div><div style=\"display:flex;flex-wrap:wrap;gap:.6rem;margin:.5rem 0 .3rem\">"
+    + it.map(function (x) {
+      return "<div style=\"flex:1 1 200px;min-width:0;background:#111418;border:1px solid #2c333f;border-radius:5px;padding:.6rem .7rem\"><div style=\"font-weight:700;color:#fff;font-size:.88rem\">" + esc(x[1]) + "</div><p style=\"font-size:.78rem;margin:.25rem 0 .45rem;line-height:1.45\"><strong style=\"color:#ece6dc\">" + esc(x[0]) + ".</strong> " + esc(x[2]) + "</p><a href=\"" + esc(x[3]) + "\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:700;color:#FF9900\">Ver en Amazon.com (EE. UU.) \u2192</a></div>";
+    }).join("") + "</div><p style=\"font-size:.72rem;color:#b4a99c;margin:.2rem 0 0\">Enlaces de afiliado: ShortwaveHQ gana una comisi\u00f3n por las compras que cumplen los requisitos en Amazon, sin costo adicional para usted.</p></div>";
+}
+// "Got a new radio?" banner. Takes over from the Christmas Eve banner; the script
+// hides it after January 3 (Phoenix time) even on a cached page.
+var NR_END = Date.UTC(2027, 0, 4, 7, 0);
+var NR_BAR = Date.now() >= NR_END ? "" : "<a id=\"nr-bar\" href=\"/new-shortwave-radio/\" style=\"display:none;align-items:center;justify-content:center;gap:.3rem .8rem;flex-wrap:wrap;background:#7d2419;border-bottom:2px solid #ffd27a;color:#fff;text-decoration:none;padding:11px 16px;font-family:'IBM Plex Mono',monospace;font-size:.8rem;line-height:1.45;text-align:center\"><span><b>Got a new radio?</b> Hear your first distant station tonight.</span><span style=\"color:#ffd27a;text-decoration:underline;font-weight:600\">Start here</span></a>"
+  + "<script>(function(){var b=document.getElementById('nr-bar');if(b&&Date.now()<" + NR_END + ")b.style.display='flex'})();</script>";
 // Japanese pages: Amazon.co.jp search links with the JP tag.
 function jpGearBox(title) {
   return "<div style=\"background:#181c22;border:1px solid #3a4252;border-left:4px solid #FF9900;border-radius:6px;padding:.8rem 1rem;margin:.8rem 0 1.2rem\" lang=\"ja\">"
@@ -1526,7 +1551,7 @@ try {
     + "<p><a class=\"cta\" href=\"/?page=tonight\">Open your personal guide &rarr;</a> <a class=\"cta o\" href=\"/listen-online/\">No radio? Listen online</a></p>"
     + "<p style=\"background:#fff;border:1px solid #c8c0b0;border-left:4px solid #1877F2;border-radius:4px;padding:.7rem 1rem\"><strong>Heard something tonight?</strong> Share your catches and logs with other listeners in the <a href=\"https://www.facebook.com/groups/836185586242956\" target=\"_blank\" rel=\"noopener\">HQ Shortwave Radio Listeners group</a> on Facebook or on <a href=\"https://www.reddit.com/r/ShortwaveHQ/\" target=\"_blank\" rel=\"noopener\">r/ShortwaveHQ</a>.</p>"
     + "<p>The interactive guide detects your region, shows times in your local time, lets you switch between evening, late night, dawn grey-line and right now, and keeps a checklist of what you've heard.</p>";
-  if (XMAS.banner) tnBody = "<div style=\"margin:0 0 1.2rem\">" + XMAS.banner + "</div>" + tnBody;
+  if (XMAS.banner || NR_BAR) tnBody = "<div style=\"margin:0 0 1.2rem\">" + (XMAS.banner || NR_BAR) + "</div>" + tnBody;
   var tnTotal = 0;
   for (var tr = 0; tr < TN.TN_REGIONS.length; tr++) {
     var R = TN.TN_REGIONS[tr];
@@ -3344,6 +3369,7 @@ if (AMDB) (function () {
     + "<li><strong>Antenna not extended,</strong> or folded down. Pull it all the way out and try different angles.</li>"
     + "<li><strong>Bad conditions.</strong> Geomagnetic storms can wipe out the bands for a day or two. Check <a href=\"/?page=propagation\">current conditions</a>, and try again tomorrow night.</li>"
     + "<li><strong>Still nothing?</strong> Add a few meters of wire clipped to the whip and run it out a window. It is the cheapest big upgrade there is. More ideas: <a href=\"/best-antennas-for-apartments/\">antennas for small spaces</a>.</li></ul>"
+    + hearBetter("first", "Three small things that help beginners most")
     + h2("5. What the buttons mean") + "<ul style=\"line-height:1.75\">"
     + "<li><strong>ATS / ETM / auto scan:</strong> scans a band and stores what it finds. Run it after dark on shortwave so it catches the evening stations.</li>"
     + "<li><strong>Bandwidth / filter:</strong> narrower cuts interference from a station next door; wider sounds better on a strong signal.</li>"
@@ -5742,10 +5768,10 @@ urls.push("/bands/");
   h = h.slice(0, a + m0.length) + x + h.slice(b);
   // keep the hardcoded station count in the SPA shell in step with the data
   h = h.replace(/\b309(?=[ -](?:active |shortwave )?station)/gi, String(allStn.length)).replace(/(<em id="st-total">)309(<\/em>)/, "$1" + allStn.length + "$2").replace(/(<div class="stv">)309(<\/div><div class="stl">Active \d{4})/, "$1" + allStn.length + "$2");
-  if (XMAS.banner) {
+  if (XMAS.banner || NR_BAR) {
     var xa = "<div class=\"page on\" id=\"pg-home\">";
     if (h.split(xa).length !== 2) throw new Error("homepage banner anchor missing");
-    h = h.replace(xa, function () { return xa + XMAS.banner; });
+    h = h.replace(xa, function () { return xa + (XMAS.banner || NR_BAR); });
   }
   h = h.replace("LOGSYNC_V", LOGSYNC_V);
   fs.writeFileSync(ip, h);
