@@ -1,5 +1,69 @@
 [
  {
+  "name": "Shawn Lester",
+  "month": "January 2027",
+  "start": "2027-01-01",
+  "location": "Central Alabama",
+  "photo": "/media/shawn-lester.jpg",
+  "tagline": "From his grandfather's AM radio and a 75-cent garage sale find to around 60 shortwave radios.",
+  "quote": "Some say it's dead. No, it's not. There is plenty to hear on the bands.",
+  "stats": [
+   {
+    "v": "~60",
+    "l": "Shortwave radios"
+   },
+   {
+    "v": "75¢",
+    "l": "Paid for his first shortwave set"
+   },
+   {
+    "v": "40 yrs",
+    "l": "Away from the hobby"
+   },
+   {
+    "v": "~5 yrs",
+    "l": "Back on the bands"
+   }
+  ],
+  "radio": "Around 60 shortwave radios, both older analog sets and newer DSP models. His first was a Lloyd's 12-band",
+  "antenna": "K-480WLA active loop, mounted on a second-story deck",
+  "since": "Since childhood, with a 40-year break; back at it for about five years",
+  "story": [
+   {
+    "h": "His grandfather's Panasonic",
+    "p": "Shawn's first radio was his grandfather's Panasonic, and it only picked up AM. As a kid he would lie in bed at night and see how far away a station he could hear. He remembers conditions being better back then, with very little RF noise to fight."
+   },
+   {
+    "h": "A 75-cent start on shortwave",
+    "p": "His first shortwave radio came from a garage sale: a Lloyd's 12-band that cost him 75 cents. He lived near the holding pattern for Chicago O'Hare, so he used it to try for aircraft, and he loved just scanning the bands."
+   },
+   {
+    "h": "Back after 40 years",
+    "p": "About five years ago Shawn picked shortwave listening up again after 40 years away. He now has around 60 different shortwave radios. “It's a disease, I tell ya,” he says."
+   },
+   {
+    "h": "Beating a metal roof",
+    "p": "Shawn says location matters, and that a commercial area or a metal building makes listening harder. He knows firsthand, because he lives in a metal building with a metal roof. His answer was to put a K-480WLA loop antenna outside on his second-story deck. He says it really helps, and there's always something on."
+   },
+   {
+    "h": "What he has learned",
+    "list": [
+     "Not every broadcast is in English, so he lets a translator app on his phone listen to the radio and read it back to him in English",
+     "In his experience, his older analog radios pick up a lot more stations than his DSP radios"
+    ]
+   },
+   {
+    "h": "Still listening for aircraft",
+    "p": "The kid who tried for planes near O'Hare now lives under a flight path in central Alabama, with traffic passing over his town anywhere from 5,000 to 42,000 feet. He follows it on the air band, listening to Atlanta Center on 126.825 MHz."
+   },
+   {
+    "h": "What's next",
+    "p": "Shawn is almost 60 and plans to keep going. “I foresee myself listening to SW for quite some time,” he says."
+   }
+  ],
+  "ask": "What did you pay for your first shortwave radio, and what was it? Share it on our Radio Memories page."
+ },
+ {
   "name": "Jorge Berríos",
   "callsign": "WA4489SWL",
   "month": "November 2026",
