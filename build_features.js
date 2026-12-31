@@ -244,7 +244,7 @@ module.exports = function (C) {
         if (x.sync === true && y.sync !== true) w.push("you want synchronous AM to fight fading");
         if (/air/i.test(x.other || "") && !/air/i.test(y.other || "")) w.push("you also want the aircraft band");
         if (x.type === "Pocket" && y.type !== "Pocket") w.push("you want something pocket-sized for travel");
-        if (x.type === "Portable" && y.type === "Pocket") w.push("you prefer a full-size radio for home listening");
+        if (x.type === "Portable" && y.type === "Pocket" && !x.compact) w.push("you prefer a full-size radio for home listening");
         if (/AA/.test(x.power || "") && !/AA/.test(y.power || "")) w.push("you want to run it on standard AA batteries");
         if (/18650|Li-ion|BL-5C/.test(x.power || "") && !/18650|Li-ion|BL-5C/.test(y.power || "")) w.push("you prefer a rechargeable lithium battery");
         if (x.review && !y.review) w.push("you want a radio we have tested hands-on");
@@ -267,18 +267,27 @@ module.exports = function (C) {
       L.push("<p><strong>Choose the " + esc(b.name) + "</strong> if " + (wb.length ? wb.slice(0, 3).join(", ") : "it fits your budget and listening better; see the full table below") + ".</p>");
       return L.join("");
     }
+    // Hand-written answers for pairs where independent side-by-side testing exists. Keys are page slugs.
+    var PAIR_NOTE = {
+      "tecsun-pl-330-vs-xhdata-d-808": {
+        quick: "On shortwave the two are close to a tie. Get the Tecsun PL-330 if you want synchronous AM, the smaller radio, or plan to plug in an outside antenna. Get the XHDATA D-808 if you will mostly use the built-in antenna and want the aircraft band and RDS.",
+        test: "<h2>How they compare on the air</h2><p>In 2023 blogordie.com published a side-by-side test of these two radios. This is what it found:</p><ul style=\"margin:0 0 1rem 1.2rem\"><li><strong>Shortwave:</strong> almost a draw on the built-in antennas. The PL-330 was a little better on an external one.</li><li><strong>AM:</strong> the D-808 did better on its built-in antenna.</li><li><strong>AM and FM with an external antenna plugged in:</strong> the PL-330 was far better.</li><li><strong>Loudness:</strong> the PL-330 plays louder.</li></ul><p>Its overall view was that both are very good and there is no wrong answer. That is one tester with one of each radio, so treat it as a guide. <a href=\"https://www.blogordie.com/2023/05/pl-330-or-d-808/\" target=\"_blank\" rel=\"noopener\">Read the full test</a>.</p>",
+        better: "They are close to a tie. In one published side-by-side test, shortwave was almost a draw on the built-in antennas and the PL-330 was a little better on an external antenna. The PL-330 adds synchronous AM, and the D-808 adds the aircraft band and RDS.",
+        desc: "Tecsun PL-330 or XHDATA D-808? Close to a tie on shortwave. See who should buy which, what a side-by-side test found, and every spec compared."
+      }
+    };
     PAIRS.forEach(function (p) {
-      var a = BY[p[0]], b = BY[p[1]], ps = pairSlug(p);
+      var a = BY[p[0]], b = BY[p[1]], ps = pairSlug(p), note = PAIR_NOTE[ps] || {};
       var t = "<table class=\"spec\"><thead><tr><th>Spec</th><th>" + esc(a.name) + "</th><th>" + esc(b.name) + "</th></tr></thead><tbody>"
         + ROWS.map(function (row) { return "<tr><td>" + row[0] + "</td><td>" + row[1](a) + "</td><td>" + row[1](b) + "</td></tr>"; }).join("") + "</tbody></table>";
       var dl = diffLines(a, b);
-      var faq = [["Which is better for shortwave, the " + a.name + " or the " + b.name + "?", "It depends on what you listen to. " + dl.slice(0, 3).join(" ") + " See the full spec table for every difference."],
+      var faq = [["Which is better for shortwave, the " + a.name + " or the " + b.name + "?", note.better || "It depends on what you listen to. " + dl.slice(0, 3).join(" ") + " See the full spec table for every difference."],
         ["Do both radios have SSB?", "The " + a.name + ": " + yn(a.ssb).replace(/<[^>]+>/g, "") + ". The " + b.name + ": " + yn(b.ssb).replace(/<[^>]+>/g, "") + "."]];
       var qa = why(a, b), qb = why(b, a);
-      var quick = (qa.length || qb.length) ? "<p style=\"font-size:.95rem;background:#181c22;border:1px solid #3a4252;border-left:4px solid #c0392b;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1rem\"><strong>Quick answer:</strong> " + (qa.length ? "Get the " + esc(a.name) + " if " + esc(qa[0]) + ". " : "") + (qb.length ? "Get the " + esc(b.name) + " if " + esc(qb[0]) + "." : "") + "</p>" : "";
+      var quick = (qa.length || qb.length) ? "<p style=\"font-size:.95rem;background:#181c22;border:1px solid #3a4252;border-left:4px solid #c0392b;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1rem\"><strong>Quick answer:</strong> " + (note.quick ? esc(note.quick) : (qa.length ? "Get the " + esc(a.name) + " if " + esc(qa[0]) + ". " : "") + (qb.length ? "Get the " + esc(b.name) + " if " + esc(qb[0]) + "." : "")) + "</p>" : "";
       var body = quick + "<p class=\"lede\">The " + esc(a.name) + " and " + esc(b.name) + " side by side: shortwave coverage, SSB, synchronous AM, power and size, from manufacturer and retailer specifications.</p>"
         + "<h2>Key differences</h2>" + (dl.length ? "<ul style=\"margin:0 0 1rem 1.2rem\">" + dl.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "<p>The listed specifications are very close.</p>")
-        + "<h2>Which should you buy?</h2>" + pickLines(a, b)
+        + (note.test || "") + "<h2>Which should you buy?</h2>" + pickLines(a, b)
         + "<p>" + buyBtn(a).replace("Check price", "Check " + esc(a.name) + " price") + buyBtn(b).replace("Check price", "Check " + esc(b.name) + " price").replace("class=\"btn\"", "class=\"btn o\"") + "</p>"
         + "<h2>Full specifications</h2>" + t
         + "<p class=\"small\">Sources: " + esc(a.name) + " \u2014 " + srcLinks(a.src) + "; " + esc(b.name) + " \u2014 " + srcLinks(b.src) + ". \u201cNot listed\u201d means the source does not state it.</p>"
@@ -289,7 +298,7 @@ module.exports = function (C) {
       if (title.length > 70) title = a.name + " vs " + b.name + " | ShortwaveHQ";
       if (title.length > 70) title = a.name.replace(/^(Tecsun|XHDATA|Sangean|C\.Crane|Sony|ZHIWHIS|Elecevolve|SDRplay|Airspy|Kaito) /, "") + " vs " + b.name + " | ShortwaveHQ";
       if (title.length > 70) title = a.name + " vs " + b.name;
-      var desc = clip(a.name + " vs " + b.name + ": shortwave coverage, SSB, synchronous AM, power, size and weight compared side by side. " + (dl[0] || ""), 158);
+      var desc = note.desc || clip(a.name + " vs " + b.name + ": shortwave coverage, SSB, synchronous AM, power, size and weight compared side by side. " + (dl[0] || ""), 158);
       page("/compare/" + ps + "/", { title: title, desc: desc, canonical: "/compare/" + ps + "/", kicker: "Radio Comparison", h1: esc(a.name) + " <span style=\"color:#c0392b\">vs</span> " + esc(b.name), bodyHtml: body, breadcrumbs: [["Home", "/"], ["Compare Radios", "/compare/"], [a.name + " vs " + b.name, "/compare/" + ps + "/"]] });
     });
     counts.compare = PAIRS.length;

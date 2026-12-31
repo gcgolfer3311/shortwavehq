@@ -95,16 +95,17 @@ module.exports = function (api) {
       + "<circle id=\"lamp\" cx=\"536\" cy=\"83\" r=\"9\"/><path id=\"beam\" d=\"M536 83L40 20V130Z\" fill=\"#ffd27a\"/></g>"
       + "<path d=\"M0 196Q75 184 150 196T300 196T450 196T600 196T750 196T900 196V250H0Z\" fill=\"#0e3350\"/><path d=\"M0 220Q75 210 150 220T300 220T450 220T600 220T750 220T900 220V250H0Z\" fill=\"#08213a\"/></svg>";
 
-    var when = "Thursday, December 24, 2026";
+    var when = "Thursday, December 24, 2026", over = !live;
+    // After the broadcast the page stays up as a record, worded in the past, until next year's times are out.
     var h = css + "<section class=\"xh\"><canvas id=\"snow\" aria-hidden=\"true\"></canvas><div class=\"xt\"><h1>Christmas Eve on shortwave</h1>"
       + "<p class=\"xl\">Once a year, a German radio station rents shortwave time to wish a merry Christmas to crews far out at sea. Anyone with a radio can listen in.</p>"
       + "<div class=\"xc\" id=\"xc\" hidden><div><b id=\"cd\">0</b><span id=\"cdl\">days</span></div><div><b id=\"ch\">0</b><span>hours</span></div><div><b id=\"cm\">0</b><span>minutes</span></div><div><b id=\"cs\">0</b><span>seconds</span></div></div>"
-      + "<p class=\"xs\" id=\"xs\"><strong>Gru\u00df an Bord</strong> is on " + when + ", from 1900 UTC.</p></div>"
+      + "<p class=\"xs\" id=\"xs\"><strong>Gru\u00df an Bord</strong> " + (over ? "was" : "is") + " on " + when + ", from 1900 UTC.</p></div>"
       + ship + "<nav class=\"bul\" aria-label=\"The six frequencies\">" + FQ.map(function (f) { return "<a href=\"#f" + f[0] + "\" style=\"--c:" + f[3] + "\"><i></i><span>" + f[0] + "</span></a>"; }).join("") + "</nav></section>";
 
-    h += "<p class=\"lede\"><strong>NDR Gru\u00df an Bord</strong> (\u201cGreetings on Board\u201d) airs on " + when + ", from 1900 to 2200 UTC, on six shortwave frequencies: 15770, 13830, 11650, 9490, 6080 and 6040 kHz. It is in German, it is sent in ordinary AM, and it has been a Christmas tradition since 1953.</p>"
-      + "<p><a class=\"cta\" href=\"/christmas/gruss-an-bord.ics\" rel=\"nofollow\">Add to my calendar</a><a class=\"cta o\" href=\"" + esc(gcal) + "\" target=\"_blank\" rel=\"nofollow noopener\">Google Calendar</a></p>"
-      + "<h2>Which frequency should I try?</h2><p>Each one is aimed at a different sea. Pick where you are and the best ones to start with light up. Signals wander, so if one is quiet, try the rest.</p>"
+    h += "<p class=\"lede\"><strong>NDR Gru\u00df an Bord</strong> (\u201cGreetings on Board\u201d) " + (over ? "aired" : "airs") + " on " + when + ", from 1900 to 2200 UTC, on six shortwave frequencies: 15770, 13830, 11650, 9490, 6080 and 6040 kHz. It is in German, it is sent in ordinary AM, and it has been a Christmas tradition since 1953.</p>"
+      + (over ? "<p style=\"border-left:4px solid #ffd27a;background:#181c22;padding:.8rem 1rem\"><strong>The " + EV.year + " broadcast is over.</strong> Everything below is what was scheduled for " + EV.year + ". The next one is expected on Christmas Eve " + (EV.year + 1) + ", and times and frequencies can change, so check back in December.</p>" : "<p><a class=\"cta\" href=\"/christmas/gruss-an-bord.ics\" rel=\"nofollow\">Add to my calendar</a><a class=\"cta o\" href=\"" + esc(gcal) + "\" target=\"_blank\" rel=\"nofollow noopener\">Google Calendar</a></p>")
+      + "<h2>" + (over ? "Which frequency went where?" : "Which frequency should I try?") + "</h2><p>Each one is aimed at a different sea. Pick where you are and the best ones to start with light up. Signals wander, so if one is quiet, try the rest.</p>"
       + "<div class=\"xr\" id=\"xr\" role=\"group\" aria-label=\"Where are you listening?\">" + [["na", "North America"], ["sa", "South America"], ["eu", "UK and Europe"], ["af", "Africa"], ["as", "Asia"], ["oc", "Australia and Pacific"]].map(function (r) { return "<button type=\"button\" class=\"xb\" data-r=\"" + r[0] + "\" aria-pressed=\"false\">" + r[1] + "</button>"; }).join("") + "</div><p id=\"xrt\" role=\"status\"></p>"
       + "<div class=\"xg\">" + FQ.map(function (f) { return "<div class=\"xf\" id=\"f" + f[0] + "\" style=\"--c:" + f[3] + "\"><h3><i></i><a href=\"/frequency/" + f[0] + "-khz/\">" + f[0] + " kHz</a></h3><p><strong>Aimed at:</strong> " + esc(f[1]) + "</p><p>" + esc(f[2]) + "</p>" + api.swLogBtn(f[0], STN, "German").trim() + "</div>"; }).join("") + "</div>"
       + "<p>Heard it? Tap <strong>+ Log</strong> and it is saved in <a href=\"/?page=log\">your shack log</a> with the time. No radio handy? <a href=\"/listen-online/\">Borrow a receiver online</a>; one in Europe on 6080 kHz is a good start.</p>";
@@ -130,7 +131,7 @@ module.exports = function (api) {
     h += "<h2>The story behind it</h2><p>The first Gru\u00df an Bord went out on Christmas Eve 1953 through Norddeich Radio, a coast station on Germany's North Sea shore. Families sent greetings to people at sea, and crews sent theirs home. Ships have the internet now, but NDR still rents shortwave frequencies for this one night so the program can reach the oceans.</p>"
       + "<p>This year's show was set to be recorded on December 6 at Duckdalben, the seamen's mission in the port of Hamburg. Susanne Stichler hosts, with Frank Grischek and Ralf L\u00fcbke on accordion, guitar and vocals.</p>";
     var faq = [
-      ["When is Gru\u00df an Bord on shortwave in 2026?", "Thursday, December 24, 2026, from 1900 to 2200 UTC, according to the latest HFCC frequency data. That is 2 pm to 5 pm in New York, 7 pm to 10 pm in London and 8 pm to 11 pm in Berlin. NDR's first announcement said 1800 to 2100 UTC, so checking an hour early can't hurt."],
+      ["When " + (over ? "was" : "is") + " Gru\u00df an Bord on shortwave in 2026?", "Thursday, December 24, 2026, from 1900 to 2200 UTC, according to the latest HFCC frequency data. That is 2 pm to 5 pm in New York, 7 pm to 10 pm in London and 8 pm to 11 pm in Berlin. NDR's first announcement said 1800 to 2100 UTC, so checking an hour early can't hurt."],
       ["What frequencies is Gru\u00df an Bord on?", "15770 kHz (Northwest Atlantic), 6040 kHz (Northeast Atlantic), 13830 kHz (South Atlantic), 11650 kHz (Atlantic, Indian Ocean and South Africa), 9490 kHz (Indian Ocean) and 6080 kHz (Europe)."],
       ["Can I hear Gru\u00df an Bord in North America?", "It is worth trying. 15770 kHz is aimed at the Northwest Atlantic, and the broadcast falls in the daytime there, when 15 MHz is often usable. Reception is never guaranteed, so also try an online receiver."],
       ["Do I need a special radio?", "No. All six frequencies are ordinary AM shortwave, so any shortwave radio that covers them will do. SAQ on 17.2 kHz is different: it needs a receiver that tunes very low frequency."]
@@ -161,7 +162,7 @@ module.exports = function (api) {
         if (n < E.end) setTimeout(tick, 1000 - (n % 1000));
       }
       tick();
-      $("yt").innerHTML = "On your clock: SAQ's message is due <strong>" + dy(E.saqMsg) + " at " + tm(E.saqMsg) + "</strong>, and Gru\u00df an Bord runs <strong>" + dy(E.start) + " from " + tm(E.start) + " to " + tm(E.end) + "</strong>.";
+      if (Date.now() < E.end) $("yt").innerHTML = "On your clock: SAQ's message is due <strong>" + dy(E.saqMsg) + " at " + tm(E.saqMsg) + "</strong>, and Gru\u00df an Bord runs <strong>" + dy(E.start) + " from " + tm(E.start) + " to " + tm(E.end) + "</strong>.";
 
       var P = { na: [[15770], "Start with 15770 kHz. It's daytime across most of North America then, so the higher frequency is your best bet."], sa: [[13830], "Start with 13830 kHz, aimed at the South Atlantic."], eu: [[6080, 6040], "Start with 6080 kHz, then 6040. It's dark by then, and the 49 meter band carries well at night."], af: [[11650, 9490], "Start with 11650 kHz. In East Africa, try 9490 too."], as: [[9490], "Start with 9490 kHz, aimed at the Indian Ocean. The farther east you are, the harder it gets."], oc: [[9490, 11650], "None is aimed at you, so this is a real DX challenge. Try 9490 and 11650 kHz, or an online receiver."] };
       function pick(r) {

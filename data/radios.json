@@ -193,21 +193,22 @@
       "name": "XHDATA D-808",
       "brand": "XHDATA",
       "type": "Portable",
+   "compact": true,
       "status": "Current",
       "sw": "1711–29999 kHz",
-      "lw": "153–513 kHz",
+      "lw": "150–450 kHz",
       "mw": "520–1710 kHz",
       "fm": "64–108 MHz",
       "other": "Air band 118–137 MHz",
       "ssb": true,
       "sync": null,
       "dsp": "DSP",
-      "memories": "500",
-      "bandwidth": null,
+      "memories": "500 (100 per band)",
+      "bandwidth": "6 selectable settings",
       "power": "One 18650 Li-ion cell, USB-C 5 V",
-      "antenna": "External antenna jack",
-      "size": "157 × 51 × 86 mm (as listed)",
-      "weight": "508 g",
+      "antenna": "External antenna input (3.5 mm)",
+      "size": "157 × 92 × 32 mm",
+      "weight": "265 g without battery",
       "extras": [
         "RDS on FM",
         "USB/LSB"
@@ -215,7 +216,8 @@
       "summary": "A budget all-rounder that adds the aircraft band to full shortwave coverage with SSB and RDS.",
       "buy": "https://www.amazon.com/dp/B0DCFZYMHY?tag=shortwave1877-20",
       "src": [
-        "https://manuals.plus/asin/B0DCFZYMHY"
+        "https://www.xhdata.com.cn/products/d-808-radio",
+    "https://www.radioamatore.info/attachments/article/2167/XHDATA-D-808.pdf"
       ],
       "bestFor": "you want SSB plus the aircraft band and RDS on a budget"
     },

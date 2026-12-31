@@ -2,6 +2,12 @@
  "_note": "Public corrections log shown at /corrections/. Add new entries at the top: date YYYY-MM-DD, what was wrong, what we changed. Credit readers only with their permission.",
  "entries": [
   {
+   "date": "2026-12-31",
+   "area": "Radio database: XHDATA D-808",
+   "was": "Listed at 508 g and 157 x 51 x 86 mm, with longwave from 153 to 513 kHz, from a retail listing.",
+   "now": "265 g without the battery, 157 x 92 x 32 mm and 150 to 450 kHz, from XHDATA's own product page and manual."
+  },
+  {
    "date": "2026-12-08",
    "area": "Schedule: Iran International",
    "was": "Listed on 5890 and 5900 kHz in the evening (from EIBI).",

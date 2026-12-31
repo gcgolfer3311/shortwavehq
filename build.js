@@ -16,7 +16,7 @@ var GEAR = (function () {
 var GEAR_PICKS = [
   ["zhiwhis-zws-a330", "Our tested pick: shortwave with SSB plus VHF/UHF and recording; it pulled in AM stations 800+ miles away in our test"],
   ["tecsun-pl-330", "Best all-round: full shortwave, SSB and synchronous AM in a shirt-pocket radio"],
-  ["xhdata-d-808", "Best value: SSB plus the aircraft band at a lower price"]
+  ["xhdata-d-808", "Best value: SSB plus the aircraft band and RDS"]
 ];
 
 // Amazon.co.jp Associates tracking ID (ends in -22). Empty = plain
@@ -198,7 +198,8 @@ var SEASON = (function () {
   o.start = seasonStart(o.letter, o.yy); o.end = seasonStart(nx.letter, nx.yy);
   o.next = { letter: nx.letter, yy: nx.yy, label: seasonLabel(nx), code: seasonCode(nx), start: o.end };
   o.prev = { letter: pv.letter, yy: pv.yy, label: seasonLabel(pv), code: seasonCode(pv) };
-  o.valid = "Valid " + fmtDay(o.start).replace(/, \d{4}$/, "") + " \u2013 " + fmtDay(o.end);
+  // A B season crosses New Year, so show both years.
+  o.valid = "Valid " + (o.start.getUTCFullYear() === o.end.getUTCFullYear() ? fmtDay(o.start).replace(/, \d{4}$/, "") : fmtDay(o.start)) + " \u2013 " + fmtDay(o.end);
   return o;
 })();
 
@@ -568,7 +569,7 @@ if (fs.existsSync(indexPath)) {
   var stamped = indexSrc.split("BUILD_STAMP_PLACEHOLDER").join(stamp);
   // Keep the SPA's season wording in sync with the data automatically.
   stamped = stamped.split("Valid March 29 \u2013 October 25, 2026").join(SEASON.valid);
-  stamped = stamped.split("A-26 2026").join(SEASON.label + " " + (2000 + SEASON.yy));
+  stamped = stamped.split("A-26 2026").join(SEASON.label);
   stamped = stamped.split("A-26").join(SEASON.label);
   // Year wording in the SPA shell (factual dates such as review dates are left alone).
   ["Active Stations on Air in 2026", "Active Stations in 2026", "active stations in 2026", "\u00a9 2026 ShortwaveHQ", "&copy; 2026 ShortwaveHQ", "live 2026 schedules", "Best shortwave radios 2026", ">Active 2026<", "shortwave radio schedule 2026", "frequency identification for 2026", "Active Stations 2026<", "Overall Pick 2026"].forEach(function (k) {
@@ -1370,6 +1371,10 @@ function gearBuy(slug) {
 }
 // ── "Can't hear it well?" accessory box: placed right under schedule tables, where listeners
 // who already own a radio decide what to do next. Amazon search links carry the tag; no prices.
+// Facebook group invite, shown right where people have just heard (or are about to hear) something.
+function fbInvite(title, text) {
+  return "<div class=\"fbi\" style=\"background:#10151d;border:1px solid #3a4252;border-radius:12px;padding:1.1rem;margin:0 0 1.6rem;color:#ece6dc\"><p style=\"margin:0 0 .3rem;font-weight:700;font-size:1.05rem;color:#fff\">" + title + "</p><p style=\"margin:0 0 .9rem;color:#d5dde8\">" + text + "</p><a href=\"https://www.facebook.com/groups/836185586242956\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#1669d8;color:#fff;text-decoration:none;font-weight:700;border-radius:7px;padding:12px 18px\">Join the group on Facebook</a></div>";
+}
 function hearBetter(kind, title) {
   var it = HB_ITEMS[kind] || HB_ITEMS.sw;
   return "<div class=\"hb\" style=\"background:#181c22;border:1px solid #3a4252;border-left:4px solid #FF9900;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0 1.2rem\">"
@@ -1433,54 +1438,6 @@ function freqLinkHtml(kk) {
   return (byFreq[kk] && byFreq[kk].length >= MIN_FREQ_ENTRIES) ? "<a href=\"/frequency/" + kk + "-khz/\">" + kk + " kHz</a>" : kk + " kHz";
 }
 
-// ── How to listen to shortwave radio online (/how-to-listen-to-shortwave-radio-online/) ──
-// Targets the "how to listen to shortwave radio online / on the internet /
-// streaming" query cluster. Complements /listen-online/ (the tool page).
-(function () {
-  var HT_ONAIR = onAirSection(8, "Shortwave Stations On Air Right Now (to Tune First)");
-  var HT_FAQ = [
-    ["How do I listen to shortwave radio online?", "Open a free web-based receiver (a WebSDR or KiwiSDR), type in a frequency from the schedule, set the mode to AM and press play. The receiver is a real shortwave radio connected to the internet, so you hear what is actually on the air. Remember that schedules use UTC."],
-    ["Can I listen to shortwave radio on the internet for free?", "Yes. WebSDR and KiwiSDR receivers are free to use in a normal browser with no account and no software to install. Some receivers limit the number of simultaneous listeners, so if one is full, pick another."],
-    ["What is shortwave radio streaming?", "There are two different things. A station's own internet stream carries its audio over the web and does not need shortwave at all. A WebSDR or KiwiSDR streams the real shortwave signal received at a distant antenna, which is how you can check what a transmitter is really putting on the air."],
-    ["Can I listen to shortwave on my phone?", "Yes. WebSDR and KiwiSDR pages open in a phone browser, though the tuning controls are smaller than on a computer. Use headphones and tap the page once so the browser allows audio to start."],
-    ["What do I need to listen to shortwave radio online?", "Only a browser, an internet connection and the frequency and UTC time of a broadcast. A schedule such as the one on this site tells you which frequency to tune and when."]
-  ];
-  var body = "<p class=\"lede\"><strong>Short answer:</strong> open a free WebSDR or KiwiSDR receiver in your browser, type a frequency from our schedule, choose <strong>AM</strong> and press play. You are listening to a real shortwave receiver somewhere in the world, with no radio of your own.</p>"
-    + "<h2>Step by step</h2><ol style=\"margin:0 0 1rem 1.3rem\">"
-    + "<li style=\"margin-bottom:.5rem\"><strong>Pick a broadcast.</strong> Check the table below, the <a href=\"/stations/\">stations list</a> or the <a href=\"/tonight/\">Tonight guide</a> for a station that is on the air now and note its frequency in kHz.</li>"
-    + "<li style=\"margin-bottom:.5rem\"><strong>Open a receiver.</strong> <a href=\"http://websdr.ewi.utwente.nl:8901/\" target=\"_blank\" rel=\"noopener\">Twente WebSDR</a>, the <a href=\"http://rx.linkfanel.net/\" target=\"_blank\" rel=\"noopener\">KiwiSDR network</a> and <a href=\"https://www.receiverbook.de/\" target=\"_blank\" rel=\"noopener\">Receiverbook</a> are free and need no account.</li>"
-    + "<li style=\"margin-bottom:.5rem\"><strong>Enter the frequency and set the mode to AM.</strong> Most international broadcasts are AM. Use USB or LSB only for amateur radio and some utility signals.</li>"
-    + "<li style=\"margin-bottom:.5rem\"><strong>Start the audio.</strong> Browsers block sound until you click, so tap the page or the speaker or start button once. If the receiver is full, try another.</li>"
-    + "<li style=\"margin-bottom:.5rem\"><strong>Pick a receiver that suits the signal.</strong> Receivers near the transmitter or in the station's target area usually hear it best. A weak or noisy signal often sounds much better on a different receiver.</li>"
-    + "<li><strong>Convert UTC.</strong> Shortwave schedules use UTC. See the conversion table below, and tune a few minutes before the start time.</li></ol>"
-    + HT_ONAIR.html
-    + "<h2>Which option should you use?</h2><table><tr><th>Option</th><th>What it is</th><th>Account needed</th><th>Best for</th></tr>"
-    + "<tr><td><a href=\"http://websdr.ewi.utwente.nl:8901/\" target=\"_blank\" rel=\"noopener\">Twente WebSDR</a></td><td>A wideband receiver run by the University of Twente in the Netherlands, tuned in the browser</td><td>No</td><td>A quick start with no setup</td></tr>"
-    + "<tr><td><a href=\"http://rx.linkfanel.net/\" target=\"_blank\" rel=\"noopener\">KiwiSDR network</a></td><td>Many receivers hosted by volunteers around the world</td><td>No</td><td>Choosing a receiver near a transmitter or target area</td></tr>"
-    + "<tr><td><a href=\"https://www.receiverbook.de/\" target=\"_blank\" rel=\"noopener\">Receiverbook</a></td><td>A directory of public SDR receivers of several types</td><td>No</td><td>Finding any receiver by location</td></tr>"
-    + "<tr><td>Station live streams</td><td>A broadcaster's own audio stream over the internet (not a shortwave signal)</td><td>Usually no</td><td>Hearing a station's programs without shortwave reception at all</td></tr></table>"
-    + "<h2>Convert UTC to your local time</h2><p>Add or subtract your offset from the UTC time in the schedule. Example: a broadcast at 01:00 UTC is 9:00 p.m. in US Eastern daylight time (UTC−4) and 6:00 p.m. in Arizona (UTC−7, no daylight saving).</p>"
-    + "<table><tr><th>Region</th><th>Standard time</th><th>Daylight time</th></tr>"
-    + "<tr><td>US Eastern</td><td>UTC−5</td><td>UTC−4</td></tr><tr><td>US Central</td><td>UTC−6</td><td>UTC−5</td></tr>"
-    + "<tr><td>US Mountain (Arizona stays on standard time)</td><td>UTC−7</td><td>UTC−6</td></tr><tr><td>US Pacific</td><td>UTC−8</td><td>UTC−7</td></tr>"
-    + "<tr><td>United Kingdom</td><td>UTC+0</td><td>UTC+1</td></tr><tr><td>Central Europe</td><td>UTC+1</td><td>UTC+2</td></tr>"
-    + "<tr><td>Japan</td><td>UTC+9</td><td>no daylight saving</td></tr><tr><td>Australia (east coast)</td><td>UTC+10</td><td>UTC+11</td></tr></table>"
-    + "<p>US clocks go back on the first Sunday in November, and the UK and Europe on the last Sunday in October. Shortwave seasons change at the same time, which is why schedules shift in late October.</p>"
-    + "<h2>Troubleshooting</h2><ul style=\"margin:0 0 1rem 1.3rem\"><li>No sound: click the page once, check the mode is AM and the volume is up.</li><li>Only noise: the station may not be on the air yet, or the signal may be weak at that receiver. Check the UTC time and try another receiver.</li><li>Wrong station: confirm the frequency is typed in kHz, not MHz (9,400 kHz is 9.4 MHz).</li><li>Receiver full: busy receivers limit listeners, so pick another from the same list.</li></ul>"
-    + (function () { var f = topFreqTags(12); return f ? "<h2>Popular frequencies to try</h2><div class=\"tags\">" + f + "</div>" : ""; })()
-    + seoFaqHtml(HT_FAQ) + seoFaqLd(HT_FAQ)
-    + "<p><a class=\"cta\" href=\"/listen-online/\">Open the live listening page</a> <a class=\"cta o\" href=\"/best-shortwave-radios-for-beginners/\">Want your own radio? Best beginner radios</a></p>"
-    + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/listen-online/\">Listen Online</a><a href=\"/stations/\">All Stations</a><a href=\"/frequency/\">All Frequencies</a><a href=\"/bands/\">Shortwave Bands</a><a href=\"/band-scans/\">Band Scans</a><a href=\"/numbers-stations-explained/\">Numbers Stations</a></div>";
-  write("how-to-listen-to-shortwave-radio-online/index.html", shell({
-    title: "How to Listen to Shortwave Radio Online (Free, No Radio) | ShortwaveHQ",
-    desc: "How to listen to shortwave radio online for free: use a WebSDR or KiwiSDR in your browser, pick a station, convert UTC and tune AM. No radio needed.",
-    canonical: "/how-to-listen-to-shortwave-radio-online/", kicker: "Guide · Listen Online · No Radio Needed",
-    h1: "How to Listen to Shortwave Radio <span style=\"color:#c0392b\">Online</span>", bodyHtml: body,
-    breadcrumbs: [["Home", "/"], ["Listen Online", "/listen-online/"], ["How to Listen Online", "/how-to-listen-to-shortwave-radio-online/"]]
-  }));
-  urls.push("/how-to-listen-to-shortwave-radio-online/");
-  console.log("Generated /how-to-listen-to-shortwave-radio-online/");
-})();
 
 // ── 7b. Tonight's Listening Guide (static, rebuilt daily) ───────────
 // Uses the exact same engine as the interactive SPA page: the code
@@ -1558,6 +1515,7 @@ var LO_FAQ = [
 ];
 var loBody = "<p class=\"lede\"><strong>Yes, you can listen to shortwave radio online free.</strong> Tap <strong>Listen now</strong> to open a real shortwave receiver in your browser, already tuned to a station that should be on the air. No radio, app or account needed.</p>"
   + LO.tuner
+  + fbInvite("What did you hear?", "Tell us in the HQ Shortwave Radio Listeners group. It is also a good place to ask when you can't work out what a station is.")
   + "<h2>No sound? Try these</h2><ul style=\"line-height:1.7\"><li><strong>Look for an \u201cAudio start\u201d button</strong> on the receiver page and tap it. Browsers often block sound until you do.</li><li><strong>Only hiss?</strong> The station may be too weak at the receiver right now. Tap \u201cTry another\u201d or switch receivers.</li><li><strong>A \u201cnot secure\u201d note is normal.</strong> These volunteer and university receivers use plain http. You never need to sign in or enter anything personal.</li><li><strong>On a phone,</strong> turn off silent mode. If the controls are hard to use, a computer works better.</li></ul>"
   + "<h2>What to hear online through the day</h2><p>A good bet for each receiver at eight points in the day, from the " + SEASON.label + " schedule. Times are UTC.</p>" + LO.day
   + "<h2>Free online shortwave receivers (WebSDR and KiwiSDR)</h2><p>A WebSDR is a real shortwave receiver connected to the internet that many people can tune at once, each hearing their own frequency. If one is slow or offline, try another.</p><ul style=\"line-height:1.7\"><li><a href=\"http://websdr.ewi.utwente.nl:8901/\" target=\"_blank\" rel=\"noopener\">University of Twente WebSDR</a>, Netherlands: one receiver for the whole shortwave range, and the easiest start.</li><li><a href=\"https://www.sdrutah.org/\" target=\"_blank\" rel=\"noopener\">Northern Utah WebSDR</a>, USA: covers the main shortwave broadcast bands from 90 to 19 meters.</li><li><a href=\"http://na5b.com:8901/\" target=\"_blank\" rel=\"noopener\">NA5B WebSDR</a>, near Washington, DC: useful for stations heard on the US East Coast.</li><li><a href=\"http://rx.linkfanel.net/\" target=\"_blank\" rel=\"noopener\">KiwiSDR map</a>: many volunteer-run receivers around the world. Each takes only a few listeners at a time.</li><li><a href=\"https://www.receiverbook.de/\" target=\"_blank\" rel=\"noopener\">Receiverbook</a>: a directory of online receivers of every type.</li></ul><p>New to this? Read <a href=\"/how-to-listen-to-shortwave-radio-online/\">how to listen to shortwave radio online, step by step</a>.</p>"
@@ -1581,6 +1539,56 @@ write("listen-online/index.html", shell({
   breadcrumbs: [["Home", "/"], ["Listen Online", "/listen-online/"]]
 }).replace("<div class=\"kick\"></div>\n", ""));
 urls.push("/listen-online/");
+
+// ── How to listen to shortwave radio online (/how-to-listen-to-shortwave-radio-online/) ──
+// Targets the "how to listen to shortwave radio online / on the internet /
+// streaming" query cluster. Complements /listen-online/ (the tool page).
+(function () {
+  var HT_FAQ = [
+    ["How do I listen to shortwave radio online?", "Open a free web-based receiver (a WebSDR or KiwiSDR), type in a frequency from the schedule, set the mode to AM and press play. The receiver is a real shortwave radio connected to the internet, so you hear what is actually on the air. Remember that schedules use UTC."],
+    ["Can I listen to shortwave radio on the internet for free?", "Yes. WebSDR and KiwiSDR receivers are free to use in a normal browser with no account and no software to install. Some receivers limit the number of simultaneous listeners, so if one is full, pick another."],
+    ["What is shortwave radio streaming?", "There are two different things. A station's own internet stream carries its audio over the web and does not need shortwave at all. A WebSDR or KiwiSDR streams the real shortwave signal received at a distant antenna, which is how you can check what a transmitter is really putting on the air."],
+    ["Can I listen to shortwave on my phone?", "Yes. WebSDR and KiwiSDR pages open in a phone browser, though the tuning controls are smaller than on a computer. Use headphones and tap the page once so the browser allows audio to start."],
+    ["What do I need to listen to shortwave radio online?", "Only a browser, an internet connection and the frequency and UTC time of a broadcast. A schedule such as the one on this site tells you which frequency to tune and when."]
+  ];
+  var body = "<p class=\"lede\"><strong>Short answer:</strong> open a free WebSDR or KiwiSDR receiver in your browser, type a frequency from our schedule, choose <strong>AM</strong> and press play. You are listening to a real shortwave receiver somewhere in the world, with no radio of your own.</p>"
+    + "<p>Want to skip the setup? Tap <strong>Listen now</strong> and the receiver opens already tuned.</p>"
+    + LO.tuner.replace("Shortwave Radio Stations On Air Right Now", "Shortwave Stations On Air Right Now")
+    + fbInvite("What did you hear?", "Tell us in the HQ Shortwave Radio Listeners group. It is also a good place to ask when you can't work out what a station is.")
+    + "<h2>How to tune a receiver yourself, step by step</h2><ol style=\"margin:0 0 1rem 1.3rem\">"
+    + "<li style=\"margin-bottom:.5rem\"><strong>Pick a broadcast.</strong> Use the list above, the <a href=\"/stations/\">stations list</a> or the <a href=\"/tonight/\">Tonight guide</a> for a station that is on the air now and note its frequency in kHz.</li>"
+    + "<li style=\"margin-bottom:.5rem\"><strong>Open a receiver.</strong> <a href=\"http://websdr.ewi.utwente.nl:8901/\" target=\"_blank\" rel=\"noopener\">Twente WebSDR</a>, the <a href=\"http://rx.linkfanel.net/\" target=\"_blank\" rel=\"noopener\">KiwiSDR network</a> and <a href=\"https://www.receiverbook.de/\" target=\"_blank\" rel=\"noopener\">Receiverbook</a> are free and need no account.</li>"
+    + "<li style=\"margin-bottom:.5rem\"><strong>Enter the frequency and set the mode to AM.</strong> Most international broadcasts are AM. Use USB or LSB only for amateur radio and some utility signals.</li>"
+    + "<li style=\"margin-bottom:.5rem\"><strong>Start the audio.</strong> Browsers block sound until you click, so tap the page or the speaker or start button once. If the receiver is full, try another.</li>"
+    + "<li style=\"margin-bottom:.5rem\"><strong>Pick a receiver that suits the signal.</strong> Receivers near the transmitter or in the station's target area usually hear it best. A weak or noisy signal often sounds much better on a different receiver.</li>"
+    + "<li><strong>Convert UTC.</strong> Shortwave schedules use UTC. See the conversion table below, and tune a few minutes before the start time.</li></ol>"
+    + "<h2>Which option should you use?</h2><table><tr><th>Option</th><th>What it is</th><th>Account needed</th><th>Best for</th></tr>"
+    + "<tr><td><a href=\"http://websdr.ewi.utwente.nl:8901/\" target=\"_blank\" rel=\"noopener\">Twente WebSDR</a></td><td>A wideband receiver run by the University of Twente in the Netherlands, tuned in the browser</td><td>No</td><td>A quick start with no setup</td></tr>"
+    + "<tr><td><a href=\"http://rx.linkfanel.net/\" target=\"_blank\" rel=\"noopener\">KiwiSDR network</a></td><td>Many receivers hosted by volunteers around the world</td><td>No</td><td>Choosing a receiver near a transmitter or target area</td></tr>"
+    + "<tr><td><a href=\"https://www.receiverbook.de/\" target=\"_blank\" rel=\"noopener\">Receiverbook</a></td><td>A directory of public SDR receivers of several types</td><td>No</td><td>Finding any receiver by location</td></tr>"
+    + "<tr><td>Station live streams</td><td>A broadcaster's own audio stream over the internet (not a shortwave signal)</td><td>Usually no</td><td>Hearing a station's programs without shortwave reception at all</td></tr></table>"
+    + "<h2>Convert UTC to your local time</h2><p>Add or subtract your offset from the UTC time in the schedule. Example: a broadcast at 01:00 UTC is 8:00 p.m. the evening before in US Eastern standard time (UTC−5), or 9:00 p.m. in daylight time (UTC−4). In Arizona it is 6:00 p.m. all year (UTC−7, no daylight saving).</p>"
+    + "<table><tr><th>Region</th><th>Standard time</th><th>Daylight time</th></tr>"
+    + "<tr><td>US Eastern</td><td>UTC−5</td><td>UTC−4</td></tr><tr><td>US Central</td><td>UTC−6</td><td>UTC−5</td></tr>"
+    + "<tr><td>US Mountain (Arizona stays on standard time)</td><td>UTC−7</td><td>UTC−6</td></tr><tr><td>US Pacific</td><td>UTC−8</td><td>UTC−7</td></tr>"
+    + "<tr><td>United Kingdom</td><td>UTC+0</td><td>UTC+1</td></tr><tr><td>Central Europe</td><td>UTC+1</td><td>UTC+2</td></tr>"
+    + "<tr><td>Japan</td><td>UTC+9</td><td>no daylight saving</td></tr><tr><td>Australia (east coast)</td><td>UTC+10</td><td>UTC+11</td></tr></table>"
+    + "<p>US clocks change on the second Sunday in March and the first Sunday in November. The UK and Europe change on the last Sundays in March and October. Shortwave seasons change on those same European dates, which is why schedules shift in late March and late October.</p>"
+    + "<h2>Troubleshooting</h2><ul style=\"margin:0 0 1rem 1.3rem\"><li>No sound: click the page once, check the mode is AM and the volume is up.</li><li>Only noise: the station may not be on the air yet, or the signal may be weak at that receiver. Check the UTC time and try another receiver.</li><li>Wrong station: confirm the frequency is typed in kHz, not MHz (9,400 kHz is 9.4 MHz).</li><li>Receiver full: busy receivers limit listeners, so pick another from the same list.</li></ul>"
+    + (function () { var f = topFreqTags(12); return f ? "<h2>Popular frequencies to try</h2><div class=\"tags\">" + f + "</div>" : ""; })()
+    + seoFaqHtml(HT_FAQ) + seoFaqLd(HT_FAQ)
+    + "<p><a class=\"cta\" href=\"/listen-online/\">Open the live listening page</a> <a class=\"cta o\" href=\"/best-shortwave-radios-for-beginners/\">Want your own radio? Best beginner radios</a></p>"
+    + "<h2>Browse More</h2><div class=\"tags\"><a href=\"/listen-online/\">Listen Online</a><a href=\"/stations/\">All Stations</a><a href=\"/frequency/\">All Frequencies</a><a href=\"/bands/\">Shortwave Bands</a><a href=\"/band-scans/\">Band Scans</a><a href=\"/numbers-stations-explained/\">Numbers Stations</a></div>";
+  write("how-to-listen-to-shortwave-radio-online/index.html", shell({
+    title: "How to Listen to Shortwave Radio Online (Free, No Radio) | ShortwaveHQ",
+    desc: "How to listen to shortwave radio online for free: use a WebSDR or KiwiSDR in your browser, pick a station, convert UTC and tune AM. No radio needed.",
+    canonical: "/how-to-listen-to-shortwave-radio-online/", kicker: "Guide · Listen Online · No Radio Needed",
+    h1: "How to Listen to Shortwave Radio <span style=\"color:#c0392b\">Online</span>", bodyHtml: body,
+    breadcrumbs: [["Home", "/"], ["Listen Online", "/listen-online/"], ["How to Listen Online", "/how-to-listen-to-shortwave-radio-online/"]]
+  }));
+  urls.push("/how-to-listen-to-shortwave-radio-online/");
+  console.log("Generated /how-to-listen-to-shortwave-radio-online/");
+})();
 
 // ── 7b2. Country listening pages (/uk/, /australia/, /canada/, /india/) ──
 // English pages for the countries that send the most search impressions
@@ -2125,7 +2133,7 @@ urls.push("/site-tour/");
     + "<h2>Once it arrives</h2><p>New to the hobby? Our <a href=\"/shortwave-listening-guide/\">shortwave listening guide for beginners</a> walks you through your first night. Open the <a href=\"/\">live search</a> to see what's on the air right now, and check <a href=\"/tonight/\">Tonight</a> for the strongest stations to try first. No radio yet? You can <a href=\"/listen-online/\">listen to shortwave online free</a> in the meantime.</p>"
     + "<p style=\"font-size:.78rem;opacity:.75\">Amazon links are affiliate links: ShortwaveHQ earns from qualifying purchases at no extra cost to you. We don't list prices because they change daily; the buttons show today's price.</p>";
   var bf = [
-    ["What is the best shortwave radio for beginners?", "For most people, the " + first + ". It covers the whole shortwave range, has SSB and synchronous AM, and is small enough to carry. The XHDATA D-808 is a cheaper option with SSB, and the XHDATA D-219 is the simplest low-cost radio."],
+    ["What is the best shortwave radio for beginners?", "For most people, the " + first + ". It covers the whole shortwave range, has SSB and synchronous AM, and is small enough to carry. The XHDATA D-808 is another good-value option with SSB, and the XHDATA D-219 is the simplest low-cost radio."],
     ["Do I need SSB on my first shortwave radio?", "Not to hear international broadcasters like BBC World Service or Radio Romania. You need SSB to hear ham radio, aviation and maritime voice traffic, which many listeners end up enjoying, so it's worth having if your budget allows."],
     ["Do I need an antenna for a shortwave radio?", "Every portable has a built-in telescopic antenna that works for strong stations. Clipping a few meters of wire to it, or plugging wire into an external antenna jack, is the cheapest upgrade and often improves reception a lot."],
     ["What is a good shortwave radio for emergencies?", "A radio with several power sources and weather alerts. The Kaito KA500 has a hand crank and solar panel; the C.Crane CC Skywave SSB 2 runs for days on two AA cells and has NOAA weather alerts."],
@@ -2238,7 +2246,7 @@ buildGuide({
   faq: [
     ["What is the best SSB shortwave radio?", "For most people, the Tecsun PL-330: SSB in 10 Hz steps and synchronous AM in a pocket-size radio. The Tecsun PL-990x is the step-up home portable, the XHDATA D-808 is the budget pick, and the C.Crane CC Skywave SSB 2 is best for travel on AA batteries."],
     ["Do I need SSB on a shortwave radio?", "Not for international broadcasters, which use AM. You need SSB to hear ham radio, aviation weather, maritime and other utility voice traffic."],
-    ["What is the cheapest shortwave radio with SSB?", "Among the radios in our database, the XHDATA D-808 is the budget SSB pick. Prices change often, so check the current price before you buy."],
+    ["What is the cheapest shortwave radio with SSB?", "Among the radios in our database, the XHDATA D-808 and Tecsun PL-330 are two good budget portables with SSB. Prices change often, so check both before you buy."],
     ["Is synchronous AM the same as SSB?", "No. SSB is a separate mode for receiving sideband voice signals. Synchronous AM is a way of receiving normal AM broadcasts that reduces fading distortion. The Tecsun PL-330 and PL-990x have both."]
   ]
 });
@@ -3359,6 +3367,7 @@ if (AMDB) (function () {
     + h2("2. Stations to try tonight", "tonight") + "<p>English broadcasts aimed at North America in the evening, from the current " + esc(SEASON.label) + " schedule. Times are when each broadcast starts, shown in UTC and in Eastern / Pacific time. Reception depends on conditions, so try several.</p>"
     + "<div style=\"overflow-x:auto\"><table><thead><tr><th>Station</th><th>Frequency</th><th>Starts</th></tr></thead><tbody>" + rows.join("") + "</tbody></table></div>"
     + "<p style=\"font-size:.9rem\">See everything on the air right now with the <a href=\"/?page=now\">live tracker</a>, or tonight's full list on the <a href=\"/tonight/\">tonight page</a>. For a plan in your own time zone, open your <a href=\"/listening-guides/\">regional listening guide</a>.</p>"
+    + fbInvite("Stuck, or just heard your first station?", "Tell us in the HQ Shortwave Radio Listeners group. Say which radio you have and what you hear, and other listeners can help.")
     + h2("3. Where to tune, and when") + "<ul style=\"line-height:1.75\">"
     + "<li><strong>After dark:</strong> the 49 m band (5900 to 6200 kHz), 41 m (7200 to 7450 kHz) and 31 m (9400 to 9900 kHz). This is where most beginners hear their first stations.</li>"
     + "<li><strong>Daytime:</strong> the higher bands, 25 m (11600 to 12100 kHz), 19 m (15100 to 15800 kHz) and 16 m (17480 to 17900 kHz).</li>"
