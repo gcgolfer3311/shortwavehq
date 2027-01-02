@@ -345,6 +345,8 @@ for (var s = 0; s < stationNames.length; s++) {
 }
 // Stations with a Japanese-language service get a Japanese page at
 // /ja/stations/<slug>/ (min 2 Japanese broadcasts, so no thin pages).
+// Review tables wrap on phones instead of being cut off at the right edge.
+var RV_CSS = "<style>table td,table th{white-space:normal!important;overflow-wrap:break-word}table{table-layout:auto}table td:first-child{min-width:104px}</style>";
 var JA_REV_SLUGS = ["zhiwhis-zws-a330", "choyong-lc100"]; // Japanese twins at /ja/reviews/<slug>/
 var JA_ST = {};
 (function () {
@@ -634,7 +636,7 @@ if (revStart >= 0) {
           var cUrl = SITE + "/reviews/" + cslug + "/";
           var cSpecs = rev.specs && rev.specs.length ? "<h2>Specifications (from the manufacturer)</h2><div style=\"background:#fff;border:1px solid #c8c0b0;border-radius:4px;margin:.6rem 0 1rem\">" + rev.specs.map(function (sp, ix) { return "<div style=\"padding:8px 12px;font-size:.86rem;overflow-wrap:anywhere" + (ix ? ";border-top:1px solid #e2dbd0" : "") + "\"><strong>" + esc(sp[0]) + ":</strong> " + esc(sp[1]) + "</div>"; }).join("") + "</div>" : "";
           var cPlan = rev.plan && rev.plan.length ? "<h2>What I'm testing</h2><ul style=\"padding-left:1.3rem;margin-bottom:1rem\">" + rev.plan.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" : "";
-          var cBuyHtml = cBuy ? "<div style=\"margin:.9rem 0;padding:1rem 1.1rem;background:linear-gradient(135deg,#fff3e0,#fffaf3);border:2px solid #FF9900;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap\"><div><div style=\"font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:800\">" + esc((/amazon\./.test(cBuy) ? "" : rev.price) || "See today\u2019s price") + "</div><div style=\"font-size:.74rem;color:#6b5f52\">Pre-order directly from Elecevolve.</div></div><a href=\"" + esc(cBuy) + "\" rel=\"nofollow sponsored noopener\" target=\"_blank\" style=\"text-decoration:none;background:#FF9900;color:#0a0b0e;font-family:'IBM Plex Mono',monospace;font-size:.75rem;font-weight:800;padding:13px 20px;border-radius:6px\">" + esc(rev.buyLabel || "Check price") + " \u2192</a></div>" : "";
+          var cBuyHtml = cBuy ? "<div style=\"margin:.9rem 0;padding:1rem 1.1rem;background:#1c1a14;border:2px solid #FF9900;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap\"><div><div style=\"font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:800\">" + esc((/amazon\./.test(cBuy) ? "" : rev.price) || "See today\u2019s price") + "</div><div style=\"font-size:.74rem;color:#6b5f52\">Pre-order directly from Elecevolve.</div></div><a href=\"" + esc(cBuy) + "\" rel=\"nofollow sponsored noopener\" target=\"_blank\" style=\"text-decoration:none;background:#FF9900;color:#0a0b0e;font-family:'IBM Plex Mono',monospace;font-size:.75rem;font-weight:800;padding:13px 20px;border-radius:6px\">" + esc(rev.buyLabel || "Check price") + " \u2192</a></div>" : "";
           var cFaq = [
             ["When will the " + rev.n + " review be published?", "The hands-on review is in progress. It will be published on this page, at this same address, with band scans, logged stations and a full verdict."],
             ["How much does the " + rev.n + " cost?", (rev.price || "See the manufacturer's page") + ", according to the manufacturer's store."]
@@ -700,11 +702,11 @@ if (revStart >= 0) {
       var ratingVal = parseFloat(ratingMatch[1]); var full = Math.max(0, Math.min(5, Math.round(ratingVal * 5 / +ratingBest)));
       ratingHtml = "<div style=\"display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:.4rem 0 .7rem\"><span style=\"color:#FF9900;font-size:1.1rem;letter-spacing:1px\">" + "\u2605".repeat(full) + "\u2606".repeat(5 - full) + "</span><span style=\"font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:#6b5f52\">" + ratingVal.toFixed(1) + "/" + ratingBest + "</span><span style=\"font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.04em;color:#2f6b3f;border:1px solid #bfe0c8;background:#eaf7ee;padding:3px 9px;border-radius:20px;white-space:nowrap\">\u2713 Hands-On Tested \u2014 Not a Spec-Sheet Review</span></div>";
     }
-    var buyHtml = buyUrl ? "<div style=\"margin:.9rem 0;padding:1rem 1.1rem;background:linear-gradient(135deg,#fff3e0,#fffaf3);border:2px solid #FF9900;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap\">"
+    var buyHtml = buyUrl ? "<div style=\"margin:.9rem 0;padding:1rem 1.1rem;background:#1c1a14;border:2px solid #FF9900;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap\">"
       + "<div><div style=\"font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:800;color:#0a0b0e\">" + esc((/amazon\./.test(buyUrl) ? "" : rev.price) || "See today\u2019s price") + "</div><div style=\"font-family:'Libre Baskerville',serif;font-size:.74rem;color:#6b5f52;margin-top:2px;max-width:320px\">This is the exact unit we tested \u2014 no guessing which listing or variant to buy.</div></div>"
       + "<a href=\"" + esc(buyUrl) + "\" rel=\"nofollow sponsored noopener\" target=\"_blank\" style=\"text-decoration:none;background:#FF9900;color:#0a0b0e;font-family:'IBM Plex Mono',monospace;font-size:.75rem;font-weight:800;padding:13px 20px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 10px rgba(255,153,0,.3)\">\uD83D\uDED2 " + esc(buyLabel) + " \u2192</a></div>"
       + "<div style=\"margin:.5rem 0 1.1rem;padding:.8rem 1rem;background:#f5f0e8;border:1px dashed #c8c0b0;border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap\">"
-      + "<div><div style=\"font-family:'IBM Plex Mono',monospace;font-size:.56rem;letter-spacing:.06em;text-transform:uppercase;color:#9c8e81;margin-bottom:2px\">Complete Your Setup</div><div style=\"font-family:'Libre Baskerville',serif;font-size:.82rem;font-weight:700;color:#0a0b0e\">Longwire antenna kit</div><div style=\"font-family:'Libre Baskerville',serif;font-size:.72rem;color:#6b5f52;margin-top:1px\">A long wire usually brings in weaker stations than the built-in whip.</div></div>"
+      + "<div><div style=\"font-family:'Libre Baskerville',serif;font-size:.82rem;font-weight:700;color:#0a0b0e\">Longwire antenna kit</div><div style=\"font-family:'Libre Baskerville',serif;font-size:.72rem;color:#6b5f52;margin-top:1px\">A long wire usually brings in weaker stations than the built-in whip.</div></div>"
       + "<a href=\"https://www.amazon.com/s?tag=shortwave1877-20&k=shortwave+longwire+antenna+kit\" rel=\"nofollow sponsored noopener\" target=\"_blank\" style=\"text-decoration:none;background:none;border:1px solid #c8c0b0;color:#0a0b0e;font-family:'IBM Plex Mono',monospace;font-size:.64rem;font-weight:700;padding:8px 14px;border-radius:5px;white-space:nowrap\">View on Amazon \u2192</a></div>" : "";
     var imgHtml = rev.thumb ? "<img src=\"/" + esc(rev.thumb) + "\" alt=\"" + esc(rev.n) + "\" style=\"max-width:100%;border-radius:6px;margin-bottom:1rem\">" : "";
     var ytMatch = rev.youtube ? /(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/.exec(rev.youtube) : null;
@@ -725,6 +727,7 @@ if (revStart >= 0) {
     if (ratingMatch) ld.reviewRating = { "@type": "Rating", "ratingValue": ratingMatch[1], "bestRating": ratingBest, "worstRating": "1" };
     var isoDate = rev.date ? (function(d){var p=new Date(d);return isNaN(p)?"2026-01-01":p.toISOString().slice(0,10);})(rev.date) : "2026-01-01";
     if (rev.date) ld.datePublished = isoDate;
+    if (rev.updated) ld.dateModified = rev.updated;
     // Google flags a Product with no rating, review or offer as an invalid
     // product snippet, so a review with no score is marked up as a plain Thing.
     if (!ratingMatch) ld.itemReviewed["@type"] = "Thing";
@@ -734,7 +737,7 @@ if (revStart >= 0) {
     // FAQ schema: AI answer engines (ChatGPT, Perplexity, Google AI Overviews)
     // lift FAQPage Q&A pairs directly as citable answers. Built entirely from
     // fields already on the review object \u2014 no extra data entry needed.
-    var faqItems = [];
+    var faqItems = (rev.faq || []).map(function (f) { return { q: f[0], a: f[1] }; });
     if (rev.price && /\$\d/.test(rev.price) && !/amazon\./.test((rev.amazonUrl || "") + (rev.buyUrl || ""))) faqItems.push({ q: "How much does the " + rev.n + " cost?", a: "When we reviewed it, the " + rev.n + " sold for " + rev.price.replace(/^~/, "about ") + ". Prices change often, so check the current price before you buy." });
     if (rev.pros && rev.pros.length) faqItems.push({ q: "What are the main pros of the " + rev.n + "?", a: rev.pros.slice(0, 3).join(" ") });
     if (rev.cons && rev.cons.length) faqItems.push({ q: "What are the main cons of the " + rev.n + "?", a: rev.cons.slice(0, 3).join(" ") });
@@ -750,7 +753,7 @@ if (revStart >= 0) {
       + "<span style=\"color:#6b5f52\">Share this review:</span>"
       + "<a href=\"" + rUrl + "\" style=\"color:#0a0b0e;word-break:break-all\">" + rUrl.replace(/^https?:\/\//, "") + "</a>"
       + "<button type=\"button\" onclick=\"var u=this.dataset.u,t=this;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){t.textContent='Link copied \u2713';});}else{prompt('Copy this link:',u);}\" data-u=\"" + rUrl + "\" style=\"margin-left:auto;cursor:pointer;background:#c0392b;color:#fff;border:0;border-radius:4px;padding:6px 12px;font:inherit;font-weight:700\">Share / Copy link</button></div>";
-    var rBody = "<script type=\"application/ld+json\">" + JSON.stringify(ld) + "</script>"
+    var rBody = RV_CSS + "<script type=\"application/ld+json\">" + JSON.stringify(ld) + "</script>"
       + (vld ? "<script type=\"application/ld+json\">" + JSON.stringify(vld) + "</script>" : "")
       + (vld2 ? "<script type=\"application/ld+json\">" + JSON.stringify(vld2) + "</script>" : "")
       + (faqLd ? "<script type=\"application/ld+json\">" + JSON.stringify(faqLd) + "</script>" : "")
@@ -762,7 +765,10 @@ if (revStart >= 0) {
       + videoHtml2
       + ratingHtml
       + "<p class=\"lede\">" + esc(rev.d || "") + "</p>"
-      + buyHtml + specsHtml + prosHtml + consHtml + verdictHtml
+      + (rev.updateHtml || "")
+      + buyHtml
+      + (rev.showPhoto && videoHtml && imgHtml ? imgHtml.replace("max-width:100%", "display:block;width:100%;max-width:340px;height:auto;margin:0 auto") : "")
+      + specsHtml + (rev.extraHtml || "") + prosHtml + consHtml + verdictHtml
       + (rev.src ? "<p style=\"font-size:.78rem;color:#9c8e81\">" + esc(rev.src) + "</p>" : "")
       + faqHtml
       + "<h2>More Reviews</h2><p><a class=\"cta o\" href=\"/?page=reviews\">See all radio reviews \u2192</a></p>"
@@ -4322,10 +4328,10 @@ var JA_BUILT = false;
       "choyong-lc100": {
         name: "ChoYong LC100", rating: 7.7, ratingMax: 10, date: "2026-09-30", enUrl: "/reviews/choyong-lc100/",
         title: "ChoYong LC100 レビュー：短波・SSB・Wi-Fiインターネットラジオ",
-        desc: "ChoYong LC100（約349ドル）を実機テスト。短波・SSB、Wi-Fiインターネットラジオ、ラジオアーカイブ、音声検索を検証。長所・短所と評価（10点中7.7）。",
+        desc: "ChoYong LC100を実機テスト。ファームウェア2.0対応。短波・SSB、Wi-Fiインターネットラジオ、ラジオアーカイブ、音声検索を検証。長所・短所と評価（10点中7.7）。",
         kicker: "ラジオレビュー · スマートインターネットラジオ / 短波 / SSB",
         lede: "ChoYong LC100は、これまでレビューした中で最も機能が豊富なラジオです。Wi-Fi 6、セルラー／eSIM、AI音声検索に、短波・SSBまで1台で対応するインターネットラジオです。大きなタッチスクリーン、ラジオアーカイブ、そして試したポータブルラジオの中で最高の音質を備えています（レビュー：Michael Smith / KM7FMJ）。",
-        note: "",
+        note: "【2027年1月更新】ファームウェア2.0が公開され、インターネットラジオの曲名とアーティスト名を表示できるようになりました（局が情報を送信している場合）。以下の受信テストは2.0より前のファームウェアで行ったものです。",
         specs: [["ディスプレイ", "3.5インチ高解像度タッチスクリーン"], ["受信バンド", "FM、AM/MW、短波、SSB"], ["接続", "Wi-Fi 6（2.4GHz + 5GHz、WPA3）、4G/eSIM/SIMスロット、Bluetooth"], ["放送局", "40,000以上のインターネットラジオ局とポッドキャスト、ラジオアーカイブ再生"], ["AI機能", "音声検索、AIアシスタント"], ["電池", "交換可能な18650"], ["カラー", "ブラック、シルバー"]],
         pros: [
           "同価格帯のポータブルラジオでトップクラスの画面。大きく鮮明で操作しやすく、小さなモノクロ画面が多いポータブルラジオから大きく進化しています。",
@@ -4357,7 +4363,7 @@ var JA_BUILT = false;
           "結論：これまでテストした中で最高のオールラウンド・スマートラジオですが、最高の専用DXラジオではありません。その必要もなく、別の仕事をうまくこなしています。多様性、利便性、本当に良い音を1台に求める大半のリスナーには、10点中7.7の価値があります。ChoYongがファームウェアを更新するたびに、この評価を見直していきます。"
         ],
         faq: [
-          ["ChoYong LC100の価格はいくらですか？", "米国での価格は約349ドルです。購入時の価格は販売ページで確認してください。"],
+          ["ChoYong LC100の価格はいくらですか？", "SWLing Postによると、標準版は2026年10月の時点で約300ドルでした。DAB+版はこれより高価です。購入時の価格は販売ページで確認してください。"],
           ["LC100でインターネットラジオは聞けますか？", "はい。Wi-Fi 6に対応し、40,000以上のインターネットラジオ局とポッドキャストを聞けるほか、ラジオアーカイブの再生や音声検索にも対応しています。"],
           ["LC100の短波・AMの性能は？", "MW/FM/LWの感度はTecsun PL990Xと並べて語れるレベルですが、弱い局のAM DXでは専用DXラジオに及びません。普段聞きや多機能さを重視するラジオです。"],
           ["LC100にエアバンドはありますか？", "いいえ、エアバンドは搭載されていません。受信バンドはFM、AM/MW、短波、SSBです。"]
@@ -4381,7 +4387,8 @@ var JA_BUILT = false;
       var stars = Math.round(J.rating / J.ratingMax * 5);
       b += "<div style=\"display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:.4rem 0 .7rem\"><span style=\"color:#FF9900;font-size:1.1rem;letter-spacing:1px\">" + "★".repeat(stars) + "☆".repeat(5 - stars) + "</span><span style=\"font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:#6b5f52\">" + J.rating + "/" + J.ratingMax + "</span><span style=\"font-size:.7rem;color:#2f6b3f;border:1px solid #bfe0c8;background:#eaf7ee;padding:3px 9px;border-radius:20px\">✓ 実機テスト済み（スペック表だけのレビューではありません）</span></div>";
       b += "<p class=\"lede\">" + esc(J.lede) + "</p>";
-      if (J.note) b += "<p style=\"font-size:.85rem;color:#6b5f52\">" + esc(J.note) + "</p>";
+      b += RV_CSS;
+      if (J.note) b += "<p style=\"font-size:.95rem;color:#d5dde8;background:#10151d;border-left:4px solid #5bd67f;padding:.7rem .9rem\">" + esc(J.note) + "</p>";
       // Japanese readers buy on Amazon.co.jp (tag shortwave1877-22); the US link stays as a second option.
       b += "<p><a class=\"cta\" href=\"https://www.amazon.co.jp/s?k=" + encodeURIComponent(J.name) + "&amp;tag=shortwave1877-22\" rel=\"nofollow sponsored noopener\" target=\"_blank\">Amazon.co.jp で探す</a>"
         + (buyUrl ? " <a class=\"cta o\" href=\"" + esc(buyUrl) + "\" rel=\"nofollow sponsored noopener\" target=\"_blank\">米国Amazonで見る</a>" : "") + "</p>"
@@ -5275,10 +5282,10 @@ var ZH_BUILT = false, ES_BUILT = false, DE_BUILT = false, KO_BUILT = false, PT_B
       "choyong-lc100": {
         name: "ChoYong LC100", rating: 7.7, ratingMax: 10, date: "2026-09-30", enUrl: "/reviews/choyong-lc100/",
         title: "ChoYong LC100: reseña de radio por internet y onda corta",
-        desc: "Reseña de la ChoYong LC100 (349 dólares) probada: onda corta, SSB, radio por internet Wi-Fi, archivo de radio y búsqueda por voz. Pros, contras, nota 7,7/10.",
+        desc: "Reseña de la ChoYong LC100 probada, con firmware 2.0: onda corta, SSB, radio por internet Wi-Fi, archivo de radio y búsqueda por voz. Pros, contras, nota 7,7/10.",
         kicker: "Reseña de radio · Radio inteligente por internet / onda corta / SSB",
         lede: "La ChoYong LC100 es la radio con más funciones que he reseñado. Es una radio por internet con Wi-Fi 6, conexión móvil/eSIM y búsqueda por voz con IA que, además, trae onda corta y SSB. Tiene una pantalla táctil grande, archivo de radio y el mejor sonido de todas las portátiles que he probado (reseña de Michael Smith, KM7FMJ).",
-        note: "",
+        note: "Actualizado en enero de 2027: ya está disponible el firmware 2.0, que muestra el título de la canción y el artista en la radio por internet cuando la emisora envía esos datos. Las pruebas de recepción de abajo se hicieron con un firmware anterior a la 2.0.",
         specs: [["Pantalla", "Pantalla táctil de alta resolución de 3,5 pulgadas"], ["Bandas", "FM, AM/onda media, onda corta, SSB"], ["Conexión", "Wi-Fi 6 (2,4 GHz + 5 GHz, WPA3), 4G/eSIM/ranura SIM, Bluetooth"], ["Emisoras", "Más de 40 000 emisoras de radio por internet y pódcast, reproducción del archivo de radio"], ["IA", "Búsqueda por voz, asistente de IA"], ["Batería", "18650 reemplazable"], ["Colores", "Negro, plateado"]],
         pros: [
           "Una de las mejores pantallas en una radio portátil de este precio: grande, nítida y fácil de manejar, un gran salto frente a las pantallas pequeñas y monocromas de muchas portátiles.",
@@ -5310,7 +5317,7 @@ var ZH_BUILT = false, ES_BUILT = false, DE_BUILT = false, KO_BUILT = false, PT_B
           "En resumen: la mejor radio inteligente todoterreno que he probado, aunque no la mejor radio de DX específica. No lo necesita: hace bien otro trabajo. Para la mayoría de oyentes que quieren variedad, comodidad y un sonido realmente bueno en un solo equipo, merece un 7,7 sobre 10. Revisaré esta nota con cada actualización de firmware de ChoYong."
         ],
         faq: [
-          ["¿Cuánto cuesta la ChoYong LC100?", "En Estados Unidos cuesta unos 349 dólares. Consulta el precio actual en la página de venta."],
+          ["¿Cuánto cuesta la ChoYong LC100?", "Según SWLing Post, la versión estándar costaba unos 300 dólares en octubre de 2026. La versión con DAB+ cuesta más. Consulta el precio actual en la página de venta."],
           ["¿Se puede escuchar radio por internet con la LC100?", "Sí. Tiene Wi-Fi 6, reproduce más de 40 000 emisoras de radio por internet y pódcast, y admite el archivo de radio y la búsqueda por voz."],
           ["¿Cómo es la onda corta y la AM de la LC100?", "La sensibilidad en onda media, FM y onda larga está a la altura de la Tecsun PL990X, pero para el DX de AM con emisoras débiles se queda por detrás de una radio de DX específica. Está pensada para el uso diario y la versatilidad."],
           ["¿Tiene banda aérea la LC100?", "No. Las bandas son FM, AM/onda media, onda corta y SSB."]
@@ -5334,7 +5341,8 @@ var ZH_BUILT = false, ES_BUILT = false, DE_BUILT = false, KO_BUILT = false, PT_B
       var stars = Math.round(J.rating / J.ratingMax * 5);
       b += "<div style=\"display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:.4rem 0 .7rem\"><span style=\"color:#FF9900;font-size:1.1rem;letter-spacing:1px\">" + "★".repeat(stars) + "☆".repeat(5 - stars) + "</span><span style=\"font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:#6b5f52\">" + String(J.rating).replace(".", ",") + " / " + J.ratingMax + "</span></div>";
       b += "<p class=\"lede\">" + esc(J.lede) + "</p>";
-      if (J.note) b += "<p style=\"font-size:.85rem;color:#6b5f52\">" + esc(J.note) + "</p>";
+      b += RV_CSS;
+      if (J.note) b += "<p style=\"font-size:.95rem;color:#d5dde8;background:#10151d;border-left:4px solid #5bd67f;padding:.7rem .9rem\">" + esc(J.note) + "</p>";
       if (buyUrl) b += "<p><a class=\"cta\" href=\"" + esc(buyUrl) + "\" rel=\"nofollow sponsored noopener\" target=\"_blank\">Ver precio en Amazon EE. UU. (enlace de afiliado)</a></p>";
       b += "<h2>Especificaciones principales</h2><table><tbody>" + J.specs.map(function (sp) { return "<tr><td><strong>" + esc(sp[0]) + "</strong></td><td>" + esc(sp[1]) + "</td></tr>"; }).join("") + "</tbody></table>";
       b += "<h2>Lo bueno</h2>" + li(J.pros) + "<h2>Lo mejorable</h2>" + li(J.cons);
