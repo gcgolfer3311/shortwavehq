@@ -703,7 +703,7 @@ if (revStart >= 0) {
       ratingHtml = "<div style=\"display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:.4rem 0 .7rem\"><span style=\"color:#FF9900;font-size:1.1rem;letter-spacing:1px\">" + "\u2605".repeat(full) + "\u2606".repeat(5 - full) + "</span><span style=\"font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:#6b5f52\">" + ratingVal.toFixed(1) + "/" + ratingBest + "</span><span style=\"font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.04em;color:#2f6b3f;border:1px solid #bfe0c8;background:#eaf7ee;padding:3px 9px;border-radius:20px;white-space:nowrap\">\u2713 Hands-On Tested \u2014 Not a Spec-Sheet Review</span></div>";
     }
     var buyHtml = buyUrl ? "<div style=\"margin:.9rem 0;padding:1rem 1.1rem;background:#1c1a14;border:2px solid #FF9900;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap\">"
-      + "<div><div style=\"font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:800;color:#0a0b0e\">" + esc((/amazon\./.test(buyUrl) ? "" : rev.price) || "See today\u2019s price") + "</div><div style=\"font-family:'Libre Baskerville',serif;font-size:.74rem;color:#6b5f52;margin-top:2px;max-width:320px\">This is the exact unit we tested \u2014 no guessing which listing or variant to buy.</div></div>"
+      + "<div><div style=\"font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:800;color:#0a0b0e\">" + esc((/amazon\./.test(buyUrl) ? "" : rev.price) || "See today\u2019s price") + "</div><div style=\"font-family:'Libre Baskerville',serif;font-size:.74rem;color:#6b5f52;margin-top:2px;max-width:320px\">" + esc(rev.buyNote || "This is the exact unit we tested \u2014 no guessing which listing or variant to buy.") + "</div></div>"
       + "<a href=\"" + esc(buyUrl) + "\" rel=\"nofollow sponsored noopener\" target=\"_blank\" style=\"text-decoration:none;background:#FF9900;color:#0a0b0e;font-family:'IBM Plex Mono',monospace;font-size:.75rem;font-weight:800;padding:13px 20px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 10px rgba(255,153,0,.3)\">\uD83D\uDED2 " + esc(buyLabel) + " \u2192</a></div>"
       + "<div style=\"margin:.5rem 0 1.1rem;padding:.8rem 1rem;background:#f5f0e8;border:1px dashed #c8c0b0;border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap\">"
       + "<div><div style=\"font-family:'Libre Baskerville',serif;font-size:.82rem;font-weight:700;color:#0a0b0e\">Longwire antenna kit</div><div style=\"font-family:'Libre Baskerville',serif;font-size:.72rem;color:#6b5f52;margin-top:1px\">A long wire usually brings in weaker stations than the built-in whip.</div></div>"
@@ -760,7 +760,7 @@ if (revStart >= 0) {
       + shareHtml
       + (JA_REV_SLUGS.indexOf(rslug) >= 0 ? "<p lang=\"ja\" style=\"font-size:.85rem;margin:0 0 1rem\"><a href=\"/ja/reviews/" + rslug + "/\">\u65e5\u672c\u8a9e\u7248\u30ec\u30d3\u30e5\u30fc\u306f\u3053\u3061\u3089 \u2192</a></p>" : "")
       + (JA_REV_SLUGS.indexOf(rslug) >= 0 ? "<p lang=\"es\" style=\"font-size:.85rem;margin:0 0 1rem\"><a href=\"/es/reviews/" + rslug + "/\">Leer esta rese\u00f1a en espa\u00f1ol \u2192</a></p>" : "")
-      + (buyUrl ? "<div style=\"display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin:0 0 1rem;padding:.7rem .9rem;background:#181c22;border:1px solid #3a4252;border-left:4px solid #FF9900;border-radius:6px\"><div style=\"font-size:.86rem\"><strong>" + esc(rev.n) + "</strong>" + (ratingMatch ? " \u00b7 our rating " + esc(ratingMatch[1]) + "/" + ratingBest : "") + "<br><span style=\"font-size:.74rem;color:#b4c0d0\">The exact unit we tested</span></div><a class=\"cta amz\" style=\"margin:0\" href=\"" + esc(buyUrl) + "\" rel=\"nofollow sponsored noopener\" target=\"_blank\">" + esc(buyLabel) + " \u2192</a></div>" : "")
+      + (buyUrl ? "<div style=\"display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin:0 0 1rem;padding:.7rem .9rem;background:#181c22;border:1px solid #3a4252;border-left:4px solid #FF9900;border-radius:6px\"><div style=\"font-size:.86rem\"><strong>" + esc(rev.n) + "</strong>" + (ratingMatch ? " \u00b7 our rating " + esc(ratingMatch[1]) + "/" + ratingBest : "") + "<br><span style=\"font-size:.74rem;color:#b4c0d0\">" + (rev.buyNote ? "Hands-on tested" : "The exact unit we tested") + "</span></div><a class=\"cta amz\" style=\"margin:0\" href=\"" + esc(buyUrl) + "\" rel=\"nofollow sponsored noopener\" target=\"_blank\">" + esc(buyLabel) + " \u2192</a></div>" : "")
       + (videoHtml || imgHtml)
       + videoHtml2
       + ratingHtml
@@ -768,7 +768,7 @@ if (revStart >= 0) {
       + (rev.updateHtml || "")
       + buyHtml
       + (rev.showPhoto && videoHtml && imgHtml ? imgHtml.replace("max-width:100%", "display:block;width:100%;max-width:340px;height:auto;margin:0 auto") : "")
-      + specsHtml + (rev.extraHtml || "") + prosHtml + consHtml + verdictHtml
+      + (rev.extraHtml ? prosHtml + consHtml + rev.extraHtml + verdictHtml + specsHtml : specsHtml + prosHtml + consHtml + verdictHtml)
       + (rev.src ? "<p style=\"font-size:.78rem;color:#9c8e81\">" + esc(rev.src) + "</p>" : "")
       + faqHtml
       + "<h2>More Reviews</h2><p><a class=\"cta o\" href=\"/?page=reviews\">See all radio reviews \u2192</a></p>"
@@ -4330,9 +4330,9 @@ var JA_BUILT = false;
         title: "ChoYong LC100 レビュー：短波・SSB・Wi-Fiインターネットラジオ",
         desc: "ChoYong LC100を実機テスト。ファームウェア2.0対応。短波・SSB、Wi-Fiインターネットラジオ、ラジオアーカイブ、音声検索を検証。長所・短所と評価（10点中7.7）。",
         kicker: "ラジオレビュー · スマートインターネットラジオ / 短波 / SSB",
-        lede: "ChoYong LC100は、これまでレビューした中で最も機能が豊富なラジオです。Wi-Fi 6、セルラー／eSIM、AI音声検索に、短波・SSBまで1台で対応するインターネットラジオです。大きなタッチスクリーン、ラジオアーカイブ、そして試したポータブルラジオの中で最高の音質を備えています（レビュー：Michael Smith / KM7FMJ）。",
+        lede: "ChoYong LC100は、これまでレビューした中で最も機能が豊富なラジオです。Wi-Fi 6、セルラー／eSIM、AI音声検索に、短波・SSBまで1台で対応するインターネットラジオです。大きなカラー画面、ラジオアーカイブ、そして試したポータブルラジオの中で最高の音質を備えています（レビュー：Michael Smith / KM7FMJ）。",
         note: "【2027年1月更新】ファームウェア2.0が公開され、インターネットラジオの曲名とアーティスト名を表示できるようになりました（局が情報を送信している場合）。以下の受信テストは2.0より前のファームウェアで行ったものです。",
-        specs: [["ディスプレイ", "3.5インチ高解像度タッチスクリーン"], ["受信バンド", "FM、AM/MW、短波、SSB"], ["接続", "Wi-Fi 6（2.4GHz + 5GHz、WPA3）、4G/eSIM/SIMスロット、Bluetooth"], ["放送局", "40,000以上のインターネットラジオ局とポッドキャスト、ラジオアーカイブ再生"], ["AI機能", "音声検索、AIアシスタント"], ["電池", "交換可能な18650"], ["カラー", "ブラック、シルバー"]],
+        specs: [["ディスプレイ", "3.5インチ高解像度カラー画面"], ["受信バンド", "FM、AM/MW、短波、SSB"], ["接続", "Wi-Fi 6（2.4GHz + 5GHz、WPA3）、4G/eSIM/SIMスロット、Bluetooth"], ["放送局", "40,000以上のインターネットラジオ局とポッドキャスト、ラジオアーカイブ再生"], ["AI機能", "音声検索、AIアシスタント"], ["電池", "交換可能な18650"], ["カラー", "ブラック、シルバー"]],
         pros: [
           "同価格帯のポータブルラジオでトップクラスの画面。大きく鮮明で操作しやすく、小さなモノクロ画面が多いポータブルラジオから大きく進化しています。",
           "インターネットラジオの完成度が高い。Wi-Fiで40,000以上の局をストリーミングでき、短波専用ラジオにはできない聞き方が可能です。Wi-Fi 6（2.4/5GHz）で屋内外とも快適に再生できます。",
@@ -5284,9 +5284,9 @@ var ZH_BUILT = false, ES_BUILT = false, DE_BUILT = false, KO_BUILT = false, PT_B
         title: "ChoYong LC100: reseña de radio por internet y onda corta",
         desc: "Reseña de la ChoYong LC100 probada, con firmware 2.0: onda corta, SSB, radio por internet Wi-Fi, archivo de radio y búsqueda por voz. Pros, contras, nota 7,7/10.",
         kicker: "Reseña de radio · Radio inteligente por internet / onda corta / SSB",
-        lede: "La ChoYong LC100 es la radio con más funciones que he reseñado. Es una radio por internet con Wi-Fi 6, conexión móvil/eSIM y búsqueda por voz con IA que, además, trae onda corta y SSB. Tiene una pantalla táctil grande, archivo de radio y el mejor sonido de todas las portátiles que he probado (reseña de Michael Smith, KM7FMJ).",
+        lede: "La ChoYong LC100 es la radio con más funciones que he reseñado. Es una radio por internet con Wi-Fi 6, conexión móvil/eSIM y búsqueda por voz con IA que, además, trae onda corta y SSB. Tiene una pantalla grande a color, archivo de radio y el mejor sonido de todas las portátiles que he probado (reseña de Michael Smith, KM7FMJ).",
         note: "Actualizado en enero de 2027: ya está disponible el firmware 2.0, que muestra el título de la canción y el artista en la radio por internet cuando la emisora envía esos datos. Las pruebas de recepción de abajo se hicieron con un firmware anterior a la 2.0.",
-        specs: [["Pantalla", "Pantalla táctil de alta resolución de 3,5 pulgadas"], ["Bandas", "FM, AM/onda media, onda corta, SSB"], ["Conexión", "Wi-Fi 6 (2,4 GHz + 5 GHz, WPA3), 4G/eSIM/ranura SIM, Bluetooth"], ["Emisoras", "Más de 40 000 emisoras de radio por internet y pódcast, reproducción del archivo de radio"], ["IA", "Búsqueda por voz, asistente de IA"], ["Batería", "18650 reemplazable"], ["Colores", "Negro, plateado"]],
+        specs: [["Pantalla", "Pantalla a color de alta resolución de 3,5 pulgadas"], ["Bandas", "FM, AM/onda media, onda corta, SSB"], ["Conexión", "Wi-Fi 6 (2,4 GHz + 5 GHz, WPA3), 4G/eSIM/ranura SIM, Bluetooth"], ["Emisoras", "Más de 40 000 emisoras de radio por internet y pódcast, reproducción del archivo de radio"], ["IA", "Búsqueda por voz, asistente de IA"], ["Batería", "18650 reemplazable"], ["Colores", "Negro, plateado"]],
         pros: [
           "Una de las mejores pantallas en una radio portátil de este precio: grande, nítida y fácil de manejar, un gran salto frente a las pantallas pequeñas y monocromas de muchas portátiles.",
           "La radio por internet está muy lograda: por Wi-Fi se pueden escuchar más de 40 000 emisoras, algo imposible en una radio solo de onda corta. El Wi-Fi 6 (2,4/5 GHz) funciona bien dentro y fuera de casa.",
