@@ -18,7 +18,7 @@ module.exports = {
   buyNote: "That's the silver US model. There is also a " + BLACK + ". We earn a commission if you buy through these links.",
   body: function (video) {
     return "<p>The ChoYong LC100 streams internet radio over Wi-Fi or a SIM card, and it also receives FM, AM, longwave, shortwave and SSB. It is the most ambitious portable I've tested. Whether it suits you comes down to which of those you care about most.</p>"
-      + photo("choyong-lc100-corner.jpg", 1100, 553, "Top corner of the ChoYong LC100 in hand, with the speaker grille, two ribbed knobs and the red button", "My LC100. The two knobs on this edge are bass and treble.")
+      + photo("choyong-lc100-front.jpg", 1400, 898, "Front of the ChoYong LC100 on a Tecsun PL-880 stand, playing Box Radio: Radio Jazz with the song title and artist on the screen", "My LC100 on a Tecsun PL-880 stand, with the song title and artist under the station name. I blurred one swear word in the title.")
       + "<h2>Firmware 2.0 finally shows the song title</h2>"
       + "<p>Until now the screen showed you the station name and nothing else. With version 2.0, internet stations can show the song and artist, as long as the station sends them. Bluetooth can show song titles and lyrics too, if your music app supports it.</p>"
       + "<p>To get it, charge the radio, connect to Wi-Fi, open Settings and choose Version Information. ChoYong also keeps the file on its " + a("https://www.choyongradio.com/support.html", "support page") + ". My reception notes below were made before 2.0, and I'll update them once I've retested.</p>"
@@ -47,6 +47,7 @@ module.exports = {
       + "<li>Keep AM Squelch off or very low for weak stations.</li></ul>"
       + "<h2>Should LC90 owners upgrade?</h2>"
       + "<p>If you mostly stream and your LC90 works, there's no hurry. The bigger screen, faster Wi-Fi and tone knobs are the real gains. The LC100 also reaches the 10 meter ham band, and the LC90 stops short of it.</p>"
+      + photo("choyong-lc100-corner.jpg", 1100, 553, "Top corner of the ChoYong LC100 in hand, with the speaker grille, two ribbed knobs and the red button", "The bass and treble knobs, which the LC90 doesn't have.")
       + "<table><thead><tr><th></th><th>LC90</th><th>LC100</th></tr></thead><tbody>"
       + "<tr><td>Screen</td><td>2.4 inches</td><td>3.5 inches</td></tr><tr><td>Wi-Fi</td><td>2.4 GHz</td><td>Wi-Fi 6, 2.4 and 5 GHz</td></tr><tr><td>Shortwave</td><td>2.3 to 26.1 MHz</td><td>2.3 to 30 MHz</td></tr><tr><td>Tone knobs</td><td>No</td><td>Bass and treble</td></tr><tr><td>Weight</td><td>640 g</td><td>772 g</td></tr></tbody></table>"
       + "<h2>Before you buy</h2>"
