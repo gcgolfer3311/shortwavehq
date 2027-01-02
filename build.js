@@ -543,7 +543,7 @@ fs.mkdirSync(OUT, { recursive: true });
 var rootFiles = fs.readdirSync(__dirname);
 for (var rf = 0; rf < rootFiles.length; rf++) {
   var f = rootFiles[rf];
-  if (f === "dist" || f === "build.js" || f === "build_features.js" || f === "build_christmas.js" || f === "build_listen.js" || f === "netlify.toml" || f[0] === ".") continue;
+  if (f === "dist" || f === "build.js" || f === "build_features.js" || f === "build_christmas.js" || f === "build_listen.js" || f === "build_review.js" || f === "build_review_lc100.js" || f === "netlify.toml" || f[0] === ".") continue;
   var src = path.join(__dirname, f);
   if (fs.statSync(src).isDirectory()) fs.cpSync(src, path.join(OUT, f), { recursive: true });
   else fs.copyFileSync(src, path.join(OUT, f));
@@ -739,9 +739,9 @@ if (revStart >= 0) {
     // fields already on the review object \u2014 no extra data entry needed.
     var faqItems = (rev.faq || []).map(function (f) { return { q: f[0], a: f[1] }; });
     if (rev.price && /\$\d/.test(rev.price) && !/amazon\./.test((rev.amazonUrl || "") + (rev.buyUrl || ""))) faqItems.push({ q: "How much does the " + rev.n + " cost?", a: "When we reviewed it, the " + rev.n + " sold for " + rev.price.replace(/^~/, "about ") + ". Prices change often, so check the current price before you buy." });
-    if (rev.pros && rev.pros.length) faqItems.push({ q: "What are the main pros of the " + rev.n + "?", a: rev.pros.slice(0, 3).join(" ") });
-    if (rev.cons && rev.cons.length) faqItems.push({ q: "What are the main cons of the " + rev.n + "?", a: rev.cons.slice(0, 3).join(" ") });
-    if (ratingMatch) faqItems.push({ q: "Is the " + rev.n + " worth it? What's the rating?", a: ratingMatch[1] + "/" + ratingBest + " in hands-on testing by ShortwaveHQ. " + ((rev.verdict || "").split("\n\n")[0] || "").slice(0, 300) });
+    if (!rev.feature && rev.pros && rev.pros.length) faqItems.push({ q: "What are the main pros of the " + rev.n + "?", a: rev.pros.slice(0, 3).join(" ") });
+    if (!rev.feature && rev.cons && rev.cons.length) faqItems.push({ q: "What are the main cons of the " + rev.n + "?", a: rev.cons.slice(0, 3).join(" ") });
+    if (!rev.feature && ratingMatch) faqItems.push({ q: "Is the " + rev.n + " worth it? What's the rating?", a: ratingMatch[1] + "/" + ratingBest + " in hands-on testing by ShortwaveHQ. " + ((rev.verdict || "").split("\n\n")[0] || "").slice(0, 300) });
     var faqLd = faqItems.length ? {
       "@context": "https://schema.org", "@type": "FAQPage",
       "mainEntity": faqItems.map(function (f) { return { "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }; })
@@ -773,6 +773,12 @@ if (revStart >= 0) {
       + faqHtml
       + "<h2>More Reviews</h2><p><a class=\"cta o\" href=\"/?page=reviews\">See all radio reviews \u2192</a></p>"
       + (buyUrl ? "<div id=\"sticky-buy\" style=\"position:fixed;left:0;right:0;bottom:0;z-index:500;background:#0a0b0e;border-top:2px solid #FF9900;padding:.7rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem;transform:translateY(110%);transition:transform .25s ease\"><div style=\"min-width:0\"><div style=\"font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:#fff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis\">" + esc(rev.n) + "</div><div style=\"font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:#FF9900\">" + esc((/amazon\./.test(buyUrl) ? "" : rev.price) || "See today\u2019s price") + "</div></div><a href=\"" + esc(buyUrl) + "\" rel=\"nofollow sponsored noopener\" target=\"_blank\" style=\"flex-shrink:0;text-decoration:none;background:#FF9900;color:#0a0b0e;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:800;padding:10px 16px;border-radius:5px;white-space:nowrap\">\uD83D\uDED2 Buy Now \u2192</a></div><script>(function(){var b=document.getElementById(\"sticky-buy\");if(!b)return;var shown=false;window.addEventListener(\"scroll\",function(){var y=window.scrollY||document.documentElement.scrollTop;var atBottom=(window.innerHeight+y)>=(document.body.scrollHeight-200);var should=y>500&&!atBottom;if(should&&!shown){b.style.transform=\"translateY(0)\";shown=true;}else if(!should&&shown){b.style.transform=\"translateY(110%)\";shown=false;}});})();</script>" : "");
+
+    if (rev.feature) {
+      rBody = [ld, vld, faqLd].filter(Boolean).map(function (o) { return "<script type=\"application/ld+json\">" + JSON.stringify(o) + "</script>"; }).join("")
+        + require("./build_review.js")({ esc: esc }).page(rev, { buyUrl: buyUrl, score: ratingMatch[1], best: ratingBest,
+          video: ytId ? "<figure class=\"vid\"><div><iframe src=\"https://www.youtube.com/embed/" + ytId + "\" title=\"" + esc(rev.n) + " video\" loading=\"lazy\" allow=\"encrypted-media; picture-in-picture\" allowfullscreen></iframe></div><figcaption>My unboxing and first look.</figcaption></figure>" : "" });
+    }
 
     write("reviews/" + rslug + "/index.html", shell({
       title: rTitle, desc: rDesc, canonical: "/reviews/" + rslug + "/",
